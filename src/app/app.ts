@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ApiCatalogService } from './services/api-catalog.service';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  standalone: true,
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('rawbank-api-platform');
+export class App implements OnInit {
+
+  readonly catalog = inject(ApiCatalogService);
+
+  ngOnInit(): void {
+    this.catalog.loadApis();
+  }
 }

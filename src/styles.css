@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+    --color-rawbank-gold: #FFC000;
+    --color-rawbank-black: #171717;
+    --color-rawbank-white: #FFFFFF;
+    --color-rawbank-gray: #F5F5F5;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--color-rawbank-gray);
+    color: var(--color-rawbank-black);
+}
