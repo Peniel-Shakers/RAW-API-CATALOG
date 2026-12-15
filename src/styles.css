@@ -26,6 +26,7 @@
 
 :root {
   color-scheme: light;
+  overflow-y: scroll;
   --ink: #1d1c1a;
   --muted: #66635c;
   --paper: #f8f8f5;
@@ -42,7 +43,6 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
-body:has(dialog[open]) { overflow: hidden; }
 button, input, select { font: inherit; }
 button { color: inherit; cursor: pointer; }
 button:disabled { cursor: default; }

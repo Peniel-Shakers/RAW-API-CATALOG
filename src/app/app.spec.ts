@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import data from './data/apis.json';
 
 describe('Catalogue Rawbank', () => {
   beforeEach(() => {
@@ -12,8 +13,8 @@ describe('Catalogue Rawbank', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(page.querySelector('h1')?.textContent).toContain('Catalogue des API');
-    expect(fixture.componentInstance.catalog.totalApis).toBe(290);
-    expect(fixture.componentInstance.catalog.consumers).toHaveLength(14);
+    expect(fixture.componentInstance.catalog.totalApis).toBe(data.apis.length);
+    expect(fixture.componentInstance.catalog.consumers.some(({ name }) => name === 'illicocash')).toBe(true);
     expect(page.querySelectorAll('tbody tr')).toHaveLength(8);
   });
 

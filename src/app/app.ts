@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
 import { ApiConsumer, BankingApi, ConsumerProfile } from './models/api.model';
 import { ConsumerLogo } from './consumer-logo';
 import { ApiCatalogService } from './services/api-catalog.service';
@@ -21,7 +21,7 @@ function searchable(value: string): string {
   templateUrl: './app.html',
   host: { '(document:keydown)': 'handleShortcut($event)' },
 })
-export class App {
+export class App implements OnDestroy {
   readonly catalog = inject(ApiCatalogService);
   readonly section = signal<Section>('catalog');
   readonly query = signal('');
@@ -38,6 +38,7 @@ export class App {
   private readonly dialogTitle = viewChild<ElementRef<HTMLElement>>('dialogTitle');
   private dialogTrigger: HTMLElement | null = null;
   private readonly detailTriggers: HTMLElement[] = [];
+  private backdropListeners?: AbortController;
 
   readonly navItems = [
     { key: 'catalog', label: 'Catalogue des API', icon: 'grid' },
@@ -158,8 +159,13 @@ export class App {
     this.dialog().nativeElement.close();
   }
 
+  ngOnDestroy(): void {
+    this.backdropListeners?.abort();
+  }
+
   onDialogClose(): void {
     if (this.dialog().nativeElement.open) return;
+    this.backdropListeners?.abort();
     this.details.set([]);
     this.detailTriggers.length = 0;
     if (this.dialogTrigger?.isConnected) {
@@ -186,11 +192,23 @@ export class App {
       this.dialogTrigger = trigger instanceof HTMLElement ? trigger : null;
       this.details.set([detail]);
       dialog.showModal();
+      this.preventBackdropScroll(dialog);
     } else {
       if (trigger instanceof HTMLElement) this.detailTriggers.push(trigger);
       this.details.update((stack) => [...stack, detail]);
     }
     this.focusDetail();
+  }
+
+  private preventBackdropScroll(dialog: HTMLDialogElement): void {
+    this.backdropListeners?.abort();
+    this.backdropListeners = new AbortController();
+    const options = { passive: false, capture: true, signal: this.backdropListeners.signal };
+    const preventScroll = (event: Event) => {
+      if (event.target === dialog) event.preventDefault();
+    };
+    dialog.ownerDocument.addEventListener('wheel', preventScroll, options);
+    dialog.ownerDocument.addEventListener('touchmove', preventScroll, options);
   }
 
   private focusDetail(triggerId?: string): void {

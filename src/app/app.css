@@ -258,6 +258,7 @@ kbd { display: grid; place-items: center; width: 22px; height: 22px; margin-left
   color: var(--ink);
   box-shadow: 0 25px 90px #120e0866;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 .detail-dialog::backdrop { background: #18150ec7; }
 .detail-dialog[open] { animation: dialog-in .16s ease-out; }
