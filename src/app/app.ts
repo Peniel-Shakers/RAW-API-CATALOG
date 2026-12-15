@@ -7,7 +7,7 @@ type Section = 'catalog' | 'consumers' | 'favorites';
 type ApiFilter = 'all' | 'used' | 'unused';
 type Detail = { api: BankingApi } | { consumer: ConsumerProfile };
 
-const pageSize = 8;
+const pageSize = 10;
 const storageKey = 'rawbank.catalog.favorites';
 const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
 
