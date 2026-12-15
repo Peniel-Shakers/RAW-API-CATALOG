@@ -1,41 +1,45 @@
-import { Injectable, inject, signal, computed } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { BankingApi } from '../models/api.model';
+import { Injectable } from '@angular/core';
+import data from '../data/apis.json';
+import profiles from '../data/consumers.json';
+import { ApiConsumer, BankingApi, ConsumerProfile } from '../models/api.model';
 
-@Injectable({
-    providedIn: 'root'
-})
+const consumerDetails: Record<string, Partial<ApiConsumer>> = profiles;
+
+const collator = new Intl.Collator('fr', { sensitivity: 'base' });
+
+@Injectable({ providedIn: 'root' })
 export class ApiCatalogService {
+  private readonly apis: BankingApi[] = data.apis.map((entry, index) => ({
+    ...entry,
+    id: index + 1,
+    method: entry.type,
+    consumers: (entry.consumers as ApiConsumer[]).map((consumer) => ({
+      ...consumer,
+      ...consumerDetails[consumer.name],
+    })),
+  }));
 
-    private readonly http = inject(HttpClient);
+  readonly allApis = this.apis;
+  readonly totalApis = this.apis.length;
+  readonly usedApis = this.apis.filter((api) => api.consumers.length);
+  readonly consumers = this.groupConsumers();
 
-    private readonly apis = signal<BankingApi[]>([]);
-    private readonly loading = signal(false);
-    private readonly error = signal<string | null>(null);
+  getApiById(id: number): BankingApi | undefined {
+    return this.apis.find((api) => api.id === id);
+  }
 
-    readonly allApis = this.apis.asReadonly();
-    readonly totalApis = computed(() => this.apis().length);
-    readonly isLoading = this.loading.asReadonly();
-    readonly loadError = this.error.asReadonly();
-
-    loadApis(): void {
-        this.loading.set(true);
-        this.error.set(null);
-
-        this.http.get<BankingApi[]>('/data/apis.json')
-            .subscribe({
-                next: (data) => {
-                    this.apis.set(data);
-                    this.loading.set(false);
-                },
-                error: () => {
-                    this.error.set('Impossible de charger le catalogue API.');
-                    this.loading.set(false);
-                }
-            });
+  private groupConsumers(): ConsumerProfile[] {
+    const profiles = new Map<string, ConsumerProfile>();
+    for (const api of this.apis) {
+      for (const consumer of api.consumers) {
+        const profile = profiles.get(consumer.name);
+        if (profile) {
+          profile.apis.push(api);
+        } else {
+          profiles.set(consumer.name, { ...consumer, apis: [api] });
+        }
+      }
     }
-
-    getApiById(id: number): BankingApi | undefined {
-        return this.apis().find(api => api.id === id);
-    }
+    return [...profiles.values()].sort((a, b) => collator.compare(a.name, b.name));
+  }
 }

@@ -1,0 +1,20 @@
+{
+  "ILLICOCASH": {
+    "name": "illicocash",
+    "image": "img/Illicocash-logo.png",
+    "description": "Portefeuille mobile de Rawbank."
+  },
+  "RAWBANK ONLINE RETAIL": {
+    "name": "Rawbank Online Retail",
+    "image": "img/rawbank-logo.png",
+    "description": "Service de banque en ligne pour les particuliers."
+  },
+  "RAWBANK ONLINE CORPORATE": {
+    "name": "Rawbank Online Corporate",
+    "image": "img/rawbank-logo.png",
+    "description": "Service de banque en ligne pour les entreprises."
+  },
+  "CUSTOMER ONBORDING": {
+    "name": "Customer Onboarding"
+  }
+}
