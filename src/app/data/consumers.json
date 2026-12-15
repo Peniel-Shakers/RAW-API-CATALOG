@@ -15,6 +15,63 @@
     "description": "Service de banque en ligne pour les entreprises."
   },
   "CUSTOMER ONBORDING": {
-    "name": "Customer Onboarding"
+    "name": "Customer Onboarding",
+    "image": "img/rawbank-logo.png",
+    "description": "Service de création de compte bancaire en ligne."
+  },
+  "MNO PORTAL": {
+    "name": "MNO Portal",
+    "image": "img/rawbank-logo.png",
+    "description": "Système intégré d'intégration des Wallets en ligne."
+  },
+  "IRMS": {
+    "name": "Integrated Revenue Management System (IRMS)",
+    "image": "img/irms.png",
+    "description": "Système intégré de gestion, la déclaration et le paiement des impôts et taxes."
+  },
+  "SELECT SYSTEM": {
+    "name": "S2M Select System",
+    "image": "img/s2m.png",
+    "description": "Système intégré de gestion des cartes et des opérations monétiques."
+  },
+  "LOGIREF": {
+    "name": "LOGIREF",
+    "image": "img/ikwook.png",
+    "description": "Système intégré de gestion des paiements des régies financières."
+  },
+  "OTOJUSTE": {
+    "name": "OTOJUSTE",
+    "image": "img/otojuste.png",
+    "description": "Système intégré de gestion des paiements des permis de conduire."
+  },
+  "BANK TO WALLET M-PESA": {
+    "name": "Bank To Wallet M-PESA",
+    "image": "img/m-pesa.png",
+    "description": "Service de tranfert de compte RAWBANK vers Wallet M-PESA."
+  },
+  "WALLET TO BANK M-PESA": {
+    "name": "Wallet To Bank M-PESA",
+    "image": "img/m-pesa.png",
+    "description": "Service de tranfert de Wallet M-PESA vers compte RAWBANK."
+  },
+  "BANK TO WALLET ORANGE MONEY": {
+    "name": "Bank To Wallet Orange Money",
+    "image": "img/orange-money.png",
+    "description": "Service de tranfert de compte RAWBANK vers Wallet Orange Money."
+  },
+  "WALLET TO BANK ORANGE MONEY": {
+    "name": "Wallet To Bank Orange Money",
+    "image": "img/orange-money.png",
+    "description": "Service de tranfert de Wallet Orange Money vers compte RAWBANK."
+  },
+  "BANK TO WALLET AIRTEL MONEY": {
+    "name": "Bank To Wallet Airtel Money",
+    "image": "img/airtel-money.png",
+    "description": "Service de tranfert de compte RAWBANK vers Wallet Airtel Money."
+  },
+  "WALLET TO BANK AIRTEL MONEY": {
+    "name": "Wallet To Bank Airtel Money",
+    "image": "img/airtel-money.png",
+    "description": "Service de tranfert de Wallet Airtel Money vers compte RAWBANK."
   }
 }
