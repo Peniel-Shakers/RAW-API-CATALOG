@@ -195,11 +195,7 @@
         {
             "name": "createAccount",
             "description": "Création d'un compte.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBORDING"
-                }
-            ],
+            "consumers": [],
             "type": null,
             "url": null,
             "params": []
@@ -207,11 +203,7 @@
         {
             "name": "createAccountAddress",
             "description": "Création de l'adresse liée à un compte.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBORDING"
-                }
-            ],
+            "consumers": [],
             "type": null,
             "url": null,
             "params": []
@@ -219,11 +211,7 @@
         {
             "name": "createAccountEmailAddress",
             "description": "Création de l'adresse email liée à un compte.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBORDING"
-                }
-            ],
+            "consumers": [],
             "type": null,
             "url": null,
             "params": []
@@ -231,11 +219,7 @@
         {
             "name": "createAccountFreeAttribute",
             "description": "Création d'une donnée complémentaire liée à un compte.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBORDING"
-                }
-            ],
+            "consumers": [],
             "type": null,
             "url": null,
             "params": []
@@ -243,11 +227,7 @@
         {
             "name": "createAccountPhoneNumber",
             "description": "Création d'un numéro de téléphone lié à un compte.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBORDING"
-                }
-            ],
+            "consumers": [],
             "type": null,
             "url": null,
             "params": []
@@ -255,11 +235,7 @@
         {
             "name": "createAgreementSubscription",
             "description": "Création d'une convention.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBORDING"
-                }
-            ],
+            "consumers": [],
             "type": null,
             "url": null,
             "params": []
