@@ -785,30 +785,29 @@
             "versions": [
                 {
                     "version": "v3",
-                    "status": null,
-                    "releaseDate": null,
+                    "status": "ACTIF",
+                    "releaseDate": "02/05/2002",
                     "method": "POST",
                     "endpoints": [
                         {
-                            "environment": null,
-                            "url": "https://api.rawbank.example/v3/transfers"
+                            "environment": "PRODUCTION",
+                            "url": "https://api.rawbank.cd/v3/transfers"
                         }
                     ],
                     "request": {
                         "headers": {
-                            "Accept": "application/json",
-                            "Content-Type": "application/json",
-                            "Idempotency-Key": "demo-transfer-42"
+                            "Accept": "application/xml",
+                            "Content-Type": "application/xml"
                         },
                         "body": {
-                            "source": "DEMO-001",
-                            "destination": "DEMO-002",
-                            "amount": 25000,
-                            "currency": "CDF",
-                            "reference": "VIR-DEMO-42"
+                            "type": "pain001"
                         }
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "type": "pain002"
+                        }
+                    ],
                     "changes": []
                 },
                 {
@@ -819,7 +818,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v2/transfers"
+                            "url": "https://api.rawbank.cd/v2/transfers"
                         }
                     ],
                     "request": {
@@ -846,7 +845,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v1/transfers"
+                            "url": "https://api.rawbank.cd/v1/transfers"
                         }
                     ],
                     "request": {
@@ -965,20 +964,22 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v3/accounts/{accountId}"
+                            "url": "https://api.rawbank.cd/v3/accounts/{accountId}"
                         }
                     ],
                     "request": {
                         "headers": {
-                            "Accept": "application/json"
+                            "Accept": "application/xml",
+                            "Content-Type": "application/xml"
                         },
                         "body": null,
                         "path": {
-                            "accountId": "DEMO-001"
+                            "accountId": "01286556001"
                         },
                         "query": {
-                            "includeBalance": true,
-                            "currency": "CDF"
+                            "branch": "char5",
+                            "currency": "char3",
+                            "account" : "charMax11"
                         }
                     },
                     "responses": [],
@@ -992,7 +993,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v2/accounts/{accountId}"
+                            "url": "https://api.rawbank.cd/v2/accounts/{accountId}"
                         }
                     ],
                     "request": {
@@ -1018,7 +1019,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v1/accounts/{accountId}"
+                            "url": "https://api.rawbank.cd/v1/accounts/{accountId}"
                         }
                     ],
                     "request": {
