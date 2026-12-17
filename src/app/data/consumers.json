@@ -69,25 +69,25 @@
       "technical": null,
       "support": null
     },
-    "lastUpdate": null
+    "lastUpdate": "17/12/2026"
   },
   "ILLICOCASH": {
     "name": "illicocash",
     "image": "img/Illicocash-logo.png",
     "description": "Portefeuille mobile de Rawbank.",
-    "category": "Mobile Money",
+    "category": "E-Wallet",
     "ecosystem": "illicocash",
-    "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
-    "department": null,
+    "partner": "VAULSYS",
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
+    "integrationType": "VPN HOST TO HOST",
+    "department": "FINTECH",
     "contacts": {
-      "business": null,
-      "technical": null,
-      "support": null
+      "business": "contact@illicocash.com",
+      "technical": "support@illicocash.com",
+      "support": "support@illicocash.com"
     },
-    "lastUpdate": null
+    "lastUpdate": "17/12/2026"
   },
   "IRMS": {
     "name": "Integrated Revenue Management System (IRMS)",
@@ -129,7 +129,7 @@
     "name": "MNO Portal",
     "image": "img/rawbank-logo.png",
     "description": "Système intégré d'intégration des Wallets en ligne.",
-    "category": "Mobile Money",
+    "category": "E-Wallet",
     "ecosystem": "MNO Portal",
     "partner": null,
     "ownership": null,
