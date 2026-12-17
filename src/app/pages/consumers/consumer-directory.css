@@ -1,0 +1,193 @@
+.result-count {
+  margin: 17px 0 12px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.consumer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.consumer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  min-height: 160px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.consumer-card:hover {
+  border-color: #d8aa52;
+  box-shadow: 0 6px 18px #4c33090a;
+}
+
+.consumer-name {
+  font: 750 1.05rem/1.25 var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.consumer-description {
+  color: var(--muted);
+  font-size: .79rem;
+}
+
+.consumer-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 9px;
+  color: #645941;
+  font-size: .76rem;
+}
+
+.consumer-card-footer .icon {
+  width: 17px;
+}
+
+.consumer-grid .empty {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+@media (max-width: 670px) {
+  .consumer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .consumer-card {
+    padding: 11px;
+  }
+}
+
+.client-item {
+  position: relative;
+  min-width: 0;
+}
+
+.client-item .bookmark {
+  position: absolute;
+  right: 11px;
+  top: 11px;
+}
+
+.client-item .consumer-card {
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+}
+
+.client-item .consumer-logo {
+  height: 50px;
+  padding: 8px;
+}
+
+.client-item .consumer-logo.has-image {
+  width: 110px;
+}
+
+.client-item .consumer-card-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.client-category {
+  font-weight: 600;
+  color: var(--gold-deep);
+  font-size: .78rem;
+}
+
+.client-domains {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.client-table {
+  display: grid;
+  gap: 6px;
+}
+
+.client-table .consumer-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 2fr) minmax(0, 1fr) minmax(150px, 1fr);
+  align-items: center;
+  min-height: 0;
+  padding: 10px 55px 10px 12px;
+}
+
+.client-table .consumer-name {
+  font-size: .92rem;
+}
+
+.client-table .consumer-description,
+
+.client-table .client-domains {
+  display: none;
+}
+
+.client-table .consumer-card-footer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.client-table .bookmark {
+  top: calc(50% - 16px);
+}
+
+@media (max-width: 760px) {
+  .client-table .consumer-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .client-table .consumer-logo {
+    display: none;
+  }
+
+  .client-table .consumer-card-footer {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .consumer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.client-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(150px, 1fr);
+  gap: 10px;
+  padding: 10px 55px 10px 134px;
+  font-size: .78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .client-columns {
+    display: none;
+  }
+}
+
+app-consumer-directory .pagination {
+  margin: 12px 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,323 @@
+<main class="content" id="catalog-content">
+  @if (section() === 'catalog') {
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-outer"></div>
+      <div class="orbit orbit-inner"></div>
+      <div class="orbit orbit-core"></div>
+      <span class="orbit-point point-top"></span><span class="orbit-point point-bottom"></span>
+      <img src="img/rawbank-icon.png" alt="" width="748" height="780" fetchpriority="high">
+    </div>
+    <div class="hero-copy">
+      <div class="hero-eyebrow"><span></span> Services bancaires</div>
+      <h1 id="hero-title">Catalogue des API <em>Rawbank</em></h1>
+      <p>Explorez nos apis et retrouvez les applications qui les utilisent.</p>
+      <button type="button" class="button-accent" (click)="browse()">
+        Explorer les API <svg class="icon" aria-hidden="true">
+          <use href="#i-arrow" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="Le catalogue en chiffres">
+    <button type="button" class="metric" (click)="browse()">
+      <span class="metric-icon metric-gold"><svg class="icon" aria-hidden="true">
+          <use href="#i-brackets" />
+        </svg></span>
+      <span class="metric-text"><strong>{{ catalog.totalApis }}</strong><span>API recensées</span></span>
+      <svg class="icon metric-arrow" aria-hidden="true">
+        <use href="#i-out" />
+      </svg>
+    </button>
+    <button type="button" class="metric" (click)="goTo('consumers')">
+      <span class="metric-icon metric-neutral"><svg class="icon" aria-hidden="true">
+          <use href="#i-apps" />
+        </svg></span>
+      <span class="metric-text"><strong>{{ catalog.consumers.length }}</strong><span>Applications
+          consommatrices</span></span>
+      <svg class="icon metric-arrow" aria-hidden="true">
+        <use href="#i-out" />
+      </svg>
+    </button>
+    <button type="button" class="metric" (click)="browse('used')">
+      <span class="metric-icon metric-green"><svg class="icon" aria-hidden="true">
+          <use href="#i-link" />
+        </svg></span>
+      <span class="metric-text"><strong>{{ catalog.usedApis.length }}</strong><span>API avec
+          consommateurs</span></span>
+      <svg class="icon metric-arrow" aria-hidden="true">
+        <use href="#i-out" />
+      </svg>
+    </button>
+  </section>
+  }
+
+  <section class="directory" aria-labelledby="directory-title">
+    <div class="section-heading">
+      <div>
+        @if (section() === 'catalog') {
+        <h2 id="directory-title">Répertoire des API</h2>
+        <p>Consultez les fiches et leurs applications associées.</p>
+        } @else {
+        <h1 id="directory-title">{{ title() }}</h1>
+        @if (section() === 'consumers') {
+        <p>Retrouvez les applications et les API qu’elles utilisent.</p>
+        } @else {
+        <p>Retrouvez les API et applications enregistrées sur cet appareil.</p>
+        }
+        }
+      </div>
+    </div>
+
+    @if (section() === 'favorites') {
+    <div class="filter-group favorite-tabs" role="group" aria-label="Type de favori">
+      @for (tab of favoriteTabs; track tab) {
+      <button [attr.aria-pressed]="favoriteTab() === tab"
+        (click)="favoriteTab.set(tab); mapMode.set(false); resetFilters()">{{ tab }}</button>
+      }
+    </div>
+    }
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-search" />
+        </svg>
+        <input #searchField type="search"
+          [attr.aria-label]="mixed() ? 'Rechercher un favori' : clientsOnly() ? 'Rechercher une application' : 'Rechercher une API'"
+          [placeholder]="mixed() ? 'Rechercher un favori' : clientsOnly() ? 'Rechercher une application…' : 'Rechercher une API…'"
+          [value]="query()" (input)="setQuery(searchField.value)">
+        @if (query()) {
+        <button class="icon-button clear-search" type="button" aria-label="Effacer la recherche"
+          (click)="setQuery(''); searchField.focus()">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-close" />
+          </svg>
+        </button>
+        } @else {
+        <kbd aria-hidden="true">/</kbd>
+        }
+      </div>
+
+      @if (!clientsOnly() && !mixed()) {
+      <div class="filter-group" role="group" aria-label="Filtrer par consommateurs">
+        @for (item of filters; track item.key) {
+        <button type="button" [attr.aria-pressed]="filter() === item.key" (click)="setFilter(item.key)">{{
+          item.label }}</button>
+        }
+      </div>
+      <label class="sort-control">
+        <span class="sr-only">Trier les API</span>
+        <select #sort [value]="ordering()" (change)="setOrdering(sort.value)">
+          <option value="usage">Utilisées d’abord</option>
+          <option value="name">Nom de A à Z</option>
+        </select>
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-chevron-down" />
+        </svg>
+      </label>
+      }
+    </div>
+
+    @if (!clientsOnly() && !mixed()) {
+    <div class="view-tools">
+      <details class="facets">
+        <summary>Filtres avancés @if (filterCount()) { ({{ filterCount() }}) }</summary>
+        <div class="criteria">
+          @for (facet of facets; track facet.key) {
+          @if (facet.options.length) {
+          <label>{{ facet.label }}
+            <select #choice [value]="criteria()[facet.key] || ''" (change)="setCriterion(facet.key, choice.value)">
+              <option value="">Tous</option>
+              @for (option of facet.options; track option) {
+              <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          </label>
+          }
+          }
+        </div>
+      </details>
+      <div class="view-switch" role="group" aria-label="Affichage du catalogue">
+        <button type="button" [attr.aria-pressed]="!mapMode()" (click)="mapMode.set(false)">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 9h18M3 14h18M10 9v11" />
+          </svg>
+          Tableau
+        </button>
+        <button type="button" [attr.aria-pressed]="mapMode()" (click)="mapMode.set(true)">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="5" cy="12" r="3" />
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="M8 12h3V5h4m-4 7v7h4" />
+          </svg>
+          Cartographie
+        </button>
+      </div>
+    </div>
+    @if (filterCount()) {
+    <div class="chips">
+      @for (facet of facets; track facet.key) {
+      @if (criteria()[facet.key]; as value) {
+      <button type="button" (click)="setCriterion(facet.key, '')">{{ facet.label }} · {{ value }} ×</button>
+      }
+      }
+      <button type="button" (click)="resetFilters()">Tout effacer</button>
+    </div>
+    }
+    }
+
+    @if (clientsOnly() || (mixed() && visibleConsumers().length)) {
+    @if (mixed()) { <h2 class="group-title">Consommateurs</h2> }
+    <app-consumer-directory [profiles]="visibleConsumers()" [favorites]="consumerFavorites()" [compact]="mixed()"
+      (open)="panel().openConsumer($event.profile, $event.trigger, $event.compare)"
+      (inspect)="panel().openApi($event.api, $event.trigger)" (bookmark)="toggleFavorite($event)" (clear)="setQuery('')" />
+    }
+    @if (mixed() && entries().length) { <h2 class="group-title">API</h2> }
+    @if (mapMode() && mapApi(); as source) {
+    <section class="network" aria-label="Cartographie des dépendances">
+      <div class="filter-group" role="group" aria-label="Point de départ">
+        <button type="button" [attr.aria-pressed]="!byConsumer()" (click)="byConsumer.set(false)">Par API</button>
+        <button type="button" [attr.aria-pressed]="byConsumer()" (click)="byConsumer.set(true)">Par
+          consommateur</button>
+      </div>
+      @if (byConsumer()) {
+      @if (mapConsumer(); as client) {
+      <label>Application à explorer
+        <select #clientChoice (change)="selectedConsumer.set(clientChoice.value)">
+          @for (item of mapConsumers(); track item.name) {
+          <option [selected]="item.name === client.name" [value]="item.name">{{ item.name }}</option>
+          }
+        </select>
+      </label>
+      <div class="branches">
+        <button type="button" class="source-node" (click)="panel().openConsumer(client, $event.currentTarget)">
+          {{ client.name }}
+          <small>{{ associatedApis().length }} API sur {{ client.apis.length }}</small>
+        </button>
+        <div class="targets">
+          @for (item of associatedApis(); track item.name) {
+          <button type="button" class="detail-row" (click)="panel().openApi(item, $event.currentTarget)">
+            <span class="api-icon"><svg class="icon" aria-hidden="true">
+                <use href="#i-brackets" />
+              </svg></span>
+            {{ item.name }}
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-chevron" />
+            </svg>
+          </button>
+          }
+        </div>
+      </div>
+      } @else {
+      <p class="detail-empty">Aucun consommateur associé aux API sélectionnées.</p>
+      }
+      } @else {
+      <label>API à explorer · {{ filteredApis().length }} résultats
+        <select #origin (change)="selectedApi.set(origin.value)">
+          @for (item of filteredApis(); track item.name) {
+          <option [selected]="item.name === source.name" [value]="item.name">{{ item.name }}</option>
+          }
+        </select>
+      </label>
+      <div class="branches">
+        <button type="button" class="source-node" (click)="panel().openApi(source, $event.currentTarget)">
+          <small>{{ source.category }}</small>
+          {{ source.name }}
+          <small>{{ source.consumers.length }} application{{ source.consumers.length === 1 ? '' : 's' }}</small>
+        </button>
+        <div class="targets">
+          @for (consumer of source.consumers; track consumer.name) {
+          <button type="button" class="detail-row" (click)="panel().openConsumer(consumer, $event.currentTarget)">
+            <app-consumer-logo [consumer]="consumer" />
+            {{ consumer.name }}
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-chevron" />
+            </svg>
+          </button>
+          } @empty {
+          <p class="detail-empty">Aucune application associée.</p>
+          }
+        </div>
+      </div>
+      }
+    </section>
+    } @else if (!clientsOnly() && (!mixed() || entries().length || !visibleConsumers().length)) {
+    <div class="api-panel">
+      @if (entries().length) {
+      <table class="api-table">
+        <caption class="sr-only">API correspondant à la recherche et aux filtres</caption>
+        <thead>
+          <tr>
+            <th scope="col">API</th>
+            <th scope="col">Description</th>
+            <th scope="col">Consommateurs</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (api of entries(); track api.name) {
+          <tr>
+            <th scope="row">
+              <button class="api-name" type="button" (click)="panel().openApi(api, $event.currentTarget)">
+                <span class="api-icon"><svg class="icon" aria-hidden="true">
+                    <use href="#i-brackets" />
+                  </svg></span>
+                <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
+              </button>
+            </th>
+            <td class="api-description">{{ api.description }}</td>
+            <td class="api-consumers">
+              @if (api.consumers.length) {
+              <span class="consumer-badge"><svg class="icon" aria-hidden="true">
+                  <use href="#i-apps" />
+                </svg>{{ api.consumers.length }} application{{ api.consumers.length === 1 ? '' : 's' }}</span>
+              } @else {
+              <span class="no-consumer">Aucun</span>
+              }
+            </td>
+            <td class="api-actions">
+              <button type="button" class="icon-button bookmark" [attr.aria-pressed]="favorites().has(api.name)"
+                [attr.aria-label]="'Favori · ' + api.name" (click)="toggleFavorite(api)">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-bookmark" />
+                </svg>
+              </button>
+              <button type="button" class="icon-button details-button"
+                [attr.aria-label]="'Ouvrir la fiche ' + api.name" (click)="panel().openApi(api, $event.currentTarget)">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-chevron" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      } @else {
+      <div class="empty">
+        <svg class="icon" aria-hidden="true">
+          <use [attr.href]="section() === 'favorites' && !favoriteCount() ? '#i-bookmark' : '#i-search'" />
+        </svg>
+        @if (section() === 'favorites' && !favoriteCount()) {
+        <h2>Aucun favori enregistré</h2>
+        <p>Enregistrez une API ou une application pour la retrouver ici.</p>
+        <button type="button" class="button-secondary" (click)="goTo('catalog')">Revenir au catalogue</button>
+        } @else {
+        <h2>Aucune API trouvée</h2>
+        <button type="button" class="button-secondary" (click)="resetFilters(); searchField.focus()">Réinitialiser
+          les filtres</button>
+        }
+      </div>
+      }
+      <app-pagination [total]="filteredApis().length" [page]="page()" label="API" (step)="changePage($event)" />
+    </div>
+    }
+  </section>
+</main>
+
+<p class="sr-only" role="status">{{ announcement() }}</p>
+<app-catalog-details [favorites]="favorites()" [consumerFavorites]="consumerFavorites()"
+  (bookmark)="toggleFavorite($event)" (focusSearch)="focusSearch()" />

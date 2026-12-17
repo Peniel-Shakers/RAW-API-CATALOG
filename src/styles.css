@@ -1,4 +1,8 @@
 @import './app/app.css';
+@import './app/shared/components.css';
+@import './app/pages/catalog/catalog-page.css';
+@import './app/pages/consumers/consumer-directory.css';
+@import './app/details/catalog-details.css';
 
 @font-face {
   font-family: Montserrat;

@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { CatalogPage } from './pages/catalog/catalog-page';
+import { By } from '@angular/platform-browser';
 import data from './data/apis.json';
 import { newestFirst } from './services/api-catalog.service';
 
@@ -14,8 +16,9 @@ describe('Catalogue Rawbank', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(page.querySelector('h1')?.textContent).toContain('Catalogue des API');
-    expect(fixture.componentInstance.catalog.totalApis).toBe(data.apis.length);
-    expect(fixture.componentInstance.catalog.consumers.some(({ name }) => name === 'illicocash')).toBe(true);
+    const directory: CatalogPage = fixture.debugElement.query(By.directive(CatalogPage)).componentInstance;
+    expect(directory.catalog.totalApis).toBe(data.apis.length);
+    expect(directory.catalog.consumers.some(({ name }) => name === 'illicocash')).toBe(true);
     expect(page.querySelectorAll('tbody tr')).toHaveLength(10);
   });
 
@@ -25,7 +28,7 @@ describe('Catalogue Rawbank', () => {
   });
 
   it('renders versioned request details and clears both sections for undocumented APIs', () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(CatalogPage);
     const app = fixture.componentInstance;
     const page = fixture.nativeElement as HTMLElement;
     const api = {
@@ -35,21 +38,22 @@ describe('Catalogue Rawbank', () => {
         request: { headers: { Accept: 'application/json' } },
       }],
     };
-    app.details.set([{ api }]);
+    fixture.detectChanges();
+    app.panel().details.set([{ api }]);
     fixture.detectChanges();
     const history = page.querySelector<HTMLDialogElement>('.history-dialog')!;
     expect(history.textContent).toContain('Paramètres par version');
     expect(history.textContent).toContain('En-têtes');
     expect(history.querySelector('.url-entry')?.textContent).toContain(api.versions[0].endpoints[0].url);
     expect(page.querySelectorAll('.request-version[open]')).toHaveLength(1);
-    app.details.set([{ api: { ...api, versions: [] } }]);
+    app.panel().details.set([{ api: { ...api, versions: [] } }]);
     fixture.detectChanges();
     expect(page.querySelectorAll('.history-dialog .detail-empty')).toHaveLength(2);
     expect(page.querySelector('.url-entry, .request-version')).toBeNull();
   });
 
   it('matches French descriptions without accents and combines search and usage filters', () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(CatalogPage);
     const app = fixture.componentInstance;
 
     app.setQuery('creation client');
@@ -61,7 +65,7 @@ describe('Catalogue Rawbank', () => {
   });
 
   it('combines domain and consumer filters in both directions of the map', () => {
-    const app = TestBed.createComponent(App).componentInstance;
+    const app = TestBed.createComponent(CatalogPage).componentInstance;
     const linked = app.catalog.usedApis[0];
     const consumer = linked.consumers[0];
     app.setCriterion('category', linked.category);
@@ -74,13 +78,15 @@ describe('Catalogue Rawbank', () => {
   });
 
   it('partitions every pair of applications by API name', () => {
-    const app = TestBed.createComponent(App).componentInstance;
+    const fixture = TestBed.createComponent(CatalogPage);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
     const clients = app.catalog.consumers;
     for (const [index, consumer] of clients.entries()) {
-      app.details.set([{ consumer }]);
+      app.panel().details.set([{ consumer }]);
       for (const other of clients.slice(index + 1)) {
-        app.showComparison(consumer, other);
-        const [shared, left, right] = app.comparison()!;
+        app.panel().showComparison(consumer, other);
+        const [shared, left, right] = app.panel().comparison()!;
         const names = new Set(other.apis.map(api => api.name));
         expect(shared.items).toEqual(consumer.apis.filter(api => names.has(api.name)));
         expect(shared.items.length + left.items.length).toBe(consumer.apis.length);
@@ -93,11 +99,11 @@ describe('Catalogue Rawbank', () => {
   });
 
   it('stores API and application favorites independently', () => {
-    const app = TestBed.createComponent(App).componentInstance;
+    const app = TestBed.createComponent(CatalogPage).componentInstance;
     const consumer = app.catalog.consumers[0];
     app.toggleFavorite(consumer);
     app.toggleFavorite(consumer.apis[0]);
-    const restored = TestBed.createComponent(App).componentInstance;
+    const restored = TestBed.createComponent(CatalogPage).componentInstance;
     restored.section.set('favorites');
     expect(restored.favoriteCount()).toBe(2);
     expect(restored.visibleConsumers()).toEqual([consumer]);
@@ -106,11 +112,11 @@ describe('Catalogue Rawbank', () => {
   });
 
   it('restores favorites and adjusts the list when a favorite is removed', () => {
-    const app = TestBed.createComponent(App).componentInstance;
+    const app = TestBed.createComponent(CatalogPage).componentInstance;
     const api = app.catalog.allApis[0];
 
     app.toggleFavorite(api);
-    const restored = TestBed.createComponent(App).componentInstance;
+    const restored = TestBed.createComponent(CatalogPage).componentInstance;
     restored.section.set('favorites');
     expect(restored.filteredApis()).toEqual([api]);
 

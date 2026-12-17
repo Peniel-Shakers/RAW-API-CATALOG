@@ -1,5 +1,5 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { ApiConsumer } from './models/api.model';
+import { ApiConsumer } from '../models/api.model';
 
 @Component({
   selector: 'app-consumer-logo',

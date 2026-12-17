@@ -1,11 +1,7 @@
-import { Pagination } from './pagination';
+import { Pagination } from '../../shared/pagination';
 import { Component, ElementRef, inject, computed, input, linkedSignal, output, signal } from '@angular/core';
-import { BankingApi, ConsumerProfile } from './models/api.model';
-import { ConsumerLogo } from './consumer-logo';
-
-export function searchable(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-}
+import { BankingApi, ConsumerProfile } from '../../models/api.model';
+import { ConsumerLogo } from '../../shared/consumer-logo';
 
 const fields = {
   category: 'Catégorie', partner: 'Partenaire', status: 'Statut', domains: 'Domaine',
