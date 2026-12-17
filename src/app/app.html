@@ -249,7 +249,7 @@
 <p class="sr-only" role="status">{{ announcement() }}</p>
 
 <dialog #detailDialog class="detail-dialog" aria-labelledby="detail-title" (close)="onDialogClose()"
-  (click)="$event.target === detailDialog && closeDetail()">
+  (click)="closeOnBackdrop($event, detailDialog)">
   @if (detail(); as selected) {
     <div class="detail-body">
       <header class="detail-top">
@@ -271,13 +271,75 @@
           <h2 id="detail-title" #dialogTitle tabindex="-1">{{ api.name }}</h2>
           <p>{{ api.description }}</p>
         </div>
-        @if (api.method || api.url || api.params.length) {
-          <dl class="api-metadata">
-            @if (api.method) { <div><dt>Méthode</dt><dd>{{ api.method }}</dd></div> }
-            @if (api.url) { <div><dt>Adresse</dt><dd>{{ api.url }}</dd></div> }
-            @if (api.params.length) { <div><dt>Paramètres</dt><dd>{{ api.params.join(', ') }}</dd></div> }
-          </dl>
-        }
+        <div class="detail-section">
+          <button type="button" class="detail-row history-button" aria-haspopup="dialog"
+            (click)="historyDialog.showModal()">
+            <span class="api-icon"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span>
+            Historique des URL et paramètres
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+        <dialog #historyDialog class="detail-dialog history-dialog" aria-labelledby="history-title"
+          (click)="closeOnBackdrop($event, historyDialog)">
+          <div class="detail-body">
+            <header class="detail-top">
+              <button type="button" class="button-back" autofocus (click)="historyDialog.close()">
+                <svg class="icon previous" aria-hidden="true"><use href="#i-arrow"/></svg> Retour à la fiche
+              </button>
+              <button type="button" class="icon-button dialog-close" aria-label="Fermer l’historique"
+                (click)="historyDialog.close()">
+                <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+              </button>
+            </header>
+            <div class="detail-intro">
+              <span class="detail-label">URL et paramètres</span>
+              <h2 id="history-title">{{ api.name }}</h2>
+            </div>
+            <section class="detail-section" aria-labelledby="url-history">
+              <h3 id="url-history">Historique des URL
+                @if (api.method) { <span>{{ api.method }}</span> }
+              </h3>
+              @for (url of api.urls; track $index) {
+                <div class="url-entry">
+                  <strong>{{ url.version }}</strong>
+                  <code>{{ url.link }}</code>
+                </div>
+              } @empty {
+                <p class="detail-empty">Aucune URL renseignée.</p>
+              }
+            </section>
+            <section class="detail-section" aria-labelledby="request-params">
+              <h3 id="request-params">Paramètres par version</h3>
+              @for (params of api.params; track params.version; let latest = $first) {
+                <details class="request-version" name="request-versions" [open]="latest">
+                  <summary>Version {{ params.version }}</summary>
+                  <dl>
+                    <dt>En-têtes</dt>
+                    <dd><pre>{{ params.headers ? (params.headers | json) : 'Non renseignés' }}</pre></dd>
+                    @if (params.path) {
+                      <dt>Paramètres de chemin</dt>
+                      <dd><pre>{{ params.path | json }}</pre></dd>
+                    }
+                    @if (params.query) {
+                      <dt>Paramètres de requête</dt>
+                      <dd><pre>{{ params.query | json }}</pre></dd>
+                    }
+                    <dt>Corps de la requête</dt>
+                    <dd>
+                      @if (params.body) {
+                        <pre>{{ params.body | json }}</pre>
+                      } @else {
+                        {{ params.body === null ? 'Aucun corps de requête' : 'Non renseigné' }}
+                      }
+                    </dd>
+                  </dl>
+                </details>
+              } @empty {
+                <p class="detail-empty">Aucun paramètre renseigné.</p>
+              }
+            </section>
+          </div>
+        </dialog>
         <section class="detail-section" aria-labelledby="detail-apps">
           <h3 id="detail-apps">Applications consommatrices</h3>
           @for (consumer of api.consumers; track consumer.name; let index = $index) {

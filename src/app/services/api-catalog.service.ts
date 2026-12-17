@@ -1,11 +1,19 @@
 import { Injectable } from '@angular/core';
 import data from '../data/apis.json';
 import profiles from '../data/consumers.json';
-import { ApiConsumer, BankingApi, ConsumerProfile } from '../models/api.model';
+import { ApiConsumer, ApiParameters, BankingApi, ConsumerProfile } from '../models/api.model';
 
 const consumerDetails: Record<string, Partial<ApiConsumer>> = profiles;
 
 const collator = new Intl.Collator('fr', { sensitivity: 'base' });
+
+const versions = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
+
+export function newestFirst<T extends { version: string }>(entries: readonly T[] | null): T[] {
+  return [...(entries ?? [])].sort((a, b) =>
+    versions.compare(b.version.replace(/^v/i, ''), a.version.replace(/^v/i, '')),
+  );
+}
 
 @Injectable({ providedIn: 'root' })
 export class ApiCatalogService {
@@ -13,6 +21,8 @@ export class ApiCatalogService {
     ...entry,
     id: index + 1,
     method: entry.type,
+    urls: newestFirst(entry.urls),
+    params: newestFirst<ApiParameters>(entry.params),
     consumers: (entry.consumers as ApiConsumer[]).map((consumer) => ({
       ...consumer,
       ...consumerDetails[consumer.name],

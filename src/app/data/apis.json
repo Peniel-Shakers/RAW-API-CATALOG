@@ -5,7 +5,7 @@
             "description": "Annulation d'une alerte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -13,7 +13,7 @@
             "description": "Annulation d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -21,7 +21,7 @@
             "description": "Annulation d'un avenant automatique de dépôt à terme.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -29,7 +29,7 @@
             "description": "Levée d'opposition sur une carte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -37,7 +37,7 @@
             "description": "Levée d'opposition sur une carte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -45,7 +45,7 @@
             "description": "Annulation d'une certification de cheque",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -53,7 +53,7 @@
             "description": "Levée d'une opposition sur chèque.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -61,7 +61,7 @@
             "description": "Annulation d'un lien garantie-engagement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -69,7 +69,7 @@
             "description": "Annulation d'une adresse d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -77,7 +77,7 @@
             "description": "Annulation d'une adresse email d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -85,7 +85,7 @@
             "description": "Annulation d'une limite d'un groupe de clients.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -93,7 +93,7 @@
             "description": "Annulation d'une limite client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -101,7 +101,7 @@
             "description": "Annulation d'un numéro de téléphone d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -109,7 +109,7 @@
             "description": "Annulation d'une autorisation de prélèvement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -117,7 +117,7 @@
             "description": "Levée d'une réservation de fonds.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -125,7 +125,7 @@
             "description": "Annulation de caution.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -133,7 +133,7 @@
             "description": "Annulation de souscription MT940.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -141,7 +141,7 @@
             "description": "Annulation de souscription MT942.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -149,7 +149,7 @@
             "description": "Annulation d'une souscription de produit.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -157,7 +157,7 @@
             "description": "Suppression d'un transfert unitaire differe non encore execute",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -165,7 +165,7 @@
             "description": "Suppression d'un transfert permanent",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -173,7 +173,7 @@
             "description": "Levée d'une opposition client ou compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -181,7 +181,7 @@
             "description": "Tombée anticipée de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -189,7 +189,7 @@
             "description": "Annulation de DAT jour.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -197,7 +197,7 @@
             "description": "Création d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -205,7 +205,7 @@
             "description": "Création de l'adresse liée à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -213,7 +213,7 @@
             "description": "Création de l'adresse email liée à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -221,7 +221,7 @@
             "description": "Création d'une donnée complémentaire liée à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -229,7 +229,7 @@
             "description": "Création d'un numéro de téléphone lié à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -237,7 +237,7 @@
             "description": "Création d'une convention.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -245,7 +245,7 @@
             "description": "Service de création d'alerte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -253,7 +253,7 @@
             "description": "Création d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -261,7 +261,7 @@
             "description": "Service de tombée anticipée d'un dossier de crédit amortissable",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -269,7 +269,7 @@
             "description": "Validation finale d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -277,7 +277,7 @@
             "description": "Déblocage de fonds d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -285,7 +285,7 @@
             "description": "Validation banque ou client d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -293,7 +293,7 @@
             "description": "Génération automatique d'avenant de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -305,7 +305,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -317,7 +317,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -329,7 +329,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -341,7 +341,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -353,7 +353,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -365,7 +365,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -373,7 +373,7 @@
             "description": "creation d'une certification de cheque",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -381,7 +381,7 @@
             "description": "Création d'une commande de chéquier.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -389,7 +389,7 @@
             "description": "Création d'une opposition sur chèque.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -397,7 +397,7 @@
             "description": "Service de création d'une garantie.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -405,7 +405,7 @@
             "description": "création d'un lien entre garantie et engagement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -417,7 +417,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -429,7 +429,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -441,7 +441,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -453,7 +453,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -461,7 +461,7 @@
             "description": "Création d'une limite pour un groupe de client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -473,7 +473,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -481,7 +481,7 @@
             "description": "Création d'une limite client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -493,7 +493,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -501,7 +501,7 @@
             "description": "Création d'un actionnaire d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -509,7 +509,7 @@
             "description": "Création d'une autorisation de prélèvement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -517,7 +517,7 @@
             "description": "Création d'un document dans le workflow documentaire",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -525,7 +525,7 @@
             "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -533,7 +533,7 @@
             "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -541,7 +541,7 @@
             "description": "Insertion ou mise à jour d'une facture et/ou d'un contrat dans le référentiel.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -549,7 +549,7 @@
             "description": "Création d'un règlement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -557,7 +557,7 @@
             "description": "Création d'un règlement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -565,7 +565,7 @@
             "description": "Création d'un règlement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -573,7 +573,7 @@
             "description": "Création d'un remdoc export en pré-saisie.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -581,7 +581,7 @@
             "description": "Création d'une population de facturation libre.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -589,7 +589,7 @@
             "description": "Création d'une réservation de fonds.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -597,7 +597,7 @@
             "description": "Service de création d'un garant.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -605,7 +605,7 @@
             "description": "Ce service permet la création d'un dossier de Remdoc Import en pré-saisie",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -613,7 +613,7 @@
             "description": "Création d'un credoc import en pré-saisie.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -631,7 +631,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -643,7 +643,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -651,7 +651,7 @@
             "description": "Création de caution.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -659,7 +659,7 @@
             "description": "Création d'une demande de financement IDC.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -667,7 +667,7 @@
             "description": "Création d'un financement crédit amortissable dans une demande d'instruction de crédit.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -675,7 +675,7 @@
             "description": "Création de l'objet (description du projet) d'un financement",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -683,7 +683,7 @@
             "description": "Création de souscription MT940.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -691,7 +691,7 @@
             "description": "Création de souscription MT942.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -699,7 +699,7 @@
             "description": "Création d'une autorisation de découvert.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -707,7 +707,7 @@
             "description": "Programme de création des informations PPE d'un client ou d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -715,7 +715,7 @@
             "description": "Création d'une souscription de produit.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -723,7 +723,7 @@
             "description": "Création d'un dossier de scoring.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -731,7 +731,7 @@
             "description": "Création d'un dossier de scoring.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -749,7 +749,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -757,7 +757,7 @@
             "description": "Creation d'un transfert unitaire immediat ou differe",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -765,7 +765,7 @@
             "description": "Validation de la creation d'un transfert unitaire immediat ou differe",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -783,7 +783,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -791,7 +791,7 @@
             "description": "Création d'une demande de carnets de LCN.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -799,7 +799,7 @@
             "description": "Creation d'un transfert permanent",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -807,7 +807,7 @@
             "description": "Création d'une opposition client ou compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -815,7 +815,7 @@
             "description": "Création des avenants pour les dépôts à terme.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -823,7 +823,7 @@
             "description": "Création d'une nomenclature.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -831,7 +831,7 @@
             "description": "Création d'un DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -875,9 +875,65 @@
                     "name": "WALLET TO BANK ORANGE MONEY"
                 }
             ],
-            "type": null,
-            "url": null,
-            "params": []
+            "type": "POST",
+            "urls": [
+                {
+                    "version": "v3",
+                    "link": "https://api.rawbank.example/v3/transfers"
+                },
+                {
+                    "version": "v2",
+                    "link": "https://api.rawbank.example/v2/transfers"
+                },
+                {
+                    "version": "v1",
+                    "link": "https://api.rawbank.example/v1/transfers"
+                }
+            ],
+            "params": [
+                {
+                    "version": "v3",
+                    "headers": {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json",
+                        "Idempotency-Key": "demo-transfer-42"
+                    },
+                    "body": {
+                        "source": "DEMO-001",
+                        "destination": "DEMO-002",
+                        "amount": 25000,
+                        "currency": "CDF",
+                        "reference": "VIR-DEMO-42"
+                    }
+                },
+                {
+                    "version": "v2",
+                    "headers": {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": {
+                        "source": "DEMO-001",
+                        "destination": "DEMO-002",
+                        "amount": 25000,
+                        "currency": "CDF",
+                        "reference": "VIR-DEMO-42"
+                    }
+                },
+                {
+                    "version": "v1",
+                    "headers": {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": {
+                        "source": "DEMO-001",
+                        "destination": "DEMO-002",
+                        "amount": 25000,
+                        "currency": "CDF"
+                    }
+                }
+            ]
         },
         {
             "name": "getAccountActivity",
@@ -894,7 +950,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -902,7 +958,7 @@
             "description": "Service de récupération du détail des adresses.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -910,7 +966,7 @@
             "description": "Détail des soldes et cumuls d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -918,7 +974,7 @@
             "description": "Liste des contactes du compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -926,7 +982,7 @@
             "description": "Restitution de la convention d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -973,16 +1029,67 @@
                     "name": "WALLET TO BANK ORANGE MONEY"
                 }
             ],
-            "type": null,
-            "url": null,
-            "params": []
+            "type": "GET",
+            "urls": [
+                {
+                    "version": "v3",
+                    "link": "https://api.rawbank.example/v3/accounts/{accountId}"
+                },
+                {
+                    "version": "v2",
+                    "link": "https://api.rawbank.example/v2/accounts/{accountId}"
+                },
+                {
+                    "version": "v1",
+                    "link": "https://api.rawbank.example/v1/accounts/{accountId}"
+                }
+            ],
+            "params": [
+                {
+                    "version": "v3",
+                    "headers": {
+                        "Accept": "application/json"
+                    },
+                    "body": null,
+                    "path": {
+                        "accountId": "DEMO-001"
+                    },
+                    "query": {
+                        "includeBalance": true,
+                        "currency": "CDF"
+                    }
+                },
+                {
+                    "version": "v2",
+                    "headers": {
+                        "Accept": "application/json"
+                    },
+                    "body": null,
+                    "path": {
+                        "accountId": "DEMO-001"
+                    },
+                    "query": {
+                        "includeBalance": true
+                    }
+                },
+                {
+                    "version": "v1",
+                    "headers": {
+                        "Accept": "application/json"
+                    },
+                    "body": null,
+                    "path": {
+                        "accountId": "DEMO-001"
+                    }
+                }
+            ]
         },
         {
             "name": "getAccountEmailAddressList",
             "description": "Service de récupération des adresses emails.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -990,7 +1097,7 @@
             "description": "Liste des attributs libres d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -998,7 +1105,7 @@
             "description": "Liste des mouvements de l'historique d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1016,7 +1123,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1031,7 +1138,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1039,7 +1146,7 @@
             "description": "Liste des alertes.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1047,7 +1154,7 @@
             "description": "Détail d'un crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1055,7 +1162,7 @@
             "description": "Détail des conditions financières applicables à un dossier de crédit.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1063,7 +1170,7 @@
             "description": "Liste des échéances d'un crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1071,7 +1178,7 @@
             "description": "Simulation d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1079,7 +1186,7 @@
             "description": "Détail des conditions d'assurances applicables à un dossier de crédit.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1087,7 +1194,7 @@
             "description": "Liste des crédits amortissables.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1095,7 +1202,7 @@
             "description": "Authentification d'une application externe.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1113,7 +1220,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1131,7 +1238,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1139,7 +1246,7 @@
             "description": "Liste des API disponibles.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1147,7 +1254,7 @@
             "description": "Détail de l'adresse d'une banque.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1155,7 +1262,7 @@
             "description": "Detail d'une banque.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1170,7 +1277,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1185,7 +1292,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1193,7 +1300,7 @@
             "description": "Détail d'un effet de change.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1201,7 +1308,7 @@
             "description": "Liste des effets.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1209,7 +1316,7 @@
             "description": "Détail d'un effet de change reçu d'autres banques.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1217,7 +1324,7 @@
             "description": "Liste des effets autres banques.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1225,7 +1332,7 @@
             "description": "Liste des marques.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1233,7 +1340,7 @@
             "description": "Liste des informations d'une carte, de son compte principal et du client porteur dont une modification est à notifier.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1254,7 +1361,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1275,7 +1382,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1296,7 +1403,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1304,7 +1411,7 @@
             "description": "Liste des demandes de chéquiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1312,7 +1419,7 @@
             "description": "Détail d'un bon de caisse.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1320,7 +1427,7 @@
             "description": "Liste des bons de caisse.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1328,7 +1435,7 @@
             "description": "Détail d'une simulation de bon de caisse.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1336,7 +1443,7 @@
             "description": "Simulation de création d'un lien garantie-engagement",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1344,7 +1451,7 @@
             "description": "Consultation d'une garantie.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1352,7 +1459,7 @@
             "description": "Liste des garanties.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1360,7 +1467,7 @@
             "description": "Recherche d'une condition applicable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1405,7 +1512,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1413,7 +1520,7 @@
             "description": "Profil actif d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1421,7 +1528,7 @@
             "description": "Détail de l'adresse d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1429,7 +1536,7 @@
             "description": "Liste des adresses d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1437,7 +1544,7 @@
             "description": "Détail des patrimoines d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1445,7 +1552,7 @@
             "description": "Détail des informations budgétaires d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1453,7 +1560,7 @@
             "description": "Liste du (ou des) enfant(s) d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1461,7 +1568,7 @@
             "description": "Liste des contacts d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1476,7 +1583,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1484,7 +1591,7 @@
             "description": "Liste des documents d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1492,7 +1599,7 @@
             "description": "Liste des produits crédits éligibles pour un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1507,7 +1614,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1515,7 +1622,7 @@
             "description": "Liste des dossiers d'image globale.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1523,7 +1630,7 @@
             "description": "Liste des données financières d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1531,7 +1638,7 @@
             "description": "Détail des attributs libres d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1539,7 +1646,7 @@
             "description": "Liste de groupes clients.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1547,7 +1654,7 @@
             "description": "Liste des opérations internationales d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1565,7 +1672,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1573,7 +1680,7 @@
             "description": "Détail des dirigeants d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1581,7 +1688,7 @@
             "description": "Liste des clients.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1596,7 +1703,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1604,7 +1711,7 @@
             "description": "Liste des emplois et revenus d'un client particulier.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1612,7 +1719,7 @@
             "description": "Liste des comptes pour lesquels le client dispose d'une procuration.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1620,7 +1727,7 @@
             "description": "Liste des relations d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1628,7 +1735,7 @@
             "description": "Détail des actionnaires d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1636,7 +1743,7 @@
             "description": "Détail des frais de mise en place d'une autorisation de prélèvement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1644,7 +1751,7 @@
             "description": "Liste des autorisations de prélèvement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1652,7 +1759,7 @@
             "description": "Service d'échange avec logiciel tiers",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1660,7 +1767,7 @@
             "description": "Service d'échange avec logiciel tiers",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1668,7 +1775,7 @@
             "description": "Liste des documents.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1676,7 +1783,7 @@
             "description": "Liste des modules et natures de documents GED",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1684,7 +1791,7 @@
             "description": "Récupération d'une liste de notifications de documents.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1692,7 +1799,7 @@
             "description": "Liste des demandes de documents GED.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1700,7 +1807,7 @@
             "description": "Liste des crédits documentaires (CREDOC).",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1708,7 +1815,7 @@
             "description": "Liste des remises documentaires (REMDOC).",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1716,7 +1823,7 @@
             "description": "Recherche du détail des virements.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1724,7 +1831,7 @@
             "description": "Détail des frais applicables à un virement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1732,7 +1839,7 @@
             "description": "Liste des virements domestiques.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1740,7 +1847,7 @@
             "description": "Liste des virements domestiques.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1748,7 +1855,7 @@
             "description": "Liste des contrats.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1756,7 +1863,7 @@
             "description": "Liste des contrats.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1771,7 +1878,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1786,7 +1893,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1801,7 +1908,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1809,7 +1916,7 @@
             "description": "Liste des factures.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1817,7 +1924,7 @@
             "description": "Détail d'un paiement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1825,7 +1932,7 @@
             "description": "Détail d'un paiement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1843,7 +1950,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1861,7 +1968,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1879,7 +1986,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1887,7 +1994,7 @@
             "description": "Détail d'un fournisseur de services.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1895,7 +2002,7 @@
             "description": "Détail d'un fournisseur de services.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1903,7 +2010,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1911,7 +2018,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1919,7 +2026,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1927,7 +2034,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1935,7 +2042,7 @@
             "description": "Détail d'un employeur.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1943,7 +2050,7 @@
             "description": "Liste des employeurs.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1951,7 +2058,7 @@
             "description": "Liste des taux de change.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1959,7 +2066,7 @@
             "description": "Liste des réservations de fonds.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1967,7 +2074,7 @@
             "description": "Liste des réservations de fonds.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1975,7 +2082,7 @@
             "description": "Liste des limites et plafonds.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1983,7 +2090,7 @@
             "description": "Détail des autorisations plafonnées et limites d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1991,7 +2098,7 @@
             "description": "Liste des garants.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -1999,7 +2106,7 @@
             "description": "Liste des garants.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2007,7 +2114,7 @@
             "description": "Validation et détail des information d'un IBAN.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2015,7 +2122,7 @@
             "description": "recherche du détail des virements.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2023,7 +2130,7 @@
             "description": "Recherche d'une liste de virements internationaux.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2031,7 +2138,7 @@
             "description": "Liste des mouvements du jour d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2043,7 +2150,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2051,7 +2158,7 @@
             "description": "Liste des cautions.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2066,7 +2173,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2074,7 +2181,7 @@
             "description": "Ce service permet de retourner un dossier de CREDOC Export ou Import.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2082,7 +2189,7 @@
             "description": "Liste des nivellements.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2090,7 +2197,7 @@
             "description": "Liste des limites d'un client ou d'un groupe de clients.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2105,7 +2212,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2113,7 +2220,7 @@
             "description": "Liste des limites de marché d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2121,7 +2228,7 @@
             "description": "Détail d'une autorisation de découvert.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2129,7 +2236,7 @@
             "description": "Liste des autorisations de découvert.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2137,7 +2244,7 @@
             "description": "Restitution des informations des Personnes Politiquement Exposée",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2145,7 +2252,7 @@
             "description": "Restitution de la convention de vente d'un package.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2153,7 +2260,7 @@
             "description": "Détail d'une tarification.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2161,7 +2268,7 @@
             "description": "Restitution de la convention de vente d'un produit.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2169,7 +2276,7 @@
             "description": "Liste des produits et packages souscrits.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2177,7 +2284,7 @@
             "description": "Liste des chèques en recouvrement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2185,7 +2292,7 @@
             "description": "Liste des crédits revolving.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2193,7 +2300,7 @@
             "description": "Détail des données externes d'un modèle de score.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2201,7 +2308,7 @@
             "description": "Détail des données externes d'un modèle de score.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2209,7 +2316,7 @@
             "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2217,7 +2324,7 @@
             "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2225,7 +2332,7 @@
             "description": "Liste des oppositions.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2233,7 +2340,7 @@
             "description": "Liste des chèques en opposition.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2241,7 +2348,7 @@
             "description": "Liste des chèques en stock.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2249,7 +2356,7 @@
             "description": "Détail des avenants de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2257,7 +2364,7 @@
             "description": "Détail des conditions de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2265,7 +2372,7 @@
             "description": "Restitution d'un contrat de dépôt à terme.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2273,7 +2380,7 @@
             "description": "Détail d'un DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2281,7 +2388,7 @@
             "description": "Détail des attributs libres de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2289,7 +2396,7 @@
             "description": "Détail des générations d'avenants de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2297,7 +2404,7 @@
             "description": "Liste des taux d'intérêts progressifs de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2312,7 +2419,7 @@
                 }
             ],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2320,7 +2427,7 @@
             "description": "Simulation d'un DAT",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2328,7 +2435,7 @@
             "description": "Simulation d'un DAT",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2336,7 +2443,7 @@
             "description": "Détail d'une nomenclature.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2344,7 +2451,7 @@
             "description": "Liste des clés de nomenclatures.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2352,7 +2459,7 @@
             "description": "Liste des cles de nomenclatures.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2360,7 +2467,7 @@
             "description": "Détail d'une adresse d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2368,7 +2475,7 @@
             "description": "Détail d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2376,7 +2483,7 @@
             "description": "Liste des adresses email d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2384,7 +2491,7 @@
             "description": "Détail des attributs libre d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2392,7 +2499,7 @@
             "description": "Liste des tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2400,7 +2507,7 @@
             "description": "Liste des numéros de téléphone d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2408,7 +2515,7 @@
             "description": "Liste des types de DAT.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2416,7 +2523,7 @@
             "description": "Vérification des habilitations utilisateur.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2424,7 +2531,7 @@
             "description": "Modification du mot de passe d'une application externe.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2432,7 +2539,7 @@
             "description": "Modification d'un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2440,7 +2547,7 @@
             "description": "Modification d'une adresse liée à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2448,7 +2555,7 @@
             "description": "Modification des contacts liés à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2456,7 +2563,7 @@
             "description": "Modification d'une adresse email liée à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2464,7 +2571,7 @@
             "description": "Modification d'une donnée complémentaire liée à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2472,7 +2579,7 @@
             "description": "Modification d'un numéro de téléphone lié à un compte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2480,7 +2587,7 @@
             "description": "Modification d'un dossier de crédit amortissable.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2488,7 +2595,7 @@
             "description": "Modification d'une carte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2496,7 +2603,7 @@
             "description": "Modification d'une carte.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2504,7 +2611,7 @@
             "description": "Modification d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2512,7 +2619,7 @@
             "description": "Modification d'une adresse d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2520,7 +2627,7 @@
             "description": "Modification du patrimoine d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2528,7 +2635,7 @@
             "description": "Modification du budget d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2536,7 +2643,7 @@
             "description": "Modification des enfants d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2544,7 +2651,7 @@
             "description": "Modification des contacts d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2552,7 +2659,7 @@
             "description": "Modification des documents d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2560,7 +2667,7 @@
             "description": "Modification d'une adresse email d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2568,7 +2675,7 @@
             "description": "Modification des données financières d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2576,7 +2683,7 @@
             "description": "Modification d'une donnée complémentaire d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2584,7 +2691,7 @@
             "description": "Modification de la limite d'un groupe de clients.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2592,7 +2699,7 @@
             "description": "Modification d'une pièce d'identité d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2600,7 +2707,7 @@
             "description": "Modification des opérations à l'étranger d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2608,7 +2715,7 @@
             "description": "Modification des comptes joints d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2616,7 +2723,7 @@
             "description": "Modification des dirigeants d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2624,7 +2731,7 @@
             "description": "Modification des limites clients.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2632,7 +2739,7 @@
             "description": "Modification d'un numéro de téléphone d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2640,7 +2747,7 @@
             "description": "Modification des Professions et revenus d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2648,7 +2755,7 @@
             "description": "Modification du profil d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2656,7 +2763,7 @@
             "description": "Modification d'un actionnaire d'un client.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2664,7 +2771,7 @@
             "description": "Levée d'une notification de document.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2672,7 +2779,7 @@
             "description": "Mise à jour de l'index d'un document.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2680,7 +2787,7 @@
             "description": "Ce service permet de modifier la situation du dossier KYC.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2688,7 +2795,7 @@
             "description": "Programme de modification des informations PPE d'un client ou d'un tiers.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2696,7 +2803,7 @@
             "description": "Modification d'un crédit revolving.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2704,7 +2811,7 @@
             "description": "Modification d'un transfert unitaire differe non encore eecute",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2712,7 +2819,7 @@
             "description": "Modification d'un transfert permanent",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         },
         {
@@ -2720,7 +2827,7 @@
             "description": "Suspension d'une autorisation de prélèvement.",
             "consumers": [],
             "type": null,
-            "url": null,
+            "urls": [],
             "params": []
         }
     ]

@@ -249,7 +249,7 @@ kbd { display: grid; place-items: center; width: 22px; height: 22px; margin-left
 .empty p { color: var(--muted); font-size: .86rem; }
 
 .detail-dialog {
-  width: min(600px, calc(100% - 24px));
+  width: min(660px, calc(100% - 24px));
   max-height: calc(100dvh - 32px);
   padding: 0;
   border: 1px solid #eae4d5;
@@ -284,9 +284,56 @@ kbd { display: grid; place-items: center; width: 22px; height: 22px; margin-left
 .detail-row .consumer-logo { height: 34px; }
 .detail-row > .icon { width: 15px; height: 15px; margin-left: auto; color: var(--muted); }
 .detail-footer { display: flex; justify-content: end; padding: 14px 24px; border-top: 1px solid var(--line); }
-.api-metadata { display: grid; gap: 10px; margin: 0 24px 16px; padding: 12px; background: #f8f7f2; border-radius: 8px; font-size: .84rem; }
-.api-metadata dt { font-weight: 600; }
-.api-metadata dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.history-button {
+  margin-top: 0;
+  padding: 12px;
+  background: #fffaf0;
+  border-color: #eedcb4;
+  font-weight: 600;
+  font-size: .92rem;
+}
+.history-button:hover { background: var(--gold-wash); }
+.history-dialog::backdrop { background: #18150e73; }
+.history-dialog .detail-intro { gap: 5px; }
+.url-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .88rem;
+}
+.url-entry strong { color: var(--muted); }
+.url-entry:first-of-type strong { color: var(--gold-deep); }
+.url-entry code { overflow-wrap: anywhere; }
+.request-version {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: .88rem;
+}
+.request-version[open] { border-color: #ead7ae; }
+.request-version summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 600;
+  border-radius: 9px;
+  scroll-margin-top: 62px;
+}
+.request-version[open] summary { background: #fff8e8; color: #674506; }
+.request-version dl { margin: 0 14px 14px; }
+.request-version dt { margin: 12px 0 5px; font-weight: 600; }
+.request-version dd { margin: 0; color: var(--muted); }
+.request-version pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #24221e;
+  color: #fff2d6;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 196px minmax(0, 1fr); }

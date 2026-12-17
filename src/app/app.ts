@@ -1,5 +1,6 @@
 import { Component, computed, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
 import { ApiConsumer, BankingApi, ConsumerProfile } from './models/api.model';
+import { JsonPipe } from '@angular/common';
 import { ConsumerLogo } from './consumer-logo';
 import { ApiCatalogService } from './services/api-catalog.service';
 
@@ -17,7 +18,7 @@ function searchable(value: string): string {
 
 @Component({
   selector: 'app-root',
-  imports: [ConsumerLogo],
+  imports: [ConsumerLogo, JsonPipe],
   templateUrl: './app.html',
   host: { '(document:keydown)': 'handleShortcut($event)' },
 })
@@ -159,6 +160,10 @@ export class App implements OnDestroy {
     this.dialog().nativeElement.close();
   }
 
+  closeOnBackdrop(event: MouseEvent, dialog: HTMLDialogElement): void {
+    if (event.target === dialog) dialog.close();
+  }
+
   ngOnDestroy(): void {
     this.backdropListeners?.abort();
   }
@@ -205,7 +210,7 @@ export class App implements OnDestroy {
     this.backdropListeners = new AbortController();
     const options = { passive: false, capture: true, signal: this.backdropListeners.signal };
     const preventScroll = (event: Event) => {
-      if (event.target === dialog) event.preventDefault();
+      if (event.target instanceof HTMLDialogElement) event.preventDefault();
     };
     dialog.ownerDocument.addEventListener('wheel', preventScroll, options);
     dialog.ownerDocument.addEventListener('touchmove', preventScroll, options);
@@ -217,6 +222,7 @@ export class App implements OnDestroy {
       if (!dialog.open) return;
       const trigger = triggerId ? dialog.querySelector<HTMLElement>(`[id="${CSS.escape(triggerId)}"]`) : null;
       const target = trigger ?? this.dialogTitle()?.nativeElement;
+      if (!trigger) dialog.querySelector('.detail-body')?.scrollTo(0, 0);
       target?.focus();
     });
   }
