@@ -144,7 +144,115 @@
           }
         </div>
 
-        @if (section() === 'consumers') {
+        @if (section() !== 'consumers') {
+          <div class="view-tools">
+            <details class="facets">
+              <summary>Filtres avancés @if (filterCount()) { ({{ filterCount() }}) }</summary>
+              <div class="criteria">
+                @for (facet of facets; track facet.key) {
+                  @if (facet.options.length) {
+                  <label>{{ facet.label }}
+                    <select #choice [value]="criteria()[facet.key] || ''" (change)="setCriterion(facet.key, choice.value)">
+                      <option value="">Tous</option>
+                      @for (option of facet.options; track option) {
+                        <option [value]="option">{{ option }}</option>
+                      }
+                    </select>
+                  </label>
+                  }
+                }
+              </div>
+            </details>
+            <div class="view-switch" role="group" aria-label="Affichage du catalogue">
+              <button type="button" [attr.aria-pressed]="!mapMode()" (click)="mapMode.set(false)">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/>
+                </svg>
+                Tableau
+              </button>
+              <button type="button" [attr.aria-pressed]="mapMode()" (click)="mapMode.set(true)">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <path d="M8 12h3V5h4m-4 7v7h4"/>
+                </svg>
+                Cartographie
+              </button>
+            </div>
+          </div>
+          @if (filterCount()) {
+            <div class="chips">
+              @for (facet of facets; track facet.key) {
+                @if (criteria()[facet.key]; as value) {
+                  <button type="button" (click)="setCriterion(facet.key, '')">{{ facet.label }} · {{ value }} ×</button>
+                }
+              }
+              <button type="button" (click)="resetFilters()">Tout effacer</button>
+            </div>
+          }
+        }
+
+        @if (mapMode() && mapApi(); as source) {
+          <section class="network" aria-label="Cartographie des dépendances">
+            <div class="filter-group" role="group" aria-label="Point de départ">
+              <button type="button" [attr.aria-pressed]="!byConsumer()" (click)="byConsumer.set(false)">Par API</button>
+              <button type="button" [attr.aria-pressed]="byConsumer()" (click)="byConsumer.set(true)">Par consommateur</button>
+            </div>
+            @if (byConsumer()) {
+              @if (mapConsumer(); as client) {
+                <label>Application à explorer
+                  <select #clientChoice (change)="selectedConsumer.set(clientChoice.value)">
+                    @for (item of mapConsumers(); track item.name) {
+                      <option [selected]="item.name === client.name" [value]="item.name">{{ item.name }}</option>
+                    }
+                  </select>
+                </label>
+                <div class="branches">
+                  <button type="button" class="source-node" (click)="openConsumer(client, $event.currentTarget)">
+                    {{ client.name }}
+                    <small>{{ associatedApis().length }} API sur {{ client.apis.length }}</small>
+                  </button>
+                  <div class="targets">
+                    @for (item of associatedApis(); track item.name) {
+                      <button type="button" class="detail-row" (click)="openApi(item, $event.currentTarget)">
+                        <span class="api-icon"><svg class="icon" aria-hidden="true"><use href="#i-brackets"/></svg></span>
+                        {{ item.name }}
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else {
+                <p class="detail-empty">Aucun consommateur associé aux API sélectionnées.</p>
+              }
+            } @else {
+              <label>API à explorer · {{ filteredApis().length }} résultats
+                <select #origin (change)="selectedApi.set(origin.value)">
+                  @for (item of filteredApis(); track item.name) {
+                    <option [selected]="item.name === source.name" [value]="item.name">{{ item.name }}</option>
+                  }
+                </select>
+              </label>
+              <div class="branches">
+                <button type="button" class="source-node" (click)="openApi(source, $event.currentTarget)">
+                  <small>{{ source.category }}</small>
+                  {{ source.name }}
+                  <small>{{ source.consumers.length }} application{{ source.consumers.length === 1 ? '' : 's' }}</small>
+                </button>
+                <div class="targets">
+                  @for (consumer of source.consumers; track consumer.name) {
+                    <button type="button" class="detail-row" (click)="openConsumer(consumer, $event.currentTarget)">
+                      <app-consumer-logo [consumer]="consumer"/>
+                      {{ consumer.name }}
+                      <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+                    </button>
+                  } @empty {
+                    <p class="detail-empty">Aucune application associée.</p>
+                  }
+                </div>
+              </div>
+            }
+          </section>
+        } @else if (section() === 'consumers') {
           <p class="result-count" aria-live="polite">{{ visibleConsumers().length }} application{{ visibleConsumers().length === 1 ? '' : 's' }}</p>
           <div class="consumer-grid">
             @for (consumer of visibleConsumers(); track consumer.name) {
@@ -181,7 +289,7 @@
                       <th scope="row">
                         <button class="api-name" type="button" (click)="openApi(api, $event.currentTarget)">
                           <span class="api-icon"><svg class="icon" aria-hidden="true"><use href="#i-brackets"/></svg></span>
-                          <span class="api-title">{{ api.name }}</span>
+                          <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
                         </button>
                       </th>
                       <td class="api-description">{{ api.description }}</td>
@@ -248,7 +356,7 @@
 
 <p class="sr-only" role="status">{{ announcement() }}</p>
 
-<dialog #detailDialog class="detail-dialog" aria-labelledby="detail-title" (close)="onDialogClose()"
+<dialog #detailDialog class="detail-dialog" aria-labelledby="detail-title" (close)="onDialogClose()" (cancel)="$event.preventDefault(); closeDetail()"
   (click)="closeOnBackdrop($event, detailDialog)">
   @if (detail(); as selected) {
     <div class="detail-body">
@@ -260,6 +368,7 @@
         } @else {
           <span class="detail-label">{{ 'api' in selected ? 'Fiche API' : 'Application consommatrice' }}</span>
         }
+        <app-copy label="Copier le lien" [value]="shareLink()" />
         <button type="button" class="icon-button dialog-close" autofocus aria-label="Fermer la fiche" (click)="closeDetail()">
           <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
@@ -269,25 +378,27 @@
         <div class="detail-intro">
           <span class="metric-icon metric-gold"><svg class="icon" aria-hidden="true"><use href="#i-brackets"/></svg></span>
           <h2 id="detail-title" #dialogTitle tabindex="-1">{{ api.name }}</h2>
+          <span class="detail-label">{{ api.category }}</span>
           <p>{{ api.description }}</p>
         </div>
         <div class="detail-section">
           <button type="button" class="detail-row history-button" aria-haspopup="dialog"
-            (click)="historyDialog.showModal()">
+            (click)="showVersions(historyDialog)">
             <span class="api-icon"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span>
             Historique des URL et paramètres
             <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
         </div>
-        <dialog #historyDialog class="detail-dialog history-dialog" aria-labelledby="history-title"
+        <dialog (cancel)="$event.preventDefault(); closeVersions()" #historyDialog class="detail-dialog history-dialog" aria-labelledby="history-title"
           (click)="closeOnBackdrop($event, historyDialog)">
           <div class="detail-body">
             <header class="detail-top">
-              <button type="button" class="button-back" autofocus (click)="historyDialog.close()">
+              <button type="button" class="button-back" autofocus (click)="closeVersions()">
                 <svg class="icon previous" aria-hidden="true"><use href="#i-arrow"/></svg> Retour à la fiche
               </button>
-              <button type="button" class="icon-button dialog-close" aria-label="Fermer l’historique"
-                (click)="historyDialog.close()">
+              <app-copy label="Copier le lien" [value]="shareLink()" />
+        <button type="button" class="icon-button dialog-close" aria-label="Fermer l’historique"
+                (click)="closeVersions()">
                 <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
               </button>
             </header>
@@ -296,42 +407,50 @@
               <h2 id="history-title">{{ api.name }}</h2>
             </div>
             <section class="detail-section" aria-labelledby="url-history">
-              <h3 id="url-history">Historique des URL
-                @if (api.method) { <span>{{ api.method }}</span> }
-              </h3>
-              @for (url of api.urls; track $index) {
-                <div class="url-entry">
-                  <strong>{{ url.version }}</strong>
-                  <code>{{ url.link }}</code>
-                </div>
+              <h3 id="url-history">Historique des URL</h3>
+              @for (version of api.versions; track version.version) {
+                @for (endpoint of version.endpoints; track $index) {
+                  <div class="url-entry">
+                    <strong>{{ version.version }} {{ version.method }} {{ endpoint.environment }}</strong>
+                    <code>{{ endpoint.url || 'URL non renseignée' }}</code>
+                    @if (endpoint.url) { <app-copy [value]="endpoint.url" /> }
+                  </div>
+                } @empty {
+                  <p class="detail-empty">{{ version.version }} · URL non renseignée</p>
+                }
               } @empty {
                 <p class="detail-empty">Aucune URL renseignée.</p>
               }
             </section>
             <section class="detail-section" aria-labelledby="request-params">
               <h3 id="request-params">Paramètres par version</h3>
-              @for (params of api.params; track params.version; let latest = $first) {
+              @for (version of api.versions; track version.version; let latest = $first) {
                 <details class="request-version" name="request-versions" [open]="latest">
-                  <summary>Version {{ params.version }}</summary>
+                  <summary>Version {{ version.version }} {{ version.status }} {{ version.releaseDate }}</summary>
                   <dl>
-                    <dt>En-têtes</dt>
-                    <dd><pre>{{ params.headers ? (params.headers | json) : 'Non renseignés' }}</pre></dd>
-                    @if (params.path) {
-                      <dt>Paramètres de chemin</dt>
-                      <dd><pre>{{ params.path | json }}</pre></dd>
-                    }
-                    @if (params.query) {
-                      <dt>Paramètres de requête</dt>
-                      <dd><pre>{{ params.query | json }}</pre></dd>
-                    }
-                    <dt>Corps de la requête</dt>
-                    <dd>
-                      @if (params.body) {
-                        <pre>{{ params.body | json }}</pre>
-                      } @else {
-                        {{ params.body === null ? 'Aucun corps de requête' : 'Non renseigné' }}
+                    @if (version.request; as params) {
+                      <dt>En-têtes</dt>
+                      <dd>@if (params.headers) { <app-json [data]="params.headers"/> } @else { Non renseignés }</dd>
+                      @if (params.path) {
+                        <dt>Paramètres de chemin</dt><dd><app-json [data]="params.path"/></dd>
                       }
-                    </dd>
+                      @if (params.query) {
+                        <dt>Paramètres de requête</dt><dd><app-json [data]="params.query"/></dd>
+                      }
+                      <dt>Corps de la requête</dt>
+                      <dd>
+                        @if (params.body) { <app-json [data]="params.body"/> }
+                        @else { {{ params.body === null ? 'Aucun corps de requête' : 'Non renseigné' }} }
+                      </dd>
+                    } @else {
+                      <dt>Paramètres</dt><dd>Non renseignés</dd>
+                    }
+                    @if (version.responses?.length) {
+                      <dt>Réponses</dt><dd><app-json [data]="version.responses"/></dd>
+                    }
+                    @if (version.changes?.length) {
+                      <dt>Modifications</dt><dd>{{ version.changes?.join(' · ') }}</dd>
+                    }
                   </dl>
                 </details>
               } @empty {

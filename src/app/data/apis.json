@@ -4,297 +4,260 @@
             "name": "cancelAlert",
             "description": "Annulation d'une alerte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Notifications",
+            "versions": []
         },
         {
             "name": "cancelAmortizableLoan",
             "description": "Annulation d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "cancelAutomaticTDAnnex",
             "description": "Annulation d'un avenant automatique de dépôt à terme.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "cancelCardStoppage",
             "description": "Levée d'opposition sur une carte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "cancelCardStoppageV2",
             "description": "Levée d'opposition sur une carte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "cancelCertificationChq",
             "description": "Annulation d'une certification de cheque",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "cancelChequeStoppage",
             "description": "Levée d'une opposition sur chèque.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "cancelCollateral",
             "description": "Annulation d'un lien garantie-engagement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "cancelCustomerAddress",
             "description": "Annulation d'une adresse d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "cancelCustomerEmailAddress",
             "description": "Annulation d'une adresse email d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "cancelCustomerGroupLimit",
             "description": "Annulation d'une limite d'un groupe de clients.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "cancelCustomerLimit",
             "description": "Annulation d'une limite client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "cancelCustomerPhoneNumber",
             "description": "Annulation d'un numéro de téléphone d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "cancelDirectDebitAuthN",
             "description": "Annulation d'une autorisation de prélèvement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         },
         {
             "name": "cancelFundReservation",
             "description": "Levée d'une réservation de fonds.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "cancelLG",
             "description": "Annulation de caution.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "cancelMT940Subscription",
             "description": "Annulation de souscription MT940.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "cancelMT942Subscription",
             "description": "Annulation de souscription MT942.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "cancelProductSubscription",
             "description": "Annulation d'une souscription de produit.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "cancelSingleDomesticTransfer",
             "description": "Suppression d'un transfert unitaire differe non encore execute",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "cancelStandingOrderDomesticTransfer",
             "description": "Suppression d'un transfert permanent",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "cancelStoppage",
             "description": "Levée d'une opposition client ou compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "cancelTD",
             "description": "Tombée anticipée de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "cancelTodayTD",
             "description": "Annulation de DAT jour.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "createAccount",
             "description": "Création d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createAccountAddress",
             "description": "Création de l'adresse liée à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createAccountEmailAddress",
             "description": "Création de l'adresse email liée à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createAccountFreeAttribute",
             "description": "Création d'une donnée complémentaire liée à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createAccountPhoneNumber",
             "description": "Création d'un numéro de téléphone lié à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createAgreementSubscription",
             "description": "Création d'une convention.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "createAlert",
             "description": "Service de création d'alerte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Notifications",
+            "versions": []
         },
         {
             "name": "createAmortizableLoan",
             "description": "Création d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createAmortizableLoanEarlyRepayment",
             "description": "Service de tombée anticipée d'un dossier de crédit amortissable",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createAmortizableLoanFinalValidationStep",
             "description": "Validation finale d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createAmortizableLoanFundsRelease",
             "description": "Déblocage de fonds d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createAmortizableLoanIntermediateValidationStep",
             "description": "Validation banque ou client d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createAutomaticTDAnnex",
             "description": "Génération automatique d'avenant de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "createCard",
@@ -304,9 +267,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "createCardAffectation",
@@ -316,9 +278,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "createCardDelivrance",
@@ -328,9 +289,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "createCardStoppage",
@@ -340,9 +300,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "createCardStoppageV2",
@@ -352,9 +311,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "createCardV2",
@@ -364,49 +322,43 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "createCertificationChq",
             "description": "creation d'une certification de cheque",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "createChequeBookRequest",
             "description": "Création d'une commande de chéquier.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "createChequeStoppage",
             "description": "Création d'une opposition sur chèque.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "createCollateral",
             "description": "Service de création d'une garantie.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createCollateralCommitmentLink",
             "description": "création d'un lien entre garantie et engagement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createCustomer",
@@ -416,9 +368,8 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerAddress",
@@ -428,9 +379,8 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerEmailAddress",
@@ -440,9 +390,8 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerFreeAttribute",
@@ -452,17 +401,15 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerGroupLimit",
             "description": "Création d'une limite pour un groupe de client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerIdPaper",
@@ -472,17 +419,15 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerLimit",
             "description": "Création d'une limite client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerPhoneNumber",
@@ -492,129 +437,113 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createCustomerShareholder",
             "description": "Création d'un actionnaire d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createDirectDebitAuthN",
             "description": "Création d'une autorisation de prélèvement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         },
         {
             "name": "createDocument",
             "description": "Création d'un document dans le workflow documentaire",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "createECContract",
             "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "createECContractV2",
             "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "createECInvoice",
             "description": "Insertion ou mise à jour d'une facture et/ou d'un contrat dans le référentiel.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "createECPayment",
             "description": "Création d'un règlement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "createECPaymentV2",
             "description": "Création d'un règlement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "createECPaymentV3",
             "description": "Création d'un règlement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "createExportDocumentaryCollectionPreInput",
             "description": "Création d'un remdoc export en pré-saisie.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "createFreeBillingChargedPopulation",
             "description": "Création d'une population de facturation libre.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "createFundReservation",
             "description": "Création d'une réservation de fonds.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createGuarantor",
             "description": "Service de création d'un garant.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createImportDocumentaryCollectionPreInput",
             "description": "Ce service permet la création d'un dossier de Remdoc Import en pré-saisie",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "createImportLetterOfCreditPreInput",
             "description": "Création d'un credoc import en pré-saisie.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "createInternationalTransfer",
@@ -630,9 +559,8 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "createKYCFile",
@@ -642,97 +570,85 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createLG",
             "description": "Création de caution.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createLoanInstruction",
             "description": "Création d'une demande de financement IDC.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createLoanInstructionLinkingToAmortizableLoan",
             "description": "Création d'un financement crédit amortissable dans une demande d'instruction de crédit.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createLoanInstructionObjectProjectDescription",
             "description": "Création de l'objet (description du projet) d'un financement",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createMT940Subscription",
             "description": "Création de souscription MT940.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "createMT942Subscription",
             "description": "Création de souscription MT942.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "createOverdraftAuthN",
             "description": "Création d'une autorisation de découvert.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createPEPData",
             "description": "Programme de création des informations PPE d'un client ou d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "createProductSubscription",
             "description": "Création d'une souscription de produit.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "createScoringFile",
             "description": "Création d'un dossier de scoring.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createScoringFileV2",
             "description": "Création d'un dossier de scoring.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "createSendSMS",
@@ -748,25 +664,22 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Notifications",
+            "versions": []
         },
         {
             "name": "createSingleDomesticTransfer",
             "description": "Creation d'un transfert unitaire immediat ou differe",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "createSingleDomesticTransferValidation",
             "description": "Validation de la creation d'un transfert unitaire immediat ou differe",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "createSingleInternationalTransfer",
@@ -782,57 +695,50 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "createStandardBillOfExchangeRequest",
             "description": "Création d'une demande de carnets de LCN.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "createStandingOrderDomesticTransfer",
             "description": "Creation d'un transfert permanent",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "createStoppage",
             "description": "Création d'une opposition client ou compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "createTDAnnex",
             "description": "Création des avenants pour les dépôts à terme.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "createTableOfCode",
             "description": "Création d'une nomenclature.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "createTermDeposit",
             "description": "Création d'un DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "createTransfer",
@@ -875,63 +781,88 @@
                     "name": "WALLET TO BANK ORANGE MONEY"
                 }
             ],
-            "type": "POST",
-            "urls": [
+            "category": "Virements",
+            "versions": [
                 {
                     "version": "v3",
-                    "link": "https://api.rawbank.example/v3/transfers"
+                    "status": null,
+                    "releaseDate": null,
+                    "method": "POST",
+                    "endpoints": [
+                        {
+                            "environment": null,
+                            "url": "https://api.rawbank.example/v3/transfers"
+                        }
+                    ],
+                    "request": {
+                        "headers": {
+                            "Accept": "application/json",
+                            "Content-Type": "application/json",
+                            "Idempotency-Key": "demo-transfer-42"
+                        },
+                        "body": {
+                            "source": "DEMO-001",
+                            "destination": "DEMO-002",
+                            "amount": 25000,
+                            "currency": "CDF",
+                            "reference": "VIR-DEMO-42"
+                        }
+                    },
+                    "responses": [],
+                    "changes": []
                 },
                 {
                     "version": "v2",
-                    "link": "https://api.rawbank.example/v2/transfers"
+                    "status": null,
+                    "releaseDate": null,
+                    "method": "POST",
+                    "endpoints": [
+                        {
+                            "environment": null,
+                            "url": "https://api.rawbank.example/v2/transfers"
+                        }
+                    ],
+                    "request": {
+                        "headers": {
+                            "Accept": "application/json",
+                            "Content-Type": "application/json"
+                        },
+                        "body": {
+                            "source": "DEMO-001",
+                            "destination": "DEMO-002",
+                            "amount": 25000,
+                            "currency": "CDF",
+                            "reference": "VIR-DEMO-42"
+                        }
+                    },
+                    "responses": [],
+                    "changes": []
                 },
                 {
                     "version": "v1",
-                    "link": "https://api.rawbank.example/v1/transfers"
-                }
-            ],
-            "params": [
-                {
-                    "version": "v3",
-                    "headers": {
-                        "Accept": "application/json",
-                        "Content-Type": "application/json",
-                        "Idempotency-Key": "demo-transfer-42"
+                    "status": null,
+                    "releaseDate": null,
+                    "method": "POST",
+                    "endpoints": [
+                        {
+                            "environment": null,
+                            "url": "https://api.rawbank.example/v1/transfers"
+                        }
+                    ],
+                    "request": {
+                        "headers": {
+                            "Accept": "application/json",
+                            "Content-Type": "application/json"
+                        },
+                        "body": {
+                            "source": "DEMO-001",
+                            "destination": "DEMO-002",
+                            "amount": 25000,
+                            "currency": "CDF"
+                        }
                     },
-                    "body": {
-                        "source": "DEMO-001",
-                        "destination": "DEMO-002",
-                        "amount": 25000,
-                        "currency": "CDF",
-                        "reference": "VIR-DEMO-42"
-                    }
-                },
-                {
-                    "version": "v2",
-                    "headers": {
-                        "Accept": "application/json",
-                        "Content-Type": "application/json"
-                    },
-                    "body": {
-                        "source": "DEMO-001",
-                        "destination": "DEMO-002",
-                        "amount": 25000,
-                        "currency": "CDF",
-                        "reference": "VIR-DEMO-42"
-                    }
-                },
-                {
-                    "version": "v1",
-                    "headers": {
-                        "Accept": "application/json",
-                        "Content-Type": "application/json"
-                    },
-                    "body": {
-                        "source": "DEMO-001",
-                        "destination": "DEMO-002",
-                        "amount": 25000,
-                        "currency": "CDF"
-                    }
+                    "responses": [],
+                    "changes": []
                 }
             ]
         },
@@ -949,41 +880,36 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountAddressDetail",
             "description": "Service de récupération du détail des adresses.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountBalanceActivity",
             "description": "Détail des soldes et cumuls d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountContactList",
             "description": "Liste des contactes du compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountContract",
             "description": "Restitution de la convention d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountDetail",
@@ -1008,7 +934,7 @@
                     "name": "MNO PORTAL"
                 },
                 {
-                    "name":"IRMS"
+                    "name": "IRMS"
                 },
                 {
                     "name": "BANK TO WALLET M-PESA"
@@ -1029,58 +955,83 @@
                     "name": "WALLET TO BANK ORANGE MONEY"
                 }
             ],
-            "type": "GET",
-            "urls": [
+            "category": "Comptes",
+            "versions": [
                 {
                     "version": "v3",
-                    "link": "https://api.rawbank.example/v3/accounts/{accountId}"
+                    "status": null,
+                    "releaseDate": null,
+                    "method": "GET",
+                    "endpoints": [
+                        {
+                            "environment": null,
+                            "url": "https://api.rawbank.example/v3/accounts/{accountId}"
+                        }
+                    ],
+                    "request": {
+                        "headers": {
+                            "Accept": "application/json"
+                        },
+                        "body": null,
+                        "path": {
+                            "accountId": "DEMO-001"
+                        },
+                        "query": {
+                            "includeBalance": true,
+                            "currency": "CDF"
+                        }
+                    },
+                    "responses": [],
+                    "changes": []
                 },
                 {
                     "version": "v2",
-                    "link": "https://api.rawbank.example/v2/accounts/{accountId}"
+                    "status": null,
+                    "releaseDate": null,
+                    "method": "GET",
+                    "endpoints": [
+                        {
+                            "environment": null,
+                            "url": "https://api.rawbank.example/v2/accounts/{accountId}"
+                        }
+                    ],
+                    "request": {
+                        "headers": {
+                            "Accept": "application/json"
+                        },
+                        "body": null,
+                        "path": {
+                            "accountId": "DEMO-001"
+                        },
+                        "query": {
+                            "includeBalance": true
+                        }
+                    },
+                    "responses": [],
+                    "changes": []
                 },
                 {
                     "version": "v1",
-                    "link": "https://api.rawbank.example/v1/accounts/{accountId}"
-                }
-            ],
-            "params": [
-                {
-                    "version": "v3",
-                    "headers": {
-                        "Accept": "application/json"
+                    "status": null,
+                    "releaseDate": null,
+                    "method": "GET",
+                    "endpoints": [
+                        {
+                            "environment": null,
+                            "url": "https://api.rawbank.example/v1/accounts/{accountId}"
+                        }
+                    ],
+                    "request": {
+                        "headers": {
+                            "Accept": "application/json"
+                        },
+                        "body": null,
+                        "path": {
+                            "accountId": "DEMO-001"
+                        }
                     },
-                    "body": null,
-                    "path": {
-                        "accountId": "DEMO-001"
-                    },
-                    "query": {
-                        "includeBalance": true,
-                        "currency": "CDF"
-                    }
-                },
-                {
-                    "version": "v2",
-                    "headers": {
-                        "Accept": "application/json"
-                    },
-                    "body": null,
-                    "path": {
-                        "accountId": "DEMO-001"
-                    },
-                    "query": {
-                        "includeBalance": true
-                    }
-                },
-                {
-                    "version": "v1",
-                    "headers": {
-                        "Accept": "application/json"
-                    },
-                    "body": null,
-                    "path": {
-                        "accountId": "DEMO-001"
-                    }
+                    "responses": [],
+                    "changes": []
                 }
             ]
         },
@@ -1088,25 +1039,22 @@
             "name": "getAccountEmailAddressList",
             "description": "Service de récupération des adresses emails.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountFreeAttributesDetail",
             "description": "Liste des attributs libres d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountHistoryMovementList",
             "description": "Liste des mouvements de l'historique d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountList",
@@ -1122,9 +1070,8 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAccountPhoneNumberList",
@@ -1137,73 +1084,64 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getAlertList",
             "description": "Liste des alertes.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Notifications",
+            "versions": []
         },
         {
             "name": "getAmortizableLoanDetail",
             "description": "Détail d'un crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getAmortizableLoanFinancialConditionsDetail",
             "description": "Détail des conditions financières applicables à un dossier de crédit.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getAmortizableLoanInstallmentList",
             "description": "Liste des échéances d'un crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getAmortizableLoanInstallmentPlanSimulationDetail",
             "description": "Simulation d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getAmortizableLoanInsuranceConditionsDetail",
             "description": "Détail des conditions d'assurances applicables à un dossier de crédit.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getAmortizableLoanList",
             "description": "Liste des crédits amortissables.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getAuthenticateAPI",
             "description": "Authentification d'une application externe.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Accès et sécurité",
+            "versions": []
         },
         {
             "name": "getAutomaticDirectDebitList",
@@ -1219,9 +1157,8 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         },
         {
             "name": "getAutomaticDirectDebitListV2",
@@ -1237,33 +1174,29 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         },
         {
             "name": "getAvailableAPIList",
             "description": "Liste des API disponibles.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getBankAddressDetail",
             "description": "Détail de l'adresse d'une banque.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getBankDetail",
             "description": "Detail d'une banque.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getBaseRateList",
@@ -1276,9 +1209,8 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Devises et taux",
+            "versions": []
         },
         {
             "name": "getBeneficialOwnersDetail",
@@ -1291,57 +1223,50 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getBillOfExchangeDetail",
             "description": "Détail d'un effet de change.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getBillOfExchangeList",
             "description": "Liste des effets.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getBillOfExchangeOtherBankDetail",
             "description": "Détail d'un effet de change reçu d'autres banques.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getBillOfExchangeOtherBankList",
             "description": "Liste des effets autres banques.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getBrandList",
             "description": "Liste des marques.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getCardCustomerAccountNotificationList",
             "description": "Liste des informations d'une carte, de son compte principal et du client porteur dont une modification est à notifier.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "getCardDetail",
@@ -1360,9 +1285,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "getCardList",
@@ -1381,9 +1305,8 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "getCardTypeDetail",
@@ -1402,73 +1325,64 @@
                     "name": "SELECT SYSTEM"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "getChequeBookRequestList",
             "description": "Liste des demandes de chéquiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "getCoDDetail",
             "description": "Détail d'un bon de caisse.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getCoDList",
             "description": "Liste des bons de caisse.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getCoDSimulationDetail",
             "description": "Détail d'une simulation de bon de caisse.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getCollateralCommitmentLinkSimulationDetail",
             "description": "Simulation de création d'un lien garantie-engagement",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getCollateralDetail",
             "description": "Consultation d'une garantie.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getCollateralList",
             "description": "Liste des garanties.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getConditionEvaluation",
             "description": "Recherche d'une condition applicable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getCurrencyList",
@@ -1511,65 +1425,57 @@
                     "name": "WALLET TO BANK ORANGE MONEY"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Devises et taux",
+            "versions": []
         },
         {
             "name": "getCustomerActiveProfile",
             "description": "Profil actif d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerAddressDetail",
             "description": "Détail de l'adresse d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerAddressList",
             "description": "Liste des adresses d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerAssetsDetail",
             "description": "Détail des patrimoines d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerBudgetDetail",
             "description": "Détail des informations budgétaires d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerChildList",
             "description": "Liste du (ou des) enfant(s) d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerContactList",
             "description": "Liste des contacts d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerDetail",
@@ -1582,25 +1488,22 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerDocumentList",
             "description": "Liste des documents d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerEligibleLoanProductList",
             "description": "Liste des produits crédits éligibles pour un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerEmailAddressList",
@@ -1613,49 +1516,43 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerFileList",
             "description": "Liste des dossiers d'image globale.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerFinancialDataList",
             "description": "Liste des données financières d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerFreeAttributesDetail",
             "description": "Détail des attributs libres d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerGroupList",
             "description": "Liste de groupes clients.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerInternationalOperationList",
             "description": "Liste des opérations internationales d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerJointAccountsList",
@@ -1671,25 +1568,22 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerLeadersDetail",
             "description": "Détail des dirigeants d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerList",
             "description": "Liste des clients.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerPhoneNumberList",
@@ -1702,169 +1596,148 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerProfessionAndIncomeList",
             "description": "Liste des emplois et revenus d'un client particulier.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerProxyAccountsList",
             "description": "Liste des comptes pour lesquels le client dispose d'une procuration.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerRelationList",
             "description": "Liste des relations d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getCustomerShareholdersDetail",
             "description": "Détail des actionnaires d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getDirectDebitAuthNFeeDetail",
             "description": "Détail des frais de mise en place d'une autorisation de prélèvement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         },
         {
             "name": "getDirectDebitAuthNList",
             "description": "Liste des autorisations de prélèvement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         },
         {
             "name": "getDocumentDetail",
             "description": "Service d'échange avec logiciel tiers",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "getDocumentDetailV2",
             "description": "Service d'échange avec logiciel tiers",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "getDocumentList",
             "description": "Liste des documents.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "getDocumentModuleNatureList",
             "description": "Liste des modules et natures de documents GED",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "getDocumentNotificationList",
             "description": "Récupération d'une liste de notifications de documents.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "getDocumentReleaseList",
             "description": "Liste des demandes de documents GED.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "getDocumentaryCreditList",
             "description": "Liste des crédits documentaires (CREDOC).",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getDocumentaryRemittanceList",
             "description": "Liste des remises documentaires (REMDOC).",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getDomesticTransferDetail",
             "description": "Recherche du détail des virements.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "getDomesticTransferFeeDetail",
             "description": "Détail des frais applicables à un virement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "getDomesticTransferList",
             "description": "Liste des virements domestiques.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "getDomesticTransferListV2",
             "description": "Liste des virements domestiques.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "getECContractList",
             "description": "Liste des contrats.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECContractListV2",
             "description": "Liste des contrats.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECInvoiceDetail",
@@ -1877,9 +1750,8 @@
                     "name": "OTOJUSTE"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECInvoiceDetailV2",
@@ -1892,9 +1764,8 @@
                     "name": "OTOJUSTE"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECInvoiceList",
@@ -1907,33 +1778,29 @@
                     "name": "OTOJUSTE"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECInvoiceListV2",
             "description": "Liste des factures.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECPaymentDetail",
             "description": "Détail d'un paiement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECPaymentDetailV2",
             "description": "Détail d'un paiement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECPaymentList",
@@ -1949,9 +1816,8 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECPaymentListV2",
@@ -1967,9 +1833,8 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECPaymentListV3",
@@ -1985,161 +1850,141 @@
                     "name": "ILLICOCASH"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECProviderDetail",
             "description": "Détail d'un fournisseur de services.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECProviderDetailV2",
             "description": "Détail d'un fournisseur de services.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECProviderList",
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECProviderListV2",
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECProviderListV3",
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getECProviderListV4",
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Paiements",
+            "versions": []
         },
         {
             "name": "getEmployerDetail",
             "description": "Détail d'un employeur.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getEmployerList",
             "description": "Liste des employeurs.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getExchangeRateList",
             "description": "Liste des taux de change.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Devises et taux",
+            "versions": []
         },
         {
             "name": "getFundReservationList",
             "description": "Liste des réservations de fonds.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getFundReservationListV2",
             "description": "Liste des réservations de fonds.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getGlobalLimitList",
             "description": "Liste des limites et plafonds.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getGlobalLineDetail",
             "description": "Détail des autorisations plafonnées et limites d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getGuarantorList",
             "description": "Liste des garants.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getGuarantorListV2",
             "description": "Liste des garants.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getIBANDetail",
             "description": "Validation et détail des information d'un IBAN.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getInternationalTransferDetail",
             "description": "recherche du détail des virements.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "getInternationalTransferList",
             "description": "Recherche d'une liste de virements internationaux.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "getIntraDayMovementList",
             "description": "Liste des mouvements du jour d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getKYCFileSituationDetail",
@@ -2149,17 +1994,15 @@
                     "name": "CUSTOMER ONBORDING"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getLGList",
             "description": "Liste des cautions.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getLeasingList",
@@ -2172,33 +2015,29 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getLetterOfCreditDetail",
             "description": "Ce service permet de retourner un dossier de CREDOC Export ou Import.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getLevellingList",
             "description": "Liste des nivellements.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getLimitList",
             "description": "Liste des limites d'un client ou d'un groupe de clients.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getLoanBaseRateList",
@@ -2211,201 +2050,176 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getMarketLimitList",
             "description": "Liste des limites de marché d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getOverdraftAuthNDetail",
             "description": "Détail d'une autorisation de découvert.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getOverdraftAuthNList",
             "description": "Liste des autorisations de découvert.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getPEPDetail",
             "description": "Restitution des informations des Personnes Politiquement Exposée",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getPackageSubscriptionContract",
             "description": "Restitution de la convention de vente d'un package.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "getPricingDetail",
             "description": "Détail d'une tarification.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "getProductSubscriptionContract",
             "description": "Restitution de la convention de vente d'un produit.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "getProductSubscriptionList",
             "description": "Liste des produits et packages souscrits.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Services et abonnements",
+            "versions": []
         },
         {
             "name": "getRecoveryChequesList",
             "description": "Liste des chèques en recouvrement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "getRevolvingLoanList",
             "description": "Liste des crédits revolving.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getScoringModelExternalDataDetail",
             "description": "Détail des données externes d'un modèle de score.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getScoringModelExternalDataDetailV2",
             "description": "Détail des données externes d'un modèle de score.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "getStandardBillOfExchangeRequestList",
             "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getStandardBillOfExchangeRequestListV2",
             "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Commerce international",
+            "versions": []
         },
         {
             "name": "getStoppageList",
             "description": "Liste des oppositions.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "getStoppedChequesList",
             "description": "Liste des chèques en opposition.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "getStoredChequesList",
             "description": "Liste des chèques en stock.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Chèques",
+            "versions": []
         },
         {
             "name": "getTDAmendmentsDetail",
             "description": "Détail des avenants de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDConditionsDetail",
             "description": "Détail des conditions de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDContract",
             "description": "Restitution d'un contrat de dépôt à terme.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDDetail",
             "description": "Détail d'un DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDFreeAttributesDetail",
             "description": "Détail des attributs libres de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDGenAmendmentsDetail",
             "description": "Détail des générations d'avenants de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDIncreasInterestRatesList",
             "description": "Liste des taux d'intérêts progressifs de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDList",
@@ -2418,417 +2232,365 @@
                     "name": "RAWBANK ONLINE RETAIL"
                 }
             ],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDSimulationDetail",
             "description": "Simulation d'un DAT",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTDSimulationDetailV2",
             "description": "Simulation d'un DAT",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getTableOfCodeDetail",
             "description": "Détail d'une nomenclature.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getTableOfCodeList",
             "description": "Liste des clés de nomenclatures.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getTableOfCodeListV2",
             "description": "Liste des cles de nomenclatures.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Référentiels",
+            "versions": []
         },
         {
             "name": "getThirdPartyAddressDetail",
             "description": "Détail d'une adresse d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getThirdPartyDetail",
             "description": "Détail d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getThirdPartyEmailAddressList",
             "description": "Liste des adresses email d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getThirdPartyFreeAttributesDetail",
             "description": "Détail des attributs libre d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getThirdPartyList",
             "description": "Liste des tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getThirdPartyPhoneNumberList",
             "description": "Liste des numéros de téléphone d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "getTypeOfTDList",
             "description": "Liste des types de DAT.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Épargne et dépôts",
+            "versions": []
         },
         {
             "name": "getUserPermissionCheck",
             "description": "Vérification des habilitations utilisateur.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Accès et sécurité",
+            "versions": []
         },
         {
             "name": "modifyAPIPassword",
             "description": "Modification du mot de passe d'une application externe.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Accès et sécurité",
+            "versions": []
         },
         {
             "name": "modifyAccount",
             "description": "Modification d'un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "modifyAccountAddress",
             "description": "Modification d'une adresse liée à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "modifyAccountContacts",
             "description": "Modification des contacts liés à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "modifyAccountEmailAddress",
             "description": "Modification d'une adresse email liée à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "modifyAccountFreeAttribute",
             "description": "Modification d'une donnée complémentaire liée à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "modifyAccountPhoneNumber",
             "description": "Modification d'un numéro de téléphone lié à un compte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Comptes",
+            "versions": []
         },
         {
             "name": "modifyAmortizableLoan",
             "description": "Modification d'un dossier de crédit amortissable.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "modifyCard",
             "description": "Modification d'une carte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "modifyCardV2",
             "description": "Modification d'une carte.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Cartes",
+            "versions": []
         },
         {
             "name": "modifyCustomer",
             "description": "Modification d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerAddress",
             "description": "Modification d'une adresse d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerAsset",
             "description": "Modification du patrimoine d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerBudget",
             "description": "Modification du budget d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerChildren",
             "description": "Modification des enfants d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerContacts",
             "description": "Modification des contacts d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerDocuments",
             "description": "Modification des documents d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerEmailAddress",
             "description": "Modification d'une adresse email d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerFinancialData",
             "description": "Modification des données financières d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerFreeAttribute",
             "description": "Modification d'une donnée complémentaire d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerGroupLimit",
             "description": "Modification de la limite d'un groupe de clients.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerIdPaper",
             "description": "Modification d'une pièce d'identité d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerInternationalOperations",
             "description": "Modification des opérations à l'étranger d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerJointAccounts",
             "description": "Modification des comptes joints d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerLeaders",
             "description": "Modification des dirigeants d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerLimit",
             "description": "Modification des limites clients.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerPhoneNumber",
             "description": "Modification d'un numéro de téléphone d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerProfessionsAndIncomes",
             "description": "Modification des Professions et revenus d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerProfile",
             "description": "Modification du profil d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyCustomerShareholder",
             "description": "Modification d'un actionnaire d'un client.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyDocumentNotificationAcknowledgement",
             "description": "Levée d'une notification de document.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "modifyIndexDocument",
             "description": "Mise à jour de l'index d'un document.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Documents",
+            "versions": []
         },
         {
             "name": "modifyKYCFileSituation",
             "description": "Ce service permet de modifier la situation du dossier KYC.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyPEPData",
             "description": "Programme de modification des informations PPE d'un client ou d'un tiers.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Clients et conformité",
+            "versions": []
         },
         {
             "name": "modifyRevolvingLoan",
             "description": "Modification d'un crédit revolving.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Crédits et garanties",
+            "versions": []
         },
         {
             "name": "modifySingleDomesticTransfer",
             "description": "Modification d'un transfert unitaire differe non encore eecute",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "modifyStandingOrderDomesticTransfer",
             "description": "Modification d'un transfert permanent",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Virements",
+            "versions": []
         },
         {
             "name": "suspendDirectDebitAuthN",
             "description": "Suspension d'une autorisation de prélèvement.",
             "consumers": [],
-            "type": null,
-            "urls": [],
-            "params": []
+            "category": "Prélèvements",
+            "versions": []
         }
     ]
 }

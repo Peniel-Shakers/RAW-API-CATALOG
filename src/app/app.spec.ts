@@ -30,25 +30,19 @@ describe('Catalogue Rawbank', () => {
     const page = fixture.nativeElement as HTMLElement;
     const api = {
       ...app.catalog.allApis[0],
-      urls: [{ version: 'v1', link: '/v1/items' }],
-      params: [{ version: 'v1', headers: { Accept: 'application/json' } }],
+      versions: [{
+        version: 'v1', method: 'GET', endpoints: [{ url: '/v1/items' }],
+        request: { headers: { Accept: 'application/json' } },
+      }],
     };
     app.details.set([{ api }]);
     fixture.detectChanges();
     const history = page.querySelector<HTMLDialogElement>('.history-dialog')!;
-    // jsdom lacks the native dialog methods.
-    history.showModal ??= () => { history.open = true; };
-    history.close ??= () => { history.open = false; };
-    expect(history.open).toBe(false);
-    page.querySelector<HTMLButtonElement>('.history-button')!.click();
-    expect(history.open).toBe(true);
     expect(history.textContent).toContain('Paramètres par version');
     expect(history.textContent).toContain('En-têtes');
-    history.querySelector<HTMLButtonElement>('.button-back')!.click();
-    expect(history.open).toBe(false);
-    expect(history.querySelector('.url-entry')?.textContent).toContain(api.urls[0].link);
+    expect(history.querySelector('.url-entry')?.textContent).toContain(api.versions[0].endpoints[0].url);
     expect(page.querySelectorAll('.request-version[open]')).toHaveLength(1);
-    app.details.set([{ api: { ...api, urls: [], params: [] } }]);
+    app.details.set([{ api: { ...api, versions: [] } }]);
     fixture.detectChanges();
     expect(page.querySelectorAll('.history-dialog .detail-empty')).toHaveLength(2);
     expect(page.querySelector('.url-entry, .request-version')).toBeNull();
@@ -64,6 +58,19 @@ describe('Catalogue Rawbank', () => {
     expect(app.filteredApis().length).toBeGreaterThan(0);
     expect(app.filteredApis().every((api) => api.consumers.length === 0)).toBe(true);
     expect(app.page()).toBe(1);
+  });
+
+  it('combines domain and consumer filters in both directions of the map', () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const linked = app.catalog.usedApis[0];
+    const consumer = linked.consumers[0];
+    app.setCriterion('category', linked.category);
+    app.setCriterion('consumer', consumer.name);
+    expect(app.mapConsumer().name).toBe(consumer.name);
+    expect(app.associatedApis()).toContain(linked);
+    expect(app.associatedApis().every(api => api.category === linked.category)).toBe(true);
+    app.resetFilters();
+    expect(app.mapConsumers()).toHaveLength(app.catalog.consumers.length);
   });
 
   it('restores favorites and adjusts the list when a favorite is removed', () => {

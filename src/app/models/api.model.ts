@@ -4,13 +4,18 @@ export interface ApiConsumer {
   image?: string;
 }
 
-export interface ApiUrl {
+export interface ApiVersion {
   version: string;
-  link: string;
+  method: string | null;
+  status?: string | null;
+  releaseDate?: string | null;
+  endpoints: { environment?: string | null; url: string | null }[];
+  request?: ApiParameters | null;
+  responses?: unknown[];
+  changes?: string[];
 }
 
 export interface ApiParameters {
-  version: string;
   headers?: Partial<Record<string, string>>;
   path?: Record<string, unknown>;
   query?: Record<string, unknown>;
@@ -22,9 +27,8 @@ export interface BankingApi {
   name: string;
   description: string;
   consumers: ApiConsumer[];
-  method: string | null;
-  urls: ApiUrl[];
-  params: ApiParameters[];
+  category: string;
+  versions: ApiVersion[];
 }
 
 export interface ConsumerProfile extends ApiConsumer {

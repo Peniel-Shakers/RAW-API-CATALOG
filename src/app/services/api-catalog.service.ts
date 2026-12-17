@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import data from '../data/apis.json';
 import profiles from '../data/consumers.json';
-import { ApiConsumer, ApiParameters, BankingApi, ConsumerProfile } from '../models/api.model';
+import { ApiConsumer, ApiVersion, BankingApi, ConsumerProfile } from '../models/api.model';
 
 const consumerDetails: Record<string, Partial<ApiConsumer>> = profiles;
 
@@ -20,9 +20,7 @@ export class ApiCatalogService {
   private readonly apis: BankingApi[] = data.apis.map((entry, index) => ({
     ...entry,
     id: index + 1,
-    method: entry.type,
-    urls: newestFirst(entry.urls),
-    params: newestFirst<ApiParameters>(entry.params),
+    versions: newestFirst<ApiVersion>(entry.versions),
     consumers: (entry.consumers as ApiConsumer[]).map((consumer) => ({
       ...consumer,
       ...consumerDetails[consumer.name],
