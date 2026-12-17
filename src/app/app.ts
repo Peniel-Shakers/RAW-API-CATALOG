@@ -91,11 +91,15 @@ export class App implements OnDestroy {
     { key: 'category', label: 'Domaine', values: (api: BankingApi) => [api.category] },
     { key: 'consumer', label: 'Consommateur', values: (api: BankingApi) => api.consumers.map(c => c.name) },
     { key: 'method', label: 'Méthode', values: (api: BankingApi) => api.versions.map(v => v.method) },
-    { key: 'environment', label: 'Environnement', values: (api: BankingApi) =>
-      api.versions.flatMap(v => v.endpoints.map(e => e.environment)) },
+    {
+      key: 'environment', label: 'Environnement', values: (api: BankingApi) =>
+        api.versions.flatMap(v => v.endpoints.map(e => e.environment))
+    },
     { key: 'status', label: 'Statut de version', values: (api: BankingApi) => api.versions.map(v => v.status) },
-    { key: 'documentation', label: 'Documentation', values: (api: BankingApi) =>
-      [api.versions.some(v => v.request || v.endpoints.some(e => e.url)) ? 'Disponible' : 'À renseigner'] },
+    {
+      key: 'documentation', label: 'Documentation', values: (api: BankingApi) =>
+        [api.versions.some(v => v.request || v.endpoints.some(e => e.url)) ? 'Disponible' : 'À renseigner']
+    },
   ].map(facet => ({
     ...facet,
     options: [...new Set(this.catalog.allApis.flatMap(facet.values).filter((value): value is string => Boolean(value)))].sort(collator.compare),
@@ -124,8 +128,8 @@ export class App implements OnDestroy {
   private readonly apiSearch = this.catalog.allApis.map((api) => ({
     api,
     text: searchable([api.name, api.description, api.category,
-      ...api.versions.flatMap(v => [v.version, v.method, ...v.endpoints.map(e => e.url)]),
-      ...api.consumers.map(({ name }) => name)].join(' ')),
+    ...api.versions.flatMap(v => [v.version, v.method, ...v.endpoints.map(e => e.url)]),
+    ...api.consumers.map(({ name }) => name)].join(' ')),
   }));
 
   private readonly searchTerms = computed(() => searchable(this.query()).trim().split(/\s+/).filter(Boolean));
@@ -157,7 +161,7 @@ export class App implements OnDestroy {
   readonly visibleConsumers = computed(() => this.catalog.consumers.filter((consumer) => {
     if (this.section() === 'favorites' && !this.consumerFavorites().has(consumer.name)) return false;
     const text = searchable([consumer.name, consumer.description, consumer.ecosystem, consumer.partner,
-      consumer.department, consumer.category, ...consumer.domains, ...consumer.apis.map(api => api.name)].join(' '));
+    consumer.department, consumer.category, ...consumer.domains, ...consumer.apis.map(api => api.name)].join(' '));
     return this.searchTerms().every((term) => text.includes(term));
   }));
 
@@ -417,8 +421,8 @@ export class App implements OnDestroy {
 
   handleShortcut(event: KeyboardEvent): void {
     if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
-        this.dialog().nativeElement.open ||
-        (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]'))) {
+      this.dialog().nativeElement.open ||
+      (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]'))) {
       return;
     }
     event.preventDefault();
@@ -462,7 +466,7 @@ export class App implements OnDestroy {
     });
   }
 
-  private readFavorites(key: string, items: {name: string}[]): Set<string> {
+  private readFavorites(key: string, items: { name: string }[]): Set<string> {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
       if (Array.isArray(saved)) {

@@ -1,116 +1,128 @@
 @if (!compact()) {
-  <div class="client-tools">
-    <div class="filter-group" role="group" aria-label="Regroupement">
-      <button [attr.aria-pressed]="!grouped()" (click)="grouped.set(false)">Applications</button>
-      <button [attr.aria-pressed]="grouped()" (click)="grouped.set(true); mode.set('Grille')">Écosystèmes</button>
-    </div>
-    <div class="view-switch" role="group" aria-label="Affichage des consommateurs">
-      @for (view of modes; track view) {
-        <button [attr.aria-pressed]="mode() === view" (click)="mode.set(view); view === 'Cartographie' && grouped.set(false)">{{ view }}</button>
-      }
-    </div>
+<div class="client-tools">
+  <div class="filter-group" role="group" aria-label="Regroupement">
+    <button [attr.aria-pressed]="!grouped()" (click)="grouped.set(false)">Applications</button>
+    <button [attr.aria-pressed]="grouped()" (click)="grouped.set(true); mode.set('Grille')">Écosystèmes</button>
   </div>
-  <details class="facets">
-    <summary>Filtres avancés</summary>
-    <div class="criteria">
-      @for (facet of facets(); track facet.key) {
-        <label>{{ facet.title }}
-          <select #select [value]="filters()[facet.key] || ''" (change)="setFilter(facet.key, select.value)">
-            <option value="">Tous</option>
-            @for (value of facet.options; track value) { <option [value]="value">{{ value }}</option> }
-          </select>
-        </label>
-      }
-    </div>
-  </details>
-  <div class="chips">
+  <div class="view-switch" role="group" aria-label="Affichage des consommateurs">
+    @for (view of modes; track view) {
+    <button [attr.aria-pressed]="mode() === view"
+      (click)="mode.set(view); view === 'Cartographie' && grouped.set(false)">{{ view }}</button>
+    }
+  </div>
+</div>
+<details class="facets">
+  <summary>Filtres avancés</summary>
+  <div class="criteria">
     @for (facet of facets(); track facet.key) {
-      @if (filters()[facet.key]; as value) {
-        <button (click)="setFilter(facet.key, '')">{{ facet.title }} · {{ value }} ×</button>
-      }
-    }
-  </div>
-  <div class="client-tools">
-    <span aria-live="polite">{{ visible().length }} application{{ visible().length === 1 ? '' : 's' }}</span>
-    <label class="sort-control">
-      <select #sort aria-label="Trier les applications" (change)="order.set(sort.value)">
-        <option value="name">Nom de A à Z</option>
-        <option value="apis">Nombre d’API</option>
-        <option value="domains">Nombre de domaines</option>
-        @if (hasDates()) { <option value="date">Dernière mise à jour</option> }
+    <label>{{ facet.title }}
+      <select #select [value]="filters()[facet.key] || ''" (change)="setFilter(facet.key, select.value)">
+        <option value="">Tous</option>
+        @for (value of facet.options; track value) { <option [value]="value">{{ value }}</option> }
       </select>
-      <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
     </label>
-    @if (source(); as client) {
-      <button class="button-secondary" (click)="open.emit({profile: client, trigger: $event.currentTarget, compare: true})">Comparer</button>
     }
   </div>
+</details>
+<div class="chips">
+  @for (facet of facets(); track facet.key) {
+  @if (filters()[facet.key]; as value) {
+  <button (click)="setFilter(facet.key, '')">{{ facet.title }} · {{ value }} ×</button>
+  }
+  }
+</div>
+<div class="client-tools">
+  <span aria-live="polite">{{ visible().length }} application{{ visible().length === 1 ? '' : 's' }}</span>
+  <label class="sort-control">
+    <select #sort aria-label="Trier les applications" (change)="order.set(sort.value)">
+      <option value="name">Nom de A à Z</option>
+      <option value="apis">Nombre d’API</option>
+      <option value="domains">Nombre de domaines</option>
+      @if (hasDates()) { <option value="date">Dernière mise à jour</option> }
+    </select>
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-chevron-down" />
+    </svg>
+  </label>
+  @if (source(); as client) {
+  <button class="button-secondary"
+    (click)="open.emit({profile: client, trigger: $event.currentTarget, compare: true})">Comparer</button>
+  }
+</div>
 }
 @if (!visible().length) {
-  <div class="empty">
-    <h2>Aucune application trouvée</h2>
-    <button class="button-secondary" (click)="filters.set({}); clear.emit()">Réinitialiser la recherche</button>
-  </div>
+<div class="empty">
+  <h2>Aucune application trouvée</h2>
+  <button class="button-secondary" (click)="filters.set({}); clear.emit()">Réinitialiser la recherche</button>
+</div>
 } @else if (mode() === 'Cartographie') {
-  @let client = source();
-  <section class="network" aria-label="Dépendances de l’application">
-    <label>Application à explorer
-      <select #origin (change)="selected.set(origin.value)">
-        @for (item of visible(); track item.name) {
-          <option [value]="item.name" [selected]="item === client">{{ item.name }}</option>
-        }
-      </select>
-    </label>
-    <div class="branches">
-      <button class="source-node" (click)="open.emit({profile:client, trigger:$event.currentTarget})">
-        {{ client.name }}<small>{{ client.apis.length }} API</small>
+@let client = source();
+<section class="network" aria-label="Dépendances de l’application">
+  <label>Application à explorer
+    <select #origin (change)="selected.set(origin.value)">
+      @for (item of visible(); track item.name) {
+      <option [value]="item.name" [selected]="item === client">{{ item.name }}</option>
+      }
+    </select>
+  </label>
+  <div class="branches">
+    <button class="source-node" (click)="open.emit({profile:client, trigger:$event.currentTarget})">
+      {{ client.name }}<small>{{ client.apis.length }} API</small>
+    </button>
+    <div class="targets">
+      @for (api of client.apis; track api.name) {
+      <button class="detail-row" (click)="inspect.emit({api, trigger:$event.currentTarget})">
+        <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-chevron" />
+        </svg>
       </button>
-      <div class="targets">
-        @for (api of client.apis; track api.name) {
-          <button class="detail-row" (click)="inspect.emit({api, trigger:$event.currentTarget})">
-            <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
-            <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </button>
-        }
-      </div>
-    </div>
-  </section>
-} @else {
-  @for (group of pageGroups(); track group.name) {
-    @if (group.name) {
-      <h3 class="group-title">{{ group.name }} <small>{{ group.items.length }} intégration{{ group.items.length > 1 ? 's' : '' }} · {{ group.count }} API distinctes</small></h3>
-    }
-    @if (mode() === 'Tableau') {
-      <div class="client-columns" aria-hidden="true"><span>Application</span><span>Catégorie</span><span>Couverture</span></div>
-    }
-    <div [class]="mode() === 'Tableau' ? 'client-table' : 'consumer-grid'">
-      @for (client of group.items; track client.name) {
-        <article class="client-item">
-          <button class="consumer-card" (click)="open.emit({profile:client, trigger:$event.currentTarget})">
-            <app-consumer-logo [consumer]="client" [lazy]="true"/>
-            <span class="consumer-name">{{ client.name }}</span>
-            <span class="client-category">{{ client.category }} @if (client.status) { · {{ client.status }} }</span>
-            @if (client.description) { <span class="consumer-description">{{ client.description }}</span> }
-            @if (client.department && mode() === 'Grille') { <span>{{ client.department }}</span> }
-            <span class="client-domains">{{ client.domains.slice(0,2).join(' · ') }}
-              @if (client.domains.length > 2) { +{{ client.domains.length - 2 }} }
-            </span>
-            <span class="consumer-card-footer">
-              <strong>{{ client.apis.length }} API</strong>
-              <span>{{ client.domains.length }} domaine{{ client.domains.length > 1 ? 's' : '' }}</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </span>
-          </button>
-          <button class="icon-button bookmark" [attr.aria-label]="'Favori · ' + client.name"
-            [attr.aria-pressed]="favorites().has(client.name)" (click)="bookmark.emit(client)">
-            <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
-          </button>
-        </article>
       }
     </div>
+  </div>
+</section>
+} @else {
+@for (group of pageGroups(); track group.name) {
+@if (group.name) {
+<h3 class="group-title">{{ group.name }} <small>{{ group.items.length }} intégration{{ group.items.length > 1 ? 's' : ''
+    }} · {{ group.count }} API distinctes</small></h3>
+}
+@if (mode() === 'Tableau') {
+<div class="client-columns" aria-hidden="true"><span>Application</span><span>Catégorie</span><span>Couverture</span>
+</div>
+}
+<div [class]="mode() === 'Tableau' ? 'client-table' : 'consumer-grid'">
+  @for (client of group.items; track client.name) {
+  <article class="client-item">
+    <button class="consumer-card" (click)="open.emit({profile:client, trigger:$event.currentTarget})">
+      <app-consumer-logo [consumer]="client" [lazy]="true" />
+      <span class="consumer-name">{{ client.name }}</span>
+      <span class="client-category">{{ client.category }} @if (client.status) { · {{ client.status }} }</span>
+      @if (client.description) { <span class="consumer-description">{{ client.description }}</span> }
+      @if (client.department && mode() === 'Grille') { <span>{{ client.department }}</span> }
+      <span class="client-domains">{{ client.domains.slice(0,2).join(' · ') }}
+        @if (client.domains.length > 2) { +{{ client.domains.length - 2 }} }
+      </span>
+      <span class="consumer-card-footer">
+        <strong>{{ client.apis.length }} API</strong>
+        <span>{{ client.domains.length }} domaine{{ client.domains.length > 1 ? 's' : '' }}</span>
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-arrow" />
+        </svg>
+      </span>
+    </button>
+    <button class="icon-button bookmark" [attr.aria-label]="'Favori · ' + client.name"
+      [attr.aria-pressed]="favorites().has(client.name)" (click)="bookmark.emit(client)">
+      <svg class="icon" aria-hidden="true">
+        <use href="#i-bookmark" />
+      </svg>
+    </button>
+  </article>
   }
-  @if (total() > pageSize()) {
-    <app-pagination [size]="pageSize()" [total]="total()" [page]="page()" [label]="grouped() ? 'écosystèmes' : 'applications'"
-      (step)="changePage($event)"/>
-  }
+</div>
+}
+@if (total() > pageSize()) {
+<app-pagination [size]="pageSize()" [total]="total()" [page]="page()"
+  [label]="grouped() ? 'écosystèmes' : 'applications'" (step)="changePage($event)" />
+}
 }
