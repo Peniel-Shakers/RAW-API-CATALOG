@@ -2,6 +2,19 @@ export interface ApiConsumer {
   name: string;
   description?: string;
   image?: string;
+  category?: string | null;
+  ecosystem?: string | null;
+  partner?: string | null;
+  ownership?: string | null;
+  status?: string | null;
+  integrationType?: string | null;
+  department?: string | null;
+  contacts?: {
+    business?: string | null;
+    technical?: string | null;
+    support?: string | null;
+  };
+  lastUpdate?: string | null;
 }
 
 export interface ApiVersion {
@@ -33,4 +46,5 @@ export interface BankingApi {
 
 export interface ConsumerProfile extends ApiConsumer {
   apis: BankingApi[];
+  domains: string[];
 }

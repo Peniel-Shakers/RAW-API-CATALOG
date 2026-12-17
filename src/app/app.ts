@@ -1,3 +1,5 @@
+import { Pagination, pageSize } from './pagination';
+import { ConsumerDirectory, searchable } from './consumer-directory';
 import { afterNextRender, ChangeDetectorRef, Component, computed, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
 import { ApiConsumer, BankingApi, ConsumerProfile } from './models/api.model';
 import { CopyButton, JsonBlock } from './request-data';
@@ -8,17 +10,13 @@ type Section = 'catalog' | 'consumers' | 'favorites';
 type ApiFilter = 'all' | 'used' | 'unused';
 type Detail = { api: BankingApi } | { consumer: ConsumerProfile };
 
-const pageSize = 10;
+const consumerStorageKey = 'rawbank.catalog.consumerFavorites';
 const storageKey = 'rawbank.catalog.favorites';
 const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
 
-function searchable(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-}
-
 @Component({
   selector: 'app-root',
-  imports: [ConsumerLogo, CopyButton, JsonBlock],
+  imports: [Pagination, ConsumerDirectory, ConsumerLogo, CopyButton, JsonBlock],
   templateUrl: './app.html',
   host: { '(window:popstate)': 'restoreRoute()', '(document:keydown)': 'handleShortcut($event)' },
 })
@@ -38,7 +36,13 @@ export class App implements OnDestroy {
   readonly filter = signal<ApiFilter>('all');
   readonly ordering = signal('usage');
   readonly page = signal(1);
-  readonly favorites = signal(this.readFavorites());
+  readonly favorites = signal(this.readFavorites(storageKey, this.catalog.allApis));
+  readonly consumerFavorites = signal(this.readFavorites(consumerStorageKey, this.catalog.consumers));
+  readonly favoriteTabs = ['Tous', 'API', 'Consommateurs'];
+  readonly favoriteTab = signal('Tous');
+  readonly clientsOnly = computed(() => this.section() === 'consumers' ||
+    (this.section() === 'favorites' && this.favoriteTab() === 'Consommateurs'));
+  readonly mixed = computed(() => this.section() === 'favorites' && this.favoriteTab() === 'Tous');
   readonly details = signal<Detail[]>([]);
   readonly detail = computed(() => this.details().at(-1));
   readonly announcement = signal('');
@@ -63,7 +67,7 @@ export class App implements OnDestroy {
   ] as const;
 
   readonly title = computed(() => this.navItems.find(({ key }) => key === this.section())!.label);
-  readonly favoriteCount = computed(() => this.favorites().size);
+  readonly favoriteCount = computed(() => this.favorites().size + this.consumerFavorites().size);
 
   readonly mapMode = signal(false);
   readonly selectedApi = signal('');
@@ -151,7 +155,9 @@ export class App implements OnDestroy {
   );
 
   readonly visibleConsumers = computed(() => this.catalog.consumers.filter((consumer) => {
-    const text = searchable([consumer.name, consumer.description ?? ''].join(' '));
+    if (this.section() === 'favorites' && !this.consumerFavorites().has(consumer.name)) return false;
+    const text = searchable([consumer.name, consumer.description, consumer.ecosystem, consumer.partner,
+      consumer.department, consumer.category, ...consumer.domains, ...consumer.apis.map(api => api.name)].join(' '));
     return this.searchTerms().every((term) => text.includes(term));
   }));
 
@@ -161,6 +167,7 @@ export class App implements OnDestroy {
 
   goTo(section: Section): void {
     this.section.set(section);
+    this.favoriteTab.set('Tous');
     this.mapMode.set(false);
     this.byConsumer.set(false);
     this.resetFilters();
@@ -199,27 +206,97 @@ export class App implements OnDestroy {
     this.page.update((page) => Math.max(1, Math.min(this.pageCount(), page + offset)));
   }
 
-  toggleFavorite(api: BankingApi): void {
-    const next = new Set(this.favorites());
+  toggleFavorite(api: BankingApi | ConsumerProfile): void {
+    const consumer = 'apis' in api;
+    const favorites = consumer ? this.consumerFavorites : this.favorites;
+    const next = new Set(favorites());
     const added = !next.delete(api.name);
     if (added) next.add(api.name);
-    this.favorites.set(next);
+    favorites.set(next);
     this.page.update((page) => Math.min(page, this.pageCount()));
     this.announcement.set(added ? `${api.name} ajouté aux favoris.` : `${api.name} retiré des favoris.`);
     try {
-      localStorage.setItem(storageKey, JSON.stringify([...next]));
+      localStorage.setItem(consumer ? consumerStorageKey : storageKey, JSON.stringify([...next]));
     } catch {
       // Favorites remain available for the current session.
     }
   }
 
   openApi(api: BankingApi, trigger: EventTarget | null): void {
+    if (this.activeClient()) {
+      const clientView = {
+        tab: this.clientTab(), query: this.apiQuery(), domain: this.apiDomain(),
+        order: this.apiOrder(), comparison: this.comparisonName(),
+      };
+      history.replaceState({ ...history.state, clientView }, '');
+    }
     this.openDetail({ api }, trigger);
   }
 
-  openConsumer(consumer: ApiConsumer, trigger: EventTarget | null): void {
+  readonly clientTab = signal('Vue d’ensemble');
+  readonly apiQuery = signal('');
+  readonly apiDomain = signal('');
+  readonly apiOrder = signal('name');
+  readonly comparisonName = signal('');
+  readonly activeClient = computed(() => {
+    const detail = this.detail();
+    return detail && 'consumer' in detail ? detail.consumer : undefined;
+  });
+  readonly clientApis = computed(() => {
+    const term = searchable(this.apiQuery().trim());
+    return (this.activeClient()?.apis ?? []).filter(api =>
+      (!this.apiDomain() || this.apiDomain() === api.category) &&
+      searchable(api.name + ' ' + api.description).includes(term)
+    ).sort((a, b) => (this.apiOrder() === 'usage' ? b.consumers.length - a.consumers.length : 0)
+      || collator.compare(a.name, b.name));
+  });
+  readonly exclusiveCount = computed(() =>
+    this.activeClient()?.apis.filter(api => api.consumers.length === 1).length ?? 0
+  );
+  readonly comparison = computed(() => {
+    const client = this.activeClient();
+    const other = this.catalog.consumers.find(c => c.name === this.comparisonName());
+    if (!client || !other || client === other) return undefined;
+    return [
+      { title: 'API communes', items: client.apis.filter(api => other.apis.includes(api)) },
+      { title: 'Uniquement chez ' + client.name, items: client.apis.filter(api => !other.apis.includes(api)) },
+      { title: 'Uniquement chez ' + other.name, items: other.apis.filter(api => !client.apis.includes(api)) },
+    ];
+  });
+  readonly shared = computed(() => {
+    const client = this.activeClient();
+    return this.catalog.consumers.filter(c => c !== client).map(c => ({
+      client: c, count: c.apis.filter(api => client?.apis.includes(api)).length,
+    })).filter(row => row.count).sort((a, b) => b.count - a.count);
+  });
+
+  showComparison(first: ConsumerProfile, second?: ConsumerProfile): void {
+    this.clientTab.set('Comparer');
+    this.comparisonName.set(second?.name ?? this.catalog.consumers.find(c => c !== first)?.name ?? '');
+  }
+
+  changeComparison(name: string): void {
+    const client = this.catalog.consumers.find(c => c.name === name);
+    if (!client) return;
+    const previous = this.activeClient();
+    if (name === this.comparisonName()) this.comparisonName.set(previous?.name ?? '');
+    this.details.update(stack => [...stack.slice(0, -1), { consumer: client }]);
+    history.replaceState({ ...history.state, paths: this.details().map(item => this.path(item)) },
+      '', this.path({ consumer: client }));
+    this.shareLink.set(location.href);
+    this.apiQuery.set('');
+    this.apiDomain.set('');
+  }
+
+  openConsumer(consumer: ApiConsumer, trigger: EventTarget | null, compare = false): void {
+    this.apiQuery.set('');
+    this.apiDomain.set('');
+    this.apiOrder.set('name');
+    this.clientTab.set('Vue d’ensemble');
     const profile = this.catalog.consumers.find(({ name }) => name === consumer.name);
-    if (profile) this.openDetail({ consumer: profile }, trigger);
+    if (!profile) return;
+    this.openDetail({ consumer: profile }, trigger);
+    if (compare) this.showComparison(profile);
   }
 
   private path(detail: Detail): string {
@@ -270,6 +347,14 @@ export class App implements OnDestroy {
     }
     const paths: string[] = history.state?.paths ?? [];
     const stack = paths.slice(0, -1).map(path => this.resolve(path)).filter(item => !!item);
+    if ('consumer' in selected) {
+      const view = history.state?.clientView;
+      this.clientTab.set(view?.tab ?? 'Vue d’ensemble');
+      this.apiQuery.set(view?.query ?? '');
+      this.apiDomain.set(view?.domain ?? '');
+      this.apiOrder.set(view?.order ?? 'name');
+      this.comparisonName.set(view?.comparison ?? '');
+    }
     this.details.set([...stack, selected]);
     this.changes.detectChanges();
     if (!dialog.open) {
@@ -377,12 +462,12 @@ export class App implements OnDestroy {
     });
   }
 
-  private readFavorites(): Set<string> {
+  private readFavorites(key: string, items: {name: string}[]): Set<string> {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
       if (Array.isArray(saved)) {
         const names = new Set(saved);
-        return new Set(this.catalog.allApis.map(({ name }) => name).filter((name) => names.has(name)));
+        return new Set(items.map(({ name }) => name).filter((name) => names.has(name)));
       }
     } catch {
       // The catalog is usable when storage is unavailable.

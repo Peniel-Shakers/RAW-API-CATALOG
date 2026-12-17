@@ -519,3 +519,96 @@ app-json app-copy { position: absolute; right: 0; bottom: calc(100% + 4px); }
 
 .network .filter-group { width: fit-content; margin-bottom: 16px; }
 .targets .detail-row { min-width: 0; }
+
+.client-tools, .client-tabs, .favorite-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.client-tools { justify-content: space-between; font-size: .85rem; }
+.client-tools .view-switch { position: static; order: 0; }
+.client-tools .button-secondary { background: var(--gold); border-color: var(--gold); }
+.client-tools .button-secondary:hover { background: #ffd16a; }
+.client-tools .filter-group, .favorite-tabs { width: fit-content; }
+.client-item { position: relative; min-width: 0; }
+.client-item .bookmark { position: absolute; right: 11px; top: 11px; }
+.client-item .consumer-card { width: 100%; height: 100%; padding: 18px; }
+.client-item .consumer-logo { height: 50px; padding: 8px; }
+.client-item .consumer-logo.has-image { width: 110px; }
+.client-item .consumer-card-footer { border-top: 1px solid var(--line); padding-top: 13px; }
+.client-category { font-weight: 600; color: var(--gold-deep); font-size: .78rem; }
+.client-domains { font-size: .78rem; color: var(--muted); margin-bottom: 5px; }
+.group-title { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 24px 0 12px; font-size: 1.1rem; }
+.group-title small { font-size: .8rem; font-weight: 500; color: var(--muted); }
+.client-table { display: grid; gap: 6px; }
+.client-table .consumer-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0,2fr) minmax(0,1fr) minmax(150px,1fr);
+  align-items: center;
+  min-height: 0;
+  padding: 10px 55px 10px 12px;
+}
+.client-table .consumer-name { font-size: .92rem; }
+.client-table .consumer-description, .client-table .client-domains { display: none; }
+.client-table .consumer-card-footer { margin: 0; padding: 0; border: 0; }
+.client-table .bookmark { top: calc(50% - 16px); }
+.client-tabs { gap: 3px; }
+.client-tabs button { flex: 1 0 auto; min-height: 34px; }
+.client-info { display: grid; grid-template-columns: 32% 1fr; margin: 0; font-size: .86rem; }
+.client-info dt, .client-info dd { padding: 10px 0; margin: 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.client-info dt { color: var(--muted); }
+.client-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 12px; }
+.client-stats button { text-align: left; background: #fffaf0; border: 1px solid #efdfbb; padding: 14px; border-radius: 10px; font-size: .82rem; }
+.client-stats button:hover { border-color: var(--gold); }
+.client-stats strong { display: block; font: 800 1.6rem var(--heading); }
+.client-profile h3 { margin-top: 20px; overflow-wrap: anywhere; }
+.client-profile .detail-row strong { margin-left: auto; white-space: nowrap; color: var(--gold-deep); font-size: .8rem; }
+.client-profile .client-tools > :is(input,select) {
+  flex: 1 1 145px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 9px;
+  border-radius: 8px;
+}
+.client-profile select[aria-label$="application"] { flex-basis: 100%; }
+@media (max-width: 760px) {
+  .client-tools .view-switch { width: 100%; }
+  .client-tools .view-switch button { padding-inline: 4px; flex: 1; }
+  .client-table .consumer-card { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .client-table .consumer-logo { display: none; }
+  .client-table .consumer-card-footer { justify-content: start; }
+}
+@media (max-width: 520px) {
+  .consumer-grid { grid-template-columns: minmax(0,1fr); }
+  .client-info { grid-template-columns: 40% 1fr; }
+  .client-tools .sort-control { margin-left: 0; }
+  .client-profile .detail-row .consumer-logo { width: 55px; }
+}
+
+.client-columns {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(150px,1fr);
+  gap: 10px;
+  padding: 10px 55px 10px 134px;
+  font-size: .78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.client-profile .source-node { text-align: center; }
+.client-profile .targets .detail-row { font-size: .83rem; }
+@media (max-width: 760px) {
+  .client-columns { display: none; }
+}
+
+app-pagination { display: block; }
+app-consumer-directory .pagination {
+  margin: 12px 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}

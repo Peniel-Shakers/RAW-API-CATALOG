@@ -73,6 +73,38 @@ describe('Catalogue Rawbank', () => {
     expect(app.mapConsumers()).toHaveLength(app.catalog.consumers.length);
   });
 
+  it('partitions every pair of applications by API name', () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const clients = app.catalog.consumers;
+    for (const [index, consumer] of clients.entries()) {
+      app.details.set([{ consumer }]);
+      for (const other of clients.slice(index + 1)) {
+        app.showComparison(consumer, other);
+        const [shared, left, right] = app.comparison()!;
+        const names = new Set(other.apis.map(api => api.name));
+        expect(shared.items).toEqual(consumer.apis.filter(api => names.has(api.name)));
+        expect(shared.items.length + left.items.length).toBe(consumer.apis.length);
+        expect(shared.items.length + right.items.length).toBe(other.apis.length);
+        expect(new Set([...shared.items, ...left.items, ...right.items])).toEqual(
+          new Set([...consumer.apis, ...other.apis])
+        );
+      }
+    }
+  });
+
+  it('stores API and application favorites independently', () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const consumer = app.catalog.consumers[0];
+    app.toggleFavorite(consumer);
+    app.toggleFavorite(consumer.apis[0]);
+    const restored = TestBed.createComponent(App).componentInstance;
+    restored.section.set('favorites');
+    expect(restored.favoriteCount()).toBe(2);
+    expect(restored.visibleConsumers()).toEqual([consumer]);
+    restored.toggleFavorite(consumer);
+    expect(restored.filteredApis()).toEqual([consumer.apis[0]]);
+  });
+
   it('restores favorites and adjusts the list when a favorite is removed', () => {
     const app = TestBed.createComponent(App).componentInstance;
     const api = app.catalog.allApis[0];

@@ -106,17 +106,24 @@
               @if (section() === 'consumers') {
                 <p>Retrouvez les applications et les API qu’elles utilisent.</p>
               } @else {
-                <p>Retrouvez les API que vous avez enregistrées sur cet appareil.</p>
+                <p>Retrouvez les API et applications enregistrées sur cet appareil.</p>
               }
             }
           </div>
         </div>
 
+        @if (section() === 'favorites') {
+          <div class="filter-group favorite-tabs" role="group" aria-label="Type de favori">
+            @for (tab of favoriteTabs; track tab) {
+              <button [attr.aria-pressed]="favoriteTab() === tab" (click)="favoriteTab.set(tab); mapMode.set(false); resetFilters()">{{ tab }}</button>
+            }
+          </div>
+        }
         <div class="toolbar">
           <div class="search-box">
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input #searchField type="search" [attr.aria-label]="section() === 'consumers' ? 'Rechercher une application' : 'Rechercher une API'"
-              [placeholder]="section() === 'consumers' ? 'Rechercher une application…' : 'Rechercher une API…'"
+            <input #searchField type="search" [attr.aria-label]="mixed() ? 'Rechercher un favori' : clientsOnly() ? 'Rechercher une application' : 'Rechercher une API'"
+              [placeholder]="mixed() ? 'Rechercher un favori' : clientsOnly() ? 'Rechercher une application…' : 'Rechercher une API…'"
               [value]="query()" (input)="setQuery(searchField.value)">
             @if (query()) {
               <button class="icon-button clear-search" type="button" aria-label="Effacer la recherche" (click)="setQuery(''); searchField.focus()">
@@ -127,7 +134,7 @@
             }
           </div>
 
-          @if (section() !== 'consumers') {
+          @if (!clientsOnly() && !mixed()) {
             <div class="filter-group" role="group" aria-label="Filtrer par consommateurs">
               @for (item of filters; track item.key) {
                 <button type="button" [attr.aria-pressed]="filter() === item.key" (click)="setFilter(item.key)">{{ item.label }}</button>
@@ -144,7 +151,7 @@
           }
         </div>
 
-        @if (section() !== 'consumers') {
+        @if (!clientsOnly() && !mixed()) {
           <div class="view-tools">
             <details class="facets">
               <summary>Filtres avancés @if (filterCount()) { ({{ filterCount() }}) }</summary>
@@ -191,6 +198,13 @@
           }
         }
 
+        @if (clientsOnly() || (mixed() && visibleConsumers().length)) {
+          @if (mixed()) { <h2 class="group-title">Consommateurs</h2> }
+          <app-consumer-directory [profiles]="visibleConsumers()" [favorites]="consumerFavorites()" [compact]="mixed()"
+            (open)="openConsumer($event.profile, $event.trigger, $event.compare)"
+            (inspect)="openApi($event.api, $event.trigger)" (bookmark)="toggleFavorite($event)" (clear)="setQuery('')"/>
+        }
+        @if (mixed() && entries().length) { <h2 class="group-title">API</h2> }
         @if (mapMode() && mapApi(); as source) {
           <section class="network" aria-label="Cartographie des dépendances">
             <div class="filter-group" role="group" aria-label="Point de départ">
@@ -252,30 +266,7 @@
               </div>
             }
           </section>
-        } @else if (section() === 'consumers') {
-          <p class="result-count" aria-live="polite">{{ visibleConsumers().length }} application{{ visibleConsumers().length === 1 ? '' : 's' }}</p>
-          <div class="consumer-grid">
-            @for (consumer of visibleConsumers(); track consumer.name) {
-              <button type="button" class="consumer-card" (click)="openConsumer(consumer, $event.currentTarget)">
-                <app-consumer-logo [consumer]="consumer" [lazy]="true"/>
-                <span class="consumer-name">{{ consumer.name }}</span>
-                @if (consumer.description) {
-                  <span class="consumer-description">{{ consumer.description }}</span>
-                }
-                <span class="consumer-card-footer">
-                  <span>{{ consumer.apis.length }} API associée{{ consumer.apis.length === 1 ? '' : 's' }}</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </span>
-              </button>
-            } @empty {
-              <div class="empty">
-                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-                <h2>Aucune application trouvée</h2>
-                <button type="button" class="button-secondary" (click)="setQuery(''); searchField.focus()">Effacer la recherche</button>
-              </div>
-            }
-          </div>
-        } @else {
+        } @else if (!clientsOnly() && (!mixed() || entries().length || !visibleConsumers().length)) {
           <div class="api-panel">
             @if (entries().length) {
               <table class="api-table">
@@ -319,7 +310,7 @@
                 <svg class="icon" aria-hidden="true"><use [attr.href]="section() === 'favorites' && !favoriteCount() ? '#i-bookmark' : '#i-search'"/></svg>
                 @if (section() === 'favorites' && !favoriteCount()) {
                   <h2>Aucun favori enregistré</h2>
-                  <p>Enregistrez une API depuis le catalogue pour la retrouver ici.</p>
+                  <p>Enregistrez une API ou une application pour la retrouver ici.</p>
                   <button type="button" class="button-secondary" (click)="goTo('catalog')">Revenir au catalogue</button>
                 } @else {
                   <h2>Aucune API trouvée</h2>
@@ -327,26 +318,7 @@
                 }
               </div>
             }
-            <div class="pagination">
-              <span aria-live="polite">
-                @if (entries().length) {
-                  <strong>{{ pageStart() + 1 }}–{{ pageStart() + entries().length }}</strong> sur {{ filteredApis().length }} API
-                } @else {
-                  0 API
-                }
-              </span>
-              @if (pageCount() > 1) {
-                <div class="page-buttons" aria-label="Pagination">
-                  <button type="button" class="icon-button previous" [disabled]="page() === 1" aria-label="Page précédente" (click)="changePage(-1)">
-                    <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
-                  </button>
-                  <span>Page {{ page() }} / {{ pageCount() }}</span>
-                  <button type="button" class="icon-button" [disabled]="page() === pageCount()" aria-label="Page suivante" (click)="changePage(1)">
-                    <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
-                  </button>
-                </div>
-              }
-            </div>
+            <app-pagination [total]="filteredApis().length" [page]="page()" label="API" (step)="changePage($event)"/>
           </div>
         }
       </section>
@@ -484,16 +456,114 @@
           <h2 id="detail-title" #dialogTitle tabindex="-1">{{ consumer.name }}</h2>
           @if (consumer.description) { <p>{{ consumer.description }}</p> }
         </div>
-        <section class="detail-section" aria-labelledby="detail-apis">
-          <h3 id="detail-apis">API associées <span>{{ consumer.apis.length }}</span></h3>
-          @for (api of consumer.apis; track api.name) {
-            <button type="button" class="detail-row" [id]="'detail-api-' + api.id" (click)="openApi(api, $event.currentTarget)">
-              <span class="api-icon"><svg class="icon" aria-hidden="true"><use href="#i-brackets"/></svg></span>
-              <span>{{ api.name }}</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </button>
+        <section class="detail-section client-profile">
+          <div class="filter-group client-tabs" role="group" aria-label="Rubriques de l’application">
+            @for (tab of ['Vue d’ensemble', 'API consommées', 'Dépendances', 'Comparer']; track tab) {
+              <button [attr.aria-pressed]="clientTab() === tab"
+                (click)="tab === 'Comparer' ? showComparison(consumer) : clientTab.set(tab)">{{ tab }}</button>
+            }
+            @if (consumer.contacts?.business || consumer.contacts?.technical || consumer.contacts?.support) {
+              <button [attr.aria-pressed]="clientTab() === 'Contacts'" (click)="clientTab.set('Contacts')">Contacts</button>
+            }
+          </div>
+          @switch (clientTab()) {
+            @case ('API consommées') {
+              <div class="client-tools">
+                <input type="search" placeholder="Rechercher une API…" aria-label="Rechercher une API consommée"
+                  #term [value]="apiQuery()" (input)="apiQuery.set(term.value)">
+                <select #domain aria-label="Domaine" [value]="apiDomain()" (change)="apiDomain.set(domain.value)">
+                  <option value="">Tous les domaines</option>
+                  @for (name of consumer.domains; track name) { <option [value]="name">{{ name }}</option> }
+                </select>
+                <select #order aria-label="Trier" [value]="apiOrder()" (change)="apiOrder.set(order.value)">
+                  <option value="name">Nom de A à Z</option>
+                  <option value="usage">Les plus partagées</option>
+                </select>
+              </div>
+              <h3 id="detail-apis">API associées <span>{{ clientApis().length }}</span></h3>
+              @for (api of clientApis(); track api.name) {
+                <button class="detail-row" [id]="'detail-api-' + api.id" (click)="openApi(api, $event.currentTarget)">
+                  <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </button>
+              } @empty { <p class="detail-empty">Aucune API trouvée.</p> }
+            }
+            @case ('Dépendances') {
+              <h3>Applications partageant des API</h3>
+              @if (shared().length) {
+                <div class="branches">
+                  <div class="source-node">{{ consumer.name }}<small>{{ consumer.apis.length }} API</small></div>
+                  <div class="targets">
+                    @for (row of shared(); track row.client.name) {
+                      <button class="detail-row" (click)="showComparison(consumer, row.client)"
+                        [attr.aria-label]="'Comparer avec ' + row.client.name + ' · ' + row.count + ' API communes'">
+                        {{ row.client.name }}
+                        <strong>{{ row.count }} API</strong>
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else { <p class="detail-empty">Aucune API partagée.</p> }
+              <h3>API utilisées uniquement par cette application</h3>
+              @for (api of consumer.apis; track api.name) {
+                @if (api.consumers.length === 1) {
+                  <button class="detail-row" [id]="'unique-' + api.id" (click)="openApi(api, $event.currentTarget)">{{ api.name }}</button>
+                }
+              }
+              @if (!exclusiveCount()) { <p class="detail-empty">Aucune API exclusive.</p> }
+            }
+            @case ('Comparer') {
+              <div class="client-tools">
+                <select #left aria-label="Première application" (change)="changeComparison(left.value)">
+                  @for (c of catalog.consumers; track c.name) {
+                    <option [selected]="c.name === consumer.name" [value]="c.name">{{ c.name }} · {{ c.apis.length }} API · {{ c.domains.length }} domaines</option>
+                  }
+                </select>
+                <select #right aria-label="Deuxième application" (change)="comparisonName.set(right.value)">
+                  @for (c of catalog.consumers; track c.name) {
+                    <option [disabled]="c.name === consumer.name" [selected]="c.name === comparisonName()" [value]="c.name">{{ c.name }} · {{ c.apis.length }} API · {{ c.domains.length }} domaines</option>
+                  }
+                </select>
+              </div>
+              @for (group of comparison(); track group.title) {
+                <h3>{{ group.title }} <span>{{ group.items.length }}</span></h3>
+                @for (api of group.items; track api.name) {
+                  <button class="detail-row" [id]="'compare-' + api.id" (click)="openApi(api, $event.currentTarget)">{{ api.name }}</button>
+                }
+              }
+            }
+            @case ('Contacts') {
+              <dl class="client-info">
+                @if (consumer.contacts?.business) { <dt>Métier</dt><dd>{{ consumer.contacts?.business }}</dd> }
+                @if (consumer.contacts?.technical) { <dt>Technique</dt><dd>{{ consumer.contacts?.technical }}</dd> }
+                @if (consumer.contacts?.support) { <dt>Support</dt><dd>{{ consumer.contacts?.support }}</dd> }
+              </dl>
+            }
+            @default {
+              <div class="client-stats">
+                <button (click)="clientTab.set('API consommées')"><strong>{{ consumer.apis.length }}</strong> API consommées</button>
+                <button (click)="clientTab.set('Dépendances')"><strong>{{ consumer.apis.length - exclusiveCount() }}</strong> API partagées</button>
+              </div>
+              <dl class="client-info">
+                @if (consumer.category) { <dt>Catégorie</dt><dd>{{ consumer.category }}</dd> }
+                @if (consumer.ecosystem) { <dt>Écosystème</dt><dd>{{ consumer.ecosystem }}</dd> }
+                @if (consumer.integrationType) { <dt>Intégration</dt><dd>{{ consumer.integrationType }}</dd> }
+                @if (consumer.partner) { <dt>Partenaire</dt><dd>{{ consumer.partner }}</dd> }
+                @if (consumer.department) { <dt>Direction</dt><dd>{{ consumer.department }}</dd> }
+                @if (consumer.ownership) { <dt>Propriété</dt><dd>{{ consumer.ownership }}</dd> }
+                @if (consumer.status) { <dt>Statut</dt><dd>{{ consumer.status }}</dd> }
+                @if (consumer.lastUpdate) { <dt>Mise à jour</dt><dd>{{ consumer.lastUpdate }}</dd> }
+                <dt>Domaines</dt><dd>{{ consumer.domains.join(' · ') }}</dd>
+              </dl>
+            }
           }
         </section>
+        <footer class="detail-footer">
+          <button class="button-secondary bookmark" [attr.aria-pressed]="consumerFavorites().has(consumer.name)" (click)="toggleFavorite(consumer)">
+            <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+            {{ consumerFavorites().has(consumer.name) ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+          </button>
+        </footer>
       }
     </div>
   }

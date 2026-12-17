@@ -44,9 +44,12 @@ export class ApiCatalogService {
         if (profile) {
           profile.apis.push(api);
         } else {
-          profiles.set(consumer.name, { ...consumer, apis: [api] });
+          profiles.set(consumer.name, { ...consumer, apis: [api], domains: [] });
         }
       }
+    }
+    for (const profile of profiles.values()) {
+      profile.domains = [...new Set(profile.apis.map(api => api.category))].sort(collator.compare);
     }
     return [...profiles.values()].sort((a, b) => collator.compare(a.name, b.name));
   }

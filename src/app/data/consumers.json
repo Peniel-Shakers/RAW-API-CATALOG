@@ -2,76 +2,271 @@
   "BANK TO WALLET AIRTEL MONEY": {
     "name": "Bank To Wallet Airtel Money",
     "image": "img/airtel-money.png",
-    "description": "Service de tranfert de compte RAWBANK vers Wallet Airtel Money."
+    "description": "Service de transfert de compte RAWBANK vers Wallet Airtel Money.",
+    "category": "Opérateurs télécoms",
+    "ecosystem": "Airtel Money",
+    "partner": "Airtel Money",
+    "ownership": null,
+    "status": null,
+    "integrationType": "Compte vers portefeuille",
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "BANK TO WALLET M-PESA": {
     "name": "Bank To Wallet M-PESA",
     "image": "img/m-pesa.png",
-    "description": "Service de tranfert de compte RAWBANK vers Wallet M-PESA."
+    "description": "Service de transfert de compte RAWBANK vers Wallet M-PESA.",
+    "category": "Opérateurs télécoms",
+    "ecosystem": "M-PESA",
+    "partner": "M-PESA",
+    "ownership": null,
+    "status": null,
+    "integrationType": "Compte vers portefeuille",
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "BANK TO WALLET ORANGE MONEY": {
     "name": "Bank To Wallet Orange Money",
     "image": "img/orange-money.png",
-    "description": "Service de tranfert de compte RAWBANK vers Wallet Orange Money."
+    "description": "Service de transfert de compte RAWBANK vers Wallet Orange Money.",
+    "category": "Opérateurs télécoms",
+    "ecosystem": "Orange Money",
+    "partner": "Orange Money",
+    "ownership": null,
+    "status": null,
+    "integrationType": "Compte vers portefeuille",
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "CUSTOMER ONBORDING": {
     "name": "Customer Onboarding",
     "image": "img/rawbank-logo.png",
-    "description": "Service de création de compte bancaire en ligne."
+    "description": "Service de création de compte bancaire en ligne.",
+    "category": "Entrée en relation",
+    "ecosystem": "Customer Onboarding",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "ILLICOCASH": {
     "name": "illicocash",
     "image": "img/Illicocash-logo.png",
-    "description": "Portefeuille mobile de Rawbank."
+    "description": "Portefeuille mobile de Rawbank.",
+    "category": "Mobile Money",
+    "ecosystem": "illicocash",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "IRMS": {
     "name": "Integrated Revenue Management System (IRMS)",
     "image": "img/irms.png",
-    "description": "Système intégré de gestion, la déclaration et le paiement des impôts et taxes."
+    "description": "Système intégré de gestion, la déclaration et le paiement des impôts et taxes.",
+    "category": "Systèmes métiers",
+    "ecosystem": "Integrated Revenue Management System (IRMS)",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "LOGIREF": {
     "name": "iKwook® LOGIREF",
     "image": "img/ikwook.png",
-    "description": "Système intégré de gestion des paiements des régies financières."
+    "description": "Système intégré de gestion des paiements des régies financières.",
+    "category": "Systèmes métiers",
+    "ecosystem": "iKwook® LOGIREF",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "MNO PORTAL": {
     "name": "MNO Portal",
     "image": "img/rawbank-logo.png",
-    "description": "Système intégré d'intégration des Wallets en ligne."
+    "description": "Système intégré d'intégration des Wallets en ligne.",
+    "category": "Mobile Money",
+    "ecosystem": "MNO Portal",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "OTOJUSTE": {
     "name": "OTOJUSTE",
     "image": "img/otojuste.png",
-    "description": "Système intégré de gestion des paiements des permis de conduire."
+    "description": "Système intégré de gestion des paiements des permis de conduire.",
+    "category": "Systèmes métiers",
+    "ecosystem": "OTOJUSTE",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "RAWBANK ONLINE CORPORATE": {
     "name": "Rawbank Online Corporate",
     "image": "img/rawbank-logo.png",
-    "description": "Service de banque en ligne pour les entreprises."
+    "description": "Service de banque en ligne pour les entreprises.",
+    "category": "Banque digitale",
+    "ecosystem": "Rawbank Online",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "RAWBANK ONLINE RETAIL": {
     "name": "Rawbank Online Retail",
     "image": "img/rawbank-logo.png",
-    "description": "Service de banque en ligne pour les particuliers."
+    "description": "Service de banque en ligne pour les particuliers.",
+    "category": "Banque digitale",
+    "ecosystem": "Rawbank Online",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "SELECT SYSTEM": {
     "name": "S2M® Select System",
     "image": "img/s2m.png",
-    "description": "Système intégré de gestion des cartes et des opérations monétiques."
+    "description": "Système intégré de gestion des cartes et des opérations monétiques.",
+    "category": "Systèmes métiers",
+    "ecosystem": "S2M® Select System",
+    "partner": null,
+    "ownership": null,
+    "status": null,
+    "integrationType": null,
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "WALLET TO BANK AIRTEL MONEY": {
     "name": "Wallet To Bank Airtel Money",
     "image": "img/airtel-money.png",
-    "description": "Service de tranfert de Wallet Airtel Money vers compte RAWBANK."
+    "description": "Service de transfert de Wallet Airtel Money vers compte RAWBANK.",
+    "category": "Opérateurs télécoms",
+    "ecosystem": "Airtel Money",
+    "partner": "Airtel Money",
+    "ownership": null,
+    "status": null,
+    "integrationType": "Portefeuille vers compte",
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "WALLET TO BANK M-PESA": {
     "name": "Wallet To Bank M-PESA",
     "image": "img/m-pesa.png",
-    "description": "Service de tranfert de Wallet M-PESA vers compte RAWBANK."
+    "description": "Service de transfert de Wallet M-PESA vers compte RAWBANK.",
+    "category": "Opérateurs télécoms",
+    "ecosystem": "M-PESA",
+    "partner": "M-PESA",
+    "ownership": null,
+    "status": null,
+    "integrationType": "Portefeuille vers compte",
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   },
   "WALLET TO BANK ORANGE MONEY": {
     "name": "Wallet To Bank Orange Money",
     "image": "img/orange-money.png",
-    "description": "Service de tranfert de Wallet Orange Money vers compte RAWBANK."
+    "description": "Service de transfert de Wallet Orange Money vers compte RAWBANK.",
+    "category": "Opérateurs télécoms",
+    "ecosystem": "Orange Money",
+    "partner": "Orange Money",
+    "ownership": null,
+    "status": null,
+    "integrationType": "Portefeuille vers compte",
+    "department": null,
+    "contacts": {
+      "business": null,
+      "technical": null,
+      "support": null
+    },
+    "lastUpdate": null
   }
 }
