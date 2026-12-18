@@ -30,7 +30,7 @@
 .ref-links { padding: 8px; max-height: 235px; overflow: auto; }
 .ref label { display: block; margin: 7px 0; font-weight: 600; font-size: .83rem; overflow-wrap: anywhere; }
 .ref-links label { display: flex; align-items: center; gap: 7px; font-weight: 400; margin: 0; }
-.ref :is(input:not([type=checkbox]),select,textarea) {
+.ref :is(input:not([type=checkbox]):not([type=search]),select,textarea) {
   display: block;
   min-width: 0;
   width: 100%;
@@ -86,9 +86,8 @@ app-referential { display: block; }
 .ref .metric-text span { overflow-wrap: anywhere; }
 .ref .ref-tools { margin: 0 0 16px; }
 .ref .client-tabs, .ref-tools, .ref-report { scroll-margin-top: 18px; }
-.ref-search { flex: 1 1 240px; position: relative; }
-.ref-search .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-.ref .ref-search input[type=search] { margin: 0; padding-left: 44px; }
+.ref-search { flex: 1 1 240px; width: auto; }
+.relation-search { flex: 1 1 200px; width: auto; }
 .ref .record { font-size: .88rem; padding: 14px 18px; }
 .ref .record:hover { background: #fffcf4; }
 .ref .record p { font-size: .77rem; }
@@ -212,6 +211,7 @@ app-referential { display: block; }
 .ref-dialog .ref-form textarea.edit-code { font: .84rem/1.6 Consolas, monospace; tab-size: 2; }
 .ref-dialog .ref-form :is([aria-invalid=true],textarea:invalid) { border-color: #bc493a; }
 .ref-dialog .ref-form :is(input,textarea,select):focus-visible { outline: 2px solid #b77c03; outline-offset: 1px; }
+.ref-dialog .ref-form .search-box input:focus-visible { outline: 0; }
 .ref-dialog .ref-form input[type=checkbox] { width: 16px; height: 16px; vertical-align: middle; }
 .ref .ref-dialog .detail-footer { padding: 14px 24px; }
 .ref .ref-dialog .ref-error { max-height: 84px; overflow: auto; }

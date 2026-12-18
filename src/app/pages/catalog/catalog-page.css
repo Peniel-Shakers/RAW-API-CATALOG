@@ -240,6 +240,7 @@
 }
 
 .search-box input {
+  appearance: none;
   width: 100%;
   min-height: 39px;
   padding: 0;
@@ -379,7 +380,7 @@
 }
 
 @media (max-width: 1100px) {
-  .search-box {
+  .toolbar .search-box {
     width: min(100%, 244px);
   }
 
@@ -493,7 +494,7 @@
     gap: 7px;
   }
 
-  .search-box {
+  .toolbar .search-box {
     width: 100%;
   }
 

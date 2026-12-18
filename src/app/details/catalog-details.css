@@ -348,6 +348,12 @@
   border-radius: 8px;
 }
 
+.client-profile .client-tools > .search-box {
+  flex: 1 1 145px;
+  width: auto;
+  max-width: 100%;
+}
+
 .client-profile select[aria-label$="application"] {
   flex-basis: 100%;
 }

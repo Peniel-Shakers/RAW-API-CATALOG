@@ -209,8 +209,20 @@
       @switch (clientTab()) {
       @case ('API consommées') {
       <div class="client-tools">
-        <input type="search" placeholder="Rechercher une API…" aria-label="Rechercher une API consommée" #term
-          [value]="apiQuery()" (input)="apiQuery.set(term.value)">
+        <div class="search-box client-search-box"><svg class="icon" aria-hidden="true">
+            <use href="#i-search" />
+          </svg>
+          <input type="search" placeholder="Rechercher une API…" aria-label="Rechercher une API consommée" #term
+            [value]="apiQuery()" (input)="apiQuery.set(term.value)">
+          @if (apiQuery()) {
+          <button class="icon-button clear-search" type="button" aria-label="Effacer la recherche"
+            (click)="apiQuery.set(''); term.focus()">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-close" />
+            </svg>
+          </button>
+          }
+        </div>
         <select #domain aria-label="Domaine" [value]="apiDomain()" (change)="apiDomain.set(domain.value)">
           <option value="">Tous les domaines</option>
           @for (name of consumer.domains; track name) { <option [value]="name">{{ name | fr }}</option> }
