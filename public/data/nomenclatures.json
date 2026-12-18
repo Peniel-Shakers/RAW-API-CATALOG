@@ -18,12 +18,11 @@
     "Épargne et dépôts"
   ],
   "statuses": [
-    "Active",
-    "Dépréciée",
-    "Suspendue",
-    "En développement",
-    "ACTIF",
-    "INACTIF"
+    "ACTIVE",
+    "INACTIVE",
+    "SUSPENDED",
+    "DEVELOPMENT",
+    "DEPRECATED"
   ],
   "environments": [
     "DEV",
