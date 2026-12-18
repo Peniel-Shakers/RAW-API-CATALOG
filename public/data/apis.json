@@ -1,3101 +1,2909 @@
 {
-    "apis": [
-        {
-            "name": "cancelAlert",
-            "description": "Annulation d'une alerte.",
-            "consumers": [],
-            "category": "Notifications",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelAmortizableLoan",
-            "description": "Annulation d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelAutomaticTDAnnex",
-            "description": "Annulation d'un avenant automatique de dépôt à terme.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCardStoppage",
-            "description": "Levée d'opposition sur une carte.",
-            "consumers": [],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCardStoppageV2",
-            "description": "Levée d'opposition sur une carte.",
-            "consumers": [],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCertificationChq",
-            "description": "Annulation d'une certification de cheque",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelChequeStoppage",
-            "description": "Levée d'une opposition sur chèque.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCollateral",
-            "description": "Annulation d'un lien garantie-engagement.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCustomerAddress",
-            "description": "Annulation d'une adresse d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCustomerEmailAddress",
-            "description": "Annulation d'une adresse email d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCustomerGroupLimit",
-            "description": "Annulation d'une limite d'un groupe de clients.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCustomerLimit",
-            "description": "Annulation d'une limite client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelCustomerPhoneNumber",
-            "description": "Annulation d'un numéro de téléphone d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelDirectDebitAuthN",
-            "description": "Annulation d'une autorisation de prélèvement.",
-            "consumers": [],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelFundReservation",
-            "description": "Levée d'une réservation de fonds.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelLG",
-            "description": "Annulation de caution.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelMT940Subscription",
-            "description": "Annulation de souscription MT940.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelMT942Subscription",
-            "description": "Annulation de souscription MT942.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelProductSubscription",
-            "description": "Annulation d'une souscription de produit.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelSingleDomesticTransfer",
-            "description": "Suppression d'un transfert unitaire differe non encore execute",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelStandingOrderDomesticTransfer",
-            "description": "Suppression d'un transfert permanent",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelStoppage",
-            "description": "Levée d'une opposition client ou compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelTD",
-            "description": "Tombée anticipée de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "cancelTodayTD",
-            "description": "Annulation de DAT jour.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAccount",
-            "description": "Création d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAccountAddress",
-            "description": "Création de l'adresse liée à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAccountEmailAddress",
-            "description": "Création de l'adresse email liée à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAccountFreeAttribute",
-            "description": "Création d'une donnée complémentaire liée à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAccountPhoneNumber",
-            "description": "Création d'un numéro de téléphone lié à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAgreementSubscription",
-            "description": "Création d'une convention.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAlert",
-            "description": "Service de création d'alerte.",
-            "consumers": [],
-            "category": "Notifications",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAmortizableLoan",
-            "description": "Création d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAmortizableLoanEarlyRepayment",
-            "description": "Service de tombée anticipée d'un dossier de crédit amortissable",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAmortizableLoanFinalValidationStep",
-            "description": "Validation finale d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAmortizableLoanFundsRelease",
-            "description": "Déblocage de fonds d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAmortizableLoanIntermediateValidationStep",
-            "description": "Validation banque ou client d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createAutomaticTDAnnex",
-            "description": "Génération automatique d'avenant de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCard",
-            "description": "Demande de création de carte.",
-            "consumers": [
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCardAffectation",
-            "description": "Service d'affectation des cartes.",
-            "consumers": [
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCardDelivrance",
-            "description": "Service de délivrance des cartes.",
-            "consumers": [
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCardStoppage",
-            "description": "Mise en opposition d'une carte.",
-            "consumers": [
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCardStoppageV2",
-            "description": "Mise en opposition d'une carte.",
-            "consumers": [
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCardV2",
-            "description": "Demande de création de carte.",
-            "consumers": [
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCertificationChq",
-            "description": "creation d'une certification de cheque",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createChequeBookRequest",
-            "description": "Création d'une commande de chéquier.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createChequeStoppage",
-            "description": "Création d'une opposition sur chèque.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCollateral",
-            "description": "Service de création d'une garantie.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCollateralCommitmentLink",
-            "description": "création d'un lien entre garantie et engagement.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomer",
-            "description": "Création d'un client.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerAddress",
-            "description": "Création d'une adresse d'un client.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerEmailAddress",
-            "description": "Création d'une adresse email d'un client.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerFreeAttribute",
-            "description": "Création d'une donnée complémentaire d'un client.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerGroupLimit",
-            "description": "Création d'une limite pour un groupe de client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerIdPaper",
-            "description": "Création d'une pièce d'identité d'un client.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerLimit",
-            "description": "Création d'une limite client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerPhoneNumber",
-            "description": "Création d'un numéro de téléphone d'un client.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createCustomerShareholder",
-            "description": "Création d'un actionnaire d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createDirectDebitAuthN",
-            "description": "Création d'une autorisation de prélèvement.",
-            "consumers": [],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createDocument",
-            "description": "Création d'un document dans le workflow documentaire",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createECContract",
-            "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createECContractV2",
-            "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createECInvoice",
-            "description": "Insertion ou mise à jour d'une facture et/ou d'un contrat dans le référentiel.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createECPayment",
-            "description": "Création d'un règlement.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createECPaymentV2",
-            "description": "Création d'un règlement.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createECPaymentV3",
-            "description": "Création d'un règlement.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createExportDocumentaryCollectionPreInput",
-            "description": "Création d'un remdoc export en pré-saisie.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createFreeBillingChargedPopulation",
-            "description": "Création d'une population de facturation libre.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createFundReservation",
-            "description": "Création d'une réservation de fonds.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createGuarantor",
-            "description": "Service de création d'un garant.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createImportDocumentaryCollectionPreInput",
-            "description": "Ce service permet la création d'un dossier de Remdoc Import en pré-saisie",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createImportLetterOfCreditPreInput",
-            "description": "Création d'un credoc import en pré-saisie.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createInternationalTransfer",
-            "description": "Génération d'un transfert international.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createKYCFile",
-            "description": "Création d'un dossier KYC.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createLG",
-            "description": "Création de caution.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createLoanInstruction",
-            "description": "Création d'une demande de financement IDC.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createLoanInstructionLinkingToAmortizableLoan",
-            "description": "Création d'un financement crédit amortissable dans une demande d'instruction de crédit.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createLoanInstructionObjectProjectDescription",
-            "description": "Création de l'objet (description du projet) d'un financement",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createMT940Subscription",
-            "description": "Création de souscription MT940.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createMT942Subscription",
-            "description": "Création de souscription MT942.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createOverdraftAuthN",
-            "description": "Création d'une autorisation de découvert.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createPEPData",
-            "description": "Programme de création des informations PPE d'un client ou d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createProductSubscription",
-            "description": "Création d'une souscription de produit.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createScoringFile",
-            "description": "Création d'un dossier de scoring.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createScoringFileV2",
-            "description": "Création d'un dossier de scoring.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createSendSMS",
-            "description": "Envoi d'un SMS.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Notifications",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createSingleDomesticTransfer",
-            "description": "Creation d'un transfert unitaire immediat ou differe",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createSingleDomesticTransferValidation",
-            "description": "Validation de la creation d'un transfert unitaire immediat ou differe",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createSingleInternationalTransfer",
-            "description": "Création de virements simples internationaux",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createStandardBillOfExchangeRequest",
-            "description": "Création d'une demande de carnets de LCN.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createStandingOrderDomesticTransfer",
-            "description": "Creation d'un transfert permanent",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createStoppage",
-            "description": "Création d'une opposition client ou compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createTDAnnex",
-            "description": "Création des avenants pour les dépôts à terme.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createTableOfCode",
-            "description": "Création d'une nomenclature.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createTermDeposit",
-            "description": "Création d'un DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "createTransfer",
-            "description": "Création de virements.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                },
-                {
-                    "name": "LOGIREF"
-                },
-                {
-                    "name": "OTOJUSTE"
-                },
-                {
-                    "name": "MNO PORTAL"
-                },
-                {
-                    "name": "BANK TO WALLET M-PESA"
-                },
-                {
-                    "name": "BANK TO WALLET AIRTEL MONEY"
-                },
-                {
-                    "name": "BANK TO WALLET ORANGE MONEY"
-                },
-                {
-                    "name": "WALLET TO BANK M-PESA"
-                },
-                {
-                    "name": "WALLET TO BANK AIRTEL MONEY"
-                },
-                {
-                    "name": "WALLET TO BANK ORANGE MONEY"
-                }
-            ],
-            "category": "Virements",
-            "type": "REST",
-            "versions": [
-                {
-                    "version": "v3",
-                    "status": "ACTIVE",
-                    "releaseDate": "02/05/2025",
-                    "method": "POST",
-                    "endpoints": [
-                        {
-                            "environment": "PROD",
-                            "url": "https://api.rawbank.cd/v3/transfers"
-                        }
-                    ],
-                    "request": {
-                        "headers": {
-                            "Accept": "application/xml",
-                            "Content-Type": "application/xml"
-                        },
-                        "body": {
-                            "type": "pain001"
-                        }
-                    },
-                    "responses": [
-                        {
-                            "type": "pain002"
-                        }
-                    ],
-                    "changes": []
-                },
-                {
-                    "version": "v2",
-                    "status": null,
-                    "releaseDate": null,
-                    "method": "POST",
-                    "endpoints": [
-                        {
-                            "environment": null,
-                            "url": "https://api.rawbank.cd/v2/transfers"
-                        }
-                    ],
-                    "request": {
-                        "headers": {
-                            "Accept": "application/json",
-                            "Content-Type": "application/json"
-                        },
-                        "body": {
-                            "source": "DEMO-001",
-                            "destination": "DEMO-002",
-                            "amount": 25000,
-                            "currency": "CDF",
-                            "reference": "VIR-DEMO-42"
-                        },
-                        "bodyRequired": true,
-                        "fields": [
-                            {
-                                "location": "headers",
-                                "name": "Accept",
-                                "type": "string",
-                                "required": false
-                            },
-                            {
-                                "location": "headers",
-                                "name": "Content-Type",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "source",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "destination",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "amount",
-                                "type": "number",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "currency",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "reference",
-                                "type": "string",
-                                "required": false
-                            }
-                        ]
-                    },
-                    "responses": [
-                        {
-                            "status": 200,
-                            "description": "Virement enregistré",
-                            "body": {
-                                "transferId": "VIR-DEMO-42",
-                                "status": "ACCEPTED"
-                            }
-                        },
-                        {
-                            "status": 400,
-                            "description": "Requête invalide",
-                            "body": {
-                                "code": "INVALID_REQUEST",
-                                "message": "Montant invalide"
-                            }
-                        },
-                        {
-                            "status": 404,
-                            "description": "Compte introuvable",
-                            "body": {
-                                "code": "ACCOUNT_NOT_FOUND"
-                            }
-                        }
-                    ],
-                    "changes": []
-                },
-                {
-                    "version": "v1",
-                    "status": null,
-                    "releaseDate": null,
-                    "method": "POST",
-                    "endpoints": [
-                        {
-                            "environment": null,
-                            "url": "https://api.rawbank.cd/v1/transfers"
-                        }
-                    ],
-                    "request": {
-                        "headers": {
-                            "Accept": "application/json",
-                            "Content-Type": "application/json"
-                        },
-                        "body": {
-                            "source": "DEMO-001",
-                            "destination": "DEMO-002",
-                            "amount": 25000,
-                            "currency": "CDF"
-                        },
-                        "bodyRequired": true,
-                        "fields": [
-                            {
-                                "location": "headers",
-                                "name": "Accept",
-                                "type": "string",
-                                "required": false
-                            },
-                            {
-                                "location": "headers",
-                                "name": "Content-Type",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "source",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "destination",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "amount",
-                                "type": "number",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "currency",
-                                "type": "string",
-                                "required": true
-                            }
-                        ]
-                    },
-                    "responses": [
-                        {
-                            "status": 200,
-                            "description": "Virement enregistré",
-                            "body": {
-                                "transferId": "VIR-DEMO-42",
-                                "status": "ACCEPTED"
-                            }
-                        },
-                        {
-                            "status": 400,
-                            "description": "Requête invalide",
-                            "body": {
-                                "code": "INVALID_REQUEST",
-                                "message": "Montant invalide"
-                            }
-                        },
-                        {
-                            "status": 404,
-                            "description": "Compte introuvable",
-                            "body": {
-                                "code": "ACCOUNT_NOT_FOUND"
-                            }
-                        }
-                    ],
-                    "changes": []
-                }
-            ]
-        },
-        {
-            "name": "getAccountActivity",
-            "description": "Détail de l'activité d'un compte.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountAddressDetail",
-            "description": "Service de récupération du détail des adresses.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountBalanceActivity",
-            "description": "Détail des soldes et cumuls d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountContactList",
-            "description": "Liste des contactes du compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountContract",
-            "description": "Restitution de la convention d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountDetail",
-            "description": "Détail d'un compte.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                },
-                {
-                    "name": "LOGIREF"
-                },
-                {
-                    "name": "OTOJUSTE"
-                },
-                {
-                    "name": "MNO PORTAL"
-                },
-                {
-                    "name": "IRMS"
-                },
-                {
-                    "name": "BANK TO WALLET M-PESA"
-                },
-                {
-                    "name": "BANK TO WALLET AIRTEL MONEY"
-                },
-                {
-                    "name": "BANK TO WALLET ORANGE MONEY"
-                },
-                {
-                    "name": "WALLET TO BANK M-PESA"
-                },
-                {
-                    "name": "WALLET TO BANK AIRTEL MONEY"
-                },
-                {
-                    "name": "WALLET TO BANK ORANGE MONEY"
-                }
-            ],
-            "category": "Comptes",
-            "type": "REST",
-            "versions": [
-                {
-                    "version": "v3",
-                    "status": null,
-                    "releaseDate": null,
-                    "method": "GET",
-                    "endpoints": [
-                        {
-                            "environment": null,
-                            "url": "https://api.rawbank.cd/v3/accounts/{accountId}"
-                        }
-                    ],
-                    "request": {
-                        "headers": {
-                            "Accept": "application/xml",
-                            "Content-Type": "application/xml"
-                        },
-                        "body": null,
-                        "path": {
-                            "accountId": "01286556001"
-                        },
-                        "query": {
-                            "branch": "char5",
-                            "currency": "char3",
-                            "account" : "charMax11"
-                        }
-                    },
-                    "responses": [],
-                    "changes": []
-                },
-                {
-                    "version": "v2",
-                    "status": null,
-                    "releaseDate": null,
-                    "method": "GET",
-                    "endpoints": [
-                        {
-                            "environment": null,
-                            "url": "https://api.rawbank.cd/v2/accounts/{accountId}"
-                        }
-                    ],
-                    "request": {
-                        "headers": {
-                            "Accept": "application/json"
-                        },
-                        "body": null,
-                        "path": {
-                            "accountId": "DEMO-001"
-                        },
-                        "query": {
-                            "includeBalance": true
-                        },
-                        "fields": [
-                            {
-                                "location": "headers",
-                                "name": "Accept",
-                                "type": "string",
-                                "required": false
-                            },
-                            {
-                                "location": "path",
-                                "name": "accountId",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "query",
-                                "name": "includeBalance",
-                                "type": "boolean",
-                                "required": false
-                            }
-                        ]
-                    },
-                    "responses": [
-                        {
-                            "status": 200,
-                            "description": "Compte trouvé",
-                            "body": {
-                                "accountId": "DEMO-001",
-                                "currency": "CDF"
-                            }
-                        },
-                        {
-                            "status": 400,
-                            "description": "Requête invalide",
-                            "body": {
-                                "code": "INVALID_REQUEST",
-                                "message": "Identifiant invalide"
-                            }
-                        },
-                        {
-                            "status": 404,
-                            "description": "Compte introuvable",
-                            "body": {
-                                "code": "ACCOUNT_NOT_FOUND"
-                            }
-                        }
-                    ],
-                    "changes": []
-                },
-                {
-                    "version": "v1",
-                    "status": null,
-                    "releaseDate": null,
-                    "method": "GET",
-                    "endpoints": [
-                        {
-                            "environment": null,
-                            "url": "https://api.rawbank.cd/v1/accounts/{accountId}"
-                        }
-                    ],
-                    "request": {
-                        "headers": {
-                            "Accept": "application/json"
-                        },
-                        "body": null,
-                        "path": {
-                            "accountId": "DEMO-001"
-                        },
-                        "fields": [
-                            {
-                                "location": "headers",
-                                "name": "Accept",
-                                "type": "string",
-                                "required": false
-                            },
-                            {
-                                "location": "path",
-                                "name": "accountId",
-                                "type": "string",
-                                "required": true
-                            }
-                        ]
-                    },
-                    "responses": [
-                        {
-                            "status": 200,
-                            "description": "Compte trouvé",
-                            "body": {
-                                "accountId": "DEMO-001",
-                                "currency": "CDF"
-                            }
-                        },
-                        {
-                            "status": 400,
-                            "description": "Requête invalide",
-                            "body": {
-                                "code": "INVALID_REQUEST",
-                                "message": "Identifiant invalide"
-                            }
-                        },
-                        {
-                            "status": 404,
-                            "description": "Compte introuvable",
-                            "body": {
-                                "code": "ACCOUNT_NOT_FOUND"
-                            }
-                        }
-                    ],
-                    "changes": []
-                }
-            ]
-        },
-        {
-            "name": "getAccountEmailAddressList",
-            "description": "Service de récupération des adresses emails.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountFreeAttributesDetail",
-            "description": "Liste des attributs libres d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountHistoryMovementList",
-            "description": "Liste des mouvements de l'historique d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountList",
-            "description": "Liste des comptes.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAccountPhoneNumberList",
-            "description": "Liste des numéros de téléphone.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAlertList",
-            "description": "Liste des alertes.",
-            "consumers": [],
-            "category": "Notifications",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAmortizableLoanDetail",
-            "description": "Détail d'un crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAmortizableLoanFinancialConditionsDetail",
-            "description": "Détail des conditions financières applicables à un dossier de crédit.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAmortizableLoanInstallmentList",
-            "description": "Liste des échéances d'un crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAmortizableLoanInstallmentPlanSimulationDetail",
-            "description": "Simulation d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAmortizableLoanInsuranceConditionsDetail",
-            "description": "Détail des conditions d'assurances applicables à un dossier de crédit.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAmortizableLoanList",
-            "description": "Liste des crédits amortissables.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAuthenticateAPI",
-            "description": "Authentification d'une application externe.",
-            "consumers": [],
-            "category": "Accès et sécurité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAutomaticDirectDebitList",
-            "description": "Liste des prélèvements automatiques émis.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAutomaticDirectDebitListV2",
-            "description": "Liste des prélèvements automatiques émis.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getAvailableAPIList",
-            "description": "Liste des API disponibles.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBankAddressDetail",
-            "description": "Détail de l'adresse d'une banque.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBankDetail",
-            "description": "Detail d'une banque.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBaseRateList",
-            "description": "Liste des taux de base.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Devises et taux",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBeneficialOwnersDetail",
-            "description": "Restitution des informations des bénéficiaires effectifs.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBillOfExchangeDetail",
-            "description": "Détail d'un effet de change.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBillOfExchangeList",
-            "description": "Liste des effets.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBillOfExchangeOtherBankDetail",
-            "description": "Détail d'un effet de change reçu d'autres banques.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBillOfExchangeOtherBankList",
-            "description": "Liste des effets autres banques.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getBrandList",
-            "description": "Liste des marques.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCardCustomerAccountNotificationList",
-            "description": "Liste des informations d'une carte, de son compte principal et du client porteur dont une modification est à notifier.",
-            "consumers": [],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCardDetail",
-            "description": "Détail d'une carte.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                },
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCardList",
-            "description": "Liste des cartes.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                },
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCardTypeDetail",
-            "description": "Détail d'un type de carte.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                },
-                {
-                    "name": "SELECT SYSTEM"
-                }
-            ],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getChequeBookRequestList",
-            "description": "Liste des demandes de chéquiers.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCoDDetail",
-            "description": "Détail d'un bon de caisse.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCoDList",
-            "description": "Liste des bons de caisse.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCoDSimulationDetail",
-            "description": "Détail d'une simulation de bon de caisse.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCollateralCommitmentLinkSimulationDetail",
-            "description": "Simulation de création d'un lien garantie-engagement",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCollateralDetail",
-            "description": "Consultation d'une garantie.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCollateralList",
-            "description": "Liste des garanties.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getConditionEvaluation",
-            "description": "Recherche d'une condition applicable.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCurrencyList",
-            "description": "Liste des devises.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                },
-                {
-                    "name": "LOGIREF"
-                },
-                {
-                    "name": "OTOJUSTE"
-                },
-                {
-                    "name": "MNO PORTAL"
-                },
-                {
-                    "name": "BANK TO WALLET M-PESA"
-                },
-                {
-                    "name": "BANK TO WALLET AIRTEL MONEY"
-                },
-                {
-                    "name": "BANK TO WALLET ORANGE MONEY"
-                },
-                {
-                    "name": "WALLET TO BANK M-PESA"
-                },
-                {
-                    "name": "WALLET TO BANK AIRTEL MONEY"
-                },
-                {
-                    "name": "WALLET TO BANK ORANGE MONEY"
-                }
-            ],
-            "category": "Devises et taux",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerActiveProfile",
-            "description": "Profil actif d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerAddressDetail",
-            "description": "Détail de l'adresse d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerAddressList",
-            "description": "Liste des adresses d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerAssetsDetail",
-            "description": "Détail des patrimoines d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerBudgetDetail",
-            "description": "Détail des informations budgétaires d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerChildList",
-            "description": "Liste du (ou des) enfant(s) d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerContactList",
-            "description": "Liste des contacts d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerDetail",
-            "description": "Détail d'un client.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerDocumentList",
-            "description": "Liste des documents d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerEligibleLoanProductList",
-            "description": "Liste des produits crédits éligibles pour un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerEmailAddressList",
-            "description": "Liste des adresses email d'un client.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerFileList",
-            "description": "Liste des dossiers d'image globale.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerFinancialDataList",
-            "description": "Liste des données financières d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerFreeAttributesDetail",
-            "description": "Détail des attributs libres d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerGroupList",
-            "description": "Liste de groupes clients.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerInternationalOperationList",
-            "description": "Liste des opérations internationales d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerJointAccountsList",
-            "description": "Liste des comptes joints d'un client.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerLeadersDetail",
-            "description": "Détail des dirigeants d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerList",
-            "description": "Liste des clients.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerPhoneNumberList",
-            "description": "Liste des numéros de téléphone d'un client.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerProfessionAndIncomeList",
-            "description": "Liste des emplois et revenus d'un client particulier.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerProxyAccountsList",
-            "description": "Liste des comptes pour lesquels le client dispose d'une procuration.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerRelationList",
-            "description": "Liste des relations d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getCustomerShareholdersDetail",
-            "description": "Détail des actionnaires d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDirectDebitAuthNFeeDetail",
-            "description": "Détail des frais de mise en place d'une autorisation de prélèvement.",
-            "consumers": [],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDirectDebitAuthNList",
-            "description": "Liste des autorisations de prélèvement.",
-            "consumers": [],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentDetail",
-            "description": "Service d'échange avec logiciel tiers",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentDetailV2",
-            "description": "Service d'échange avec logiciel tiers",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentList",
-            "description": "Liste des documents.",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentModuleNatureList",
-            "description": "Liste des modules et natures de documents GED",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentNotificationList",
-            "description": "Récupération d'une liste de notifications de documents.",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentReleaseList",
-            "description": "Liste des demandes de documents GED.",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentaryCreditList",
-            "description": "Liste des crédits documentaires (CREDOC).",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDocumentaryRemittanceList",
-            "description": "Liste des remises documentaires (REMDOC).",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDomesticTransferDetail",
-            "description": "Recherche du détail des virements.",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDomesticTransferFeeDetail",
-            "description": "Détail des frais applicables à un virement.",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDomesticTransferList",
-            "description": "Liste des virements domestiques.",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getDomesticTransferListV2",
-            "description": "Liste des virements domestiques.",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECContractList",
-            "description": "Liste des contrats.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECContractListV2",
-            "description": "Liste des contrats.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECInvoiceDetail",
-            "description": "Détail d'une facture.",
-            "consumers": [
-                {
-                    "name": "LOGIREF"
-                },
-                {
-                    "name": "OTOJUSTE"
-                }
-            ],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECInvoiceDetailV2",
-            "description": "Détail d'une facture.",
-            "consumers": [
-                {
-                    "name": "LOGIREF"
-                },
-                {
-                    "name": "OTOJUSTE"
-                }
-            ],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECInvoiceList",
-            "description": "Liste des factures.",
-            "consumers": [
-                {
-                    "name": "LOGIREF"
-                },
-                {
-                    "name": "OTOJUSTE"
-                }
-            ],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECInvoiceListV2",
-            "description": "Liste des factures.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECPaymentDetail",
-            "description": "Détail d'un paiement.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECPaymentDetailV2",
-            "description": "Détail d'un paiement.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECPaymentList",
-            "description": "Liste des paiements.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECPaymentListV2",
-            "description": "Liste des paiements.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECPaymentListV3",
-            "description": "Liste des paiements.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                },
-                {
-                    "name": "ILLICOCASH"
-                }
-            ],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECProviderDetail",
-            "description": "Détail d'un fournisseur de services.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECProviderDetailV2",
-            "description": "Détail d'un fournisseur de services.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECProviderList",
-            "description": "Liste des fournisseurs de services.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECProviderListV2",
-            "description": "Liste des fournisseurs de services.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECProviderListV3",
-            "description": "Liste des fournisseurs de services.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getECProviderListV4",
-            "description": "Liste des fournisseurs de services.",
-            "consumers": [],
-            "category": "Paiements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getEmployerDetail",
-            "description": "Détail d'un employeur.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getEmployerList",
-            "description": "Liste des employeurs.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getExchangeRateList",
-            "description": "Liste des taux de change.",
-            "consumers": [],
-            "category": "Devises et taux",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getFundReservationList",
-            "description": "Liste des réservations de fonds.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getFundReservationListV2",
-            "description": "Liste des réservations de fonds.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getGlobalLimitList",
-            "description": "Liste des limites et plafonds.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getGlobalLineDetail",
-            "description": "Détail des autorisations plafonnées et limites d'un client.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getGuarantorList",
-            "description": "Liste des garants.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getGuarantorListV2",
-            "description": "Liste des garants.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getIBANDetail",
-            "description": "Validation et détail des information d'un IBAN.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getInternationalTransferDetail",
-            "description": "recherche du détail des virements.",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getInternationalTransferList",
-            "description": "Recherche d'une liste de virements internationaux.",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getIntraDayMovementList",
-            "description": "Liste des mouvements du jour d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getKYCFileSituationDetail",
-            "description": "Détail de la situation d'un dossier KYC.",
-            "consumers": [
-                {
-                    "name": "CUSTOMER ONBOARDING"
-                }
-            ],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getLGList",
-            "description": "Liste des cautions.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getLeasingList",
-            "description": "Liste des crédits bail.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getLetterOfCreditDetail",
-            "description": "Ce service permet de retourner un dossier de CREDOC Export ou Import.",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getLevellingList",
-            "description": "Liste des nivellements.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getLimitList",
-            "description": "Liste des limites d'un client ou d'un groupe de clients.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getLoanBaseRateList",
-            "description": "Liste des taux de base crédit.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getMarketLimitList",
-            "description": "Liste des limites de marché d'un client.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getOverdraftAuthNDetail",
-            "description": "Détail d'une autorisation de découvert.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getOverdraftAuthNList",
-            "description": "Liste des autorisations de découvert.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getPEPDetail",
-            "description": "Restitution des informations des Personnes Politiquement Exposée",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getPackageSubscriptionContract",
-            "description": "Restitution de la convention de vente d'un package.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getPricingDetail",
-            "description": "Détail d'une tarification.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getProductSubscriptionContract",
-            "description": "Restitution de la convention de vente d'un produit.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getProductSubscriptionList",
-            "description": "Liste des produits et packages souscrits.",
-            "consumers": [],
-            "category": "Services et abonnements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getRecoveryChequesList",
-            "description": "Liste des chèques en recouvrement.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getRevolvingLoanList",
-            "description": "Liste des crédits revolving.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getScoringModelExternalDataDetail",
-            "description": "Détail des données externes d'un modèle de score.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getScoringModelExternalDataDetailV2",
-            "description": "Détail des données externes d'un modèle de score.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getStandardBillOfExchangeRequestList",
-            "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getStandardBillOfExchangeRequestListV2",
-            "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
-            "consumers": [],
-            "category": "Commerce international",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getStoppageList",
-            "description": "Liste des oppositions.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getStoppedChequesList",
-            "description": "Liste des chèques en opposition.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getStoredChequesList",
-            "description": "Liste des chèques en stock.",
-            "consumers": [],
-            "category": "Chèques",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDAmendmentsDetail",
-            "description": "Détail des avenants de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDConditionsDetail",
-            "description": "Détail des conditions de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDContract",
-            "description": "Restitution d'un contrat de dépôt à terme.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDDetail",
-            "description": "Détail d'un DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDFreeAttributesDetail",
-            "description": "Détail des attributs libres de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDGenAmendmentsDetail",
-            "description": "Détail des générations d'avenants de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDIncreasInterestRatesList",
-            "description": "Liste des taux d'intérêts progressifs de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDList",
-            "description": "Liste des dépôts à terme.",
-            "consumers": [
-                {
-                    "name": "RAWBANK ONLINE CORPORATE"
-                },
-                {
-                    "name": "RAWBANK ONLINE RETAIL"
-                }
-            ],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDSimulationDetail",
-            "description": "Simulation d'un DAT",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTDSimulationDetailV2",
-            "description": "Simulation d'un DAT",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTableOfCodeDetail",
-            "description": "Détail d'une nomenclature.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTableOfCodeList",
-            "description": "Liste des clés de nomenclatures.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTableOfCodeListV2",
-            "description": "Liste des cles de nomenclatures.",
-            "consumers": [],
-            "category": "Référentiels",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getThirdPartyAddressDetail",
-            "description": "Détail d'une adresse d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getThirdPartyDetail",
-            "description": "Détail d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getThirdPartyEmailAddressList",
-            "description": "Liste des adresses email d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getThirdPartyFreeAttributesDetail",
-            "description": "Détail des attributs libre d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getThirdPartyList",
-            "description": "Liste des tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getThirdPartyPhoneNumberList",
-            "description": "Liste des numéros de téléphone d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getTypeOfTDList",
-            "description": "Liste des types de DAT.",
-            "consumers": [],
-            "category": "Épargne et dépôts",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "getUserPermissionCheck",
-            "description": "Vérification des habilitations utilisateur.",
-            "consumers": [],
-            "category": "Accès et sécurité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAPIPassword",
-            "description": "Modification du mot de passe d'une application externe.",
-            "consumers": [],
-            "category": "Accès et sécurité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAccount",
-            "description": "Modification d'un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAccountAddress",
-            "description": "Modification d'une adresse liée à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAccountContacts",
-            "description": "Modification des contacts liés à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAccountEmailAddress",
-            "description": "Modification d'une adresse email liée à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAccountFreeAttribute",
-            "description": "Modification d'une donnée complémentaire liée à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAccountPhoneNumber",
-            "description": "Modification d'un numéro de téléphone lié à un compte.",
-            "consumers": [],
-            "category": "Comptes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyAmortizableLoan",
-            "description": "Modification d'un dossier de crédit amortissable.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCard",
-            "description": "Modification d'une carte.",
-            "consumers": [],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCardV2",
-            "description": "Modification d'une carte.",
-            "consumers": [],
-            "category": "Cartes",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomer",
-            "description": "Modification d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerAddress",
-            "description": "Modification d'une adresse d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerAsset",
-            "description": "Modification du patrimoine d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerBudget",
-            "description": "Modification du budget d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerChildren",
-            "description": "Modification des enfants d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerContacts",
-            "description": "Modification des contacts d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerDocuments",
-            "description": "Modification des documents d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerEmailAddress",
-            "description": "Modification d'une adresse email d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerFinancialData",
-            "description": "Modification des données financières d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerFreeAttribute",
-            "description": "Modification d'une donnée complémentaire d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerGroupLimit",
-            "description": "Modification de la limite d'un groupe de clients.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerIdPaper",
-            "description": "Modification d'une pièce d'identité d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerInternationalOperations",
-            "description": "Modification des opérations à l'étranger d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerJointAccounts",
-            "description": "Modification des comptes joints d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerLeaders",
-            "description": "Modification des dirigeants d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerLimit",
-            "description": "Modification des limites clients.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerPhoneNumber",
-            "description": "Modification d'un numéro de téléphone d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerProfessionsAndIncomes",
-            "description": "Modification des Professions et revenus d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerProfile",
-            "description": "Modification du profil d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyCustomerShareholder",
-            "description": "Modification d'un actionnaire d'un client.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyDocumentNotificationAcknowledgement",
-            "description": "Levée d'une notification de document.",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyIndexDocument",
-            "description": "Mise à jour de l'index d'un document.",
-            "consumers": [],
-            "category": "Documents",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyKYCFileSituation",
-            "description": "Ce service permet de modifier la situation du dossier KYC.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyPEPData",
-            "description": "Programme de modification des informations PPE d'un client ou d'un tiers.",
-            "consumers": [],
-            "category": "Clients et conformité",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyRevolvingLoan",
-            "description": "Modification d'un crédit revolving.",
-            "consumers": [],
-            "category": "Crédits et garanties",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifySingleDomesticTransfer",
-            "description": "Modification d'un transfert unitaire differe non encore eecute",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "modifyStandingOrderDomesticTransfer",
-            "description": "Modification d'un transfert permanent",
-            "consumers": [],
-            "category": "Virements",
-            "type": "SOAP",
-            "versions": []
-        },
-        {
-            "name": "suspendDirectDebitAuthN",
-            "description": "Suspension d'une autorisation de prélèvement.",
-            "consumers": [],
-            "category": "Prélèvements",
-            "type": "SOAP",
-            "versions": []
+  "apis": [
+    {
+      "name": "cancelAlert",
+      "description": "Annulation d'une alerte.",
+      "consumers": [],
+      "category": "Notifications",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelAmortizableLoan",
+      "description": "Annulation d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelAutomaticTDAnnex",
+      "description": "Annulation d'un avenant automatique de dépôt à terme.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCardStoppage",
+      "description": "Levée d'opposition sur une carte.",
+      "consumers": [],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCardStoppageV2",
+      "description": "Levée d'opposition sur une carte.",
+      "consumers": [],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCertificationChq",
+      "description": "Annulation d'une certification de cheque",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelChequeStoppage",
+      "description": "Levée d'une opposition sur chèque.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCollateral",
+      "description": "Annulation d'un lien garantie-engagement.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCustomerAddress",
+      "description": "Annulation d'une adresse d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCustomerEmailAddress",
+      "description": "Annulation d'une adresse email d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCustomerGroupLimit",
+      "description": "Annulation d'une limite d'un groupe de clients.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCustomerLimit",
+      "description": "Annulation d'une limite client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelCustomerPhoneNumber",
+      "description": "Annulation d'un numéro de téléphone d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelDirectDebitAuthN",
+      "description": "Annulation d'une autorisation de prélèvement.",
+      "consumers": [],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelFundReservation",
+      "description": "Levée d'une réservation de fonds.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelLG",
+      "description": "Annulation de caution.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelMT940Subscription",
+      "description": "Annulation de souscription MT940.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelMT942Subscription",
+      "description": "Annulation de souscription MT942.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelProductSubscription",
+      "description": "Annulation d'une souscription de produit.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelSingleDomesticTransfer",
+      "description": "Suppression d'un transfert unitaire differe non encore execute",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelStandingOrderDomesticTransfer",
+      "description": "Suppression d'un transfert permanent",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelStoppage",
+      "description": "Levée d'une opposition client ou compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelTD",
+      "description": "Tombée anticipée de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "cancelTodayTD",
+      "description": "Annulation de DAT jour.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAccount",
+      "description": "Création d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAccountAddress",
+      "description": "Création de l'adresse liée à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAccountEmailAddress",
+      "description": "Création de l'adresse email liée à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAccountFreeAttribute",
+      "description": "Création d'une donnée complémentaire liée à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAccountPhoneNumber",
+      "description": "Création d'un numéro de téléphone lié à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAgreementSubscription",
+      "description": "Création d'une convention.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAlert",
+      "description": "Service de création d'alerte.",
+      "consumers": [],
+      "category": "Notifications",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAmortizableLoan",
+      "description": "Création d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAmortizableLoanEarlyRepayment",
+      "description": "Service de tombée anticipée d'un dossier de crédit amortissable",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAmortizableLoanFinalValidationStep",
+      "description": "Validation finale d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAmortizableLoanFundsRelease",
+      "description": "Déblocage de fonds d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAmortizableLoanIntermediateValidationStep",
+      "description": "Validation banque ou client d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createAutomaticTDAnnex",
+      "description": "Génération automatique d'avenant de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCard",
+      "description": "Demande de création de carte.",
+      "consumers": [
+        {
+          "name": "SELECT SYSTEM"
         }
-    ]
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCardAffectation",
+      "description": "Service d'affectation des cartes.",
+      "consumers": [
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCardDelivrance",
+      "description": "Service de délivrance des cartes.",
+      "consumers": [
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCardStoppage",
+      "description": "Mise en opposition d'une carte.",
+      "consumers": [
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCardStoppageV2",
+      "description": "Mise en opposition d'une carte.",
+      "consumers": [
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCardV2",
+      "description": "Demande de création de carte.",
+      "consumers": [
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCertificationChq",
+      "description": "creation d'une certification de cheque",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createChequeBookRequest",
+      "description": "Création d'une commande de chéquier.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createChequeStoppage",
+      "description": "Création d'une opposition sur chèque.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCollateral",
+      "description": "Service de création d'une garantie.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCollateralCommitmentLink",
+      "description": "création d'un lien entre garantie et engagement.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomer",
+      "description": "Création d'un client.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerAddress",
+      "description": "Création d'une adresse d'un client.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerEmailAddress",
+      "description": "Création d'une adresse email d'un client.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerFreeAttribute",
+      "description": "Création d'une donnée complémentaire d'un client.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerGroupLimit",
+      "description": "Création d'une limite pour un groupe de client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerIdPaper",
+      "description": "Création d'une pièce d'identité d'un client.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerLimit",
+      "description": "Création d'une limite client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerPhoneNumber",
+      "description": "Création d'un numéro de téléphone d'un client.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createCustomerShareholder",
+      "description": "Création d'un actionnaire d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createDirectDebitAuthN",
+      "description": "Création d'une autorisation de prélèvement.",
+      "consumers": [],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createDocument",
+      "description": "Création d'un document dans le workflow documentaire",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createECContract",
+      "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createECContractV2",
+      "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createECInvoice",
+      "description": "Insertion ou mise à jour d'une facture et/ou d'un contrat dans le référentiel.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createECPayment",
+      "description": "Création d'un règlement.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createECPaymentV2",
+      "description": "Création d'un règlement.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createECPaymentV3",
+      "description": "Création d'un règlement.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createExportDocumentaryCollectionPreInput",
+      "description": "Création d'un remdoc export en pré-saisie.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createFreeBillingChargedPopulation",
+      "description": "Création d'une population de facturation libre.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createFundReservation",
+      "description": "Création d'une réservation de fonds.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createGuarantor",
+      "description": "Service de création d'un garant.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createImportDocumentaryCollectionPreInput",
+      "description": "Ce service permet la création d'un dossier de Remdoc Import en pré-saisie",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createImportLetterOfCreditPreInput",
+      "description": "Création d'un credoc import en pré-saisie.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createInternationalTransfer",
+      "description": "Génération d'un transfert international.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createKYCFile",
+      "description": "Création d'un dossier KYC.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createLG",
+      "description": "Création de caution.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createLoanInstruction",
+      "description": "Création d'une demande de financement IDC.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createLoanInstructionLinkingToAmortizableLoan",
+      "description": "Création d'un financement crédit amortissable dans une demande d'instruction de crédit.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createLoanInstructionObjectProjectDescription",
+      "description": "Création de l'objet (description du projet) d'un financement",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createMT940Subscription",
+      "description": "Création de souscription MT940.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createMT942Subscription",
+      "description": "Création de souscription MT942.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createOverdraftAuthN",
+      "description": "Création d'une autorisation de découvert.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createPEPData",
+      "description": "Programme de création des informations PPE d'un client ou d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createProductSubscription",
+      "description": "Création d'une souscription de produit.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createScoringFile",
+      "description": "Création d'un dossier de scoring.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createScoringFileV2",
+      "description": "Création d'un dossier de scoring.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createSendSMS",
+      "description": "Envoi d'un SMS.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Notifications",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createSingleDomesticTransfer",
+      "description": "Creation d'un transfert unitaire immediat ou differe",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createSingleDomesticTransferValidation",
+      "description": "Validation de la creation d'un transfert unitaire immediat ou differe",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createSingleInternationalTransfer",
+      "description": "Création de virements simples internationaux",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createStandardBillOfExchangeRequest",
+      "description": "Création d'une demande de carnets de LCN.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createStandingOrderDomesticTransfer",
+      "description": "Creation d'un transfert permanent",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createStoppage",
+      "description": "Création d'une opposition client ou compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createTDAnnex",
+      "description": "Création des avenants pour les dépôts à terme.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createTableOfCode",
+      "description": "Création d'une nomenclature.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createTermDeposit",
+      "description": "Création d'un DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "createTransfer",
+      "description": "Création de virements.",
+      "consumers": [
+        {
+          "name": "BANK TO WALLET AIRTEL MONEY"
+        },
+        {
+          "name": "BANK TO WALLET M-PESA"
+        },
+        {
+          "name": "BANK TO WALLET ORANGE MONEY"
+        },
+        {
+          "name": "ILLICOCASH"
+        },
+        {
+          "name": "LOGIREF"
+        },
+        {
+          "name": "MNO PORTAL"
+        },
+        {
+          "name": "OTOJUSTE"
+        },
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "WALLET TO BANK AIRTEL MONEY"
+        },
+        {
+          "name": "WALLET TO BANK M-PESA"
+        },
+        {
+          "name": "WALLET TO BANK ORANGE MONEY"
+        }
+      ],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": [
+        {
+          "version": "v1",
+          "endpoints": [
+            {
+              "environment": null,
+              "url": "https://api.rawbank.cd/v3/transfers"
+            }
+          ],
+          "changes": [],
+          "soap": {
+            "input": {
+              "standard": "pain.001"
+            },
+            "output": {
+              "standard": "pain.002"
+            }
+          },
+          "status": "ACTIVE",
+          "releaseDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "name": "getAccountActivity",
+      "description": "Détail de l'activité d'un compte.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountAddressDetail",
+      "description": "Service de récupération du détail des adresses.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountBalanceActivity",
+      "description": "Détail des soldes et cumuls d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountContactList",
+      "description": "Liste des contactes du compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountContract",
+      "description": "Restitution de la convention d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountDetail",
+      "description": "Détail d'un compte.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        },
+        {
+          "name": "LOGIREF"
+        },
+        {
+          "name": "OTOJUSTE"
+        },
+        {
+          "name": "MNO PORTAL"
+        },
+        {
+          "name": "IRMS"
+        },
+        {
+          "name": "BANK TO WALLET M-PESA"
+        },
+        {
+          "name": "BANK TO WALLET AIRTEL MONEY"
+        },
+        {
+          "name": "BANK TO WALLET ORANGE MONEY"
+        },
+        {
+          "name": "WALLET TO BANK M-PESA"
+        },
+        {
+          "name": "WALLET TO BANK AIRTEL MONEY"
+        },
+        {
+          "name": "WALLET TO BANK ORANGE MONEY"
+        }
+      ],
+      "category": "Comptes",
+      "type": "REST",
+      "versions": [
+        {
+          "version": "v3",
+          "status": null,
+          "releaseDate": null,
+          "method": "GET",
+          "endpoints": [
+            {
+              "environment": null,
+              "url": "https://api.rawbank.cd/v3/accounts/{accountId}"
+            }
+          ],
+          "request": {
+            "headers": {
+              "Accept": "application/xml",
+              "Content-Type": "application/xml"
+            },
+            "body": null,
+            "path": {
+              "accountId": "01286556001"
+            },
+            "query": {
+              "branch": "char5",
+              "currency": "char3",
+              "account": "charMax11"
+            }
+          },
+          "responses": [],
+          "changes": []
+        },
+        {
+          "version": "v2",
+          "status": null,
+          "releaseDate": null,
+          "method": "GET",
+          "endpoints": [
+            {
+              "environment": null,
+              "url": "https://api.rawbank.cd/v2/accounts/{accountId}"
+            }
+          ],
+          "request": {
+            "headers": {
+              "Accept": "application/json"
+            },
+            "body": null,
+            "path": {
+              "accountId": "DEMO-001"
+            },
+            "query": {
+              "includeBalance": true
+            },
+            "fields": [
+              {
+                "location": "headers",
+                "name": "Accept",
+                "type": "string",
+                "required": false
+              },
+              {
+                "location": "path",
+                "name": "accountId",
+                "type": "string",
+                "required": true
+              },
+              {
+                "location": "query",
+                "name": "includeBalance",
+                "type": "boolean",
+                "required": false
+              }
+            ]
+          },
+          "responses": [
+            {
+              "status": 200,
+              "description": "Compte trouvé",
+              "body": {
+                "accountId": "DEMO-001",
+                "currency": "CDF"
+              }
+            },
+            {
+              "status": 400,
+              "description": "Requête invalide",
+              "body": {
+                "code": "INVALID_REQUEST",
+                "message": "Identifiant invalide"
+              }
+            },
+            {
+              "status": 404,
+              "description": "Compte introuvable",
+              "body": {
+                "code": "ACCOUNT_NOT_FOUND"
+              }
+            }
+          ],
+          "changes": []
+        },
+        {
+          "version": "v1",
+          "status": null,
+          "releaseDate": null,
+          "method": "GET",
+          "endpoints": [
+            {
+              "environment": null,
+              "url": "https://api.rawbank.cd/v1/accounts/{accountId}"
+            }
+          ],
+          "request": {
+            "headers": {
+              "Accept": "application/json"
+            },
+            "body": null,
+            "path": {
+              "accountId": "DEMO-001"
+            },
+            "fields": [
+              {
+                "location": "headers",
+                "name": "Accept",
+                "type": "string",
+                "required": false
+              },
+              {
+                "location": "path",
+                "name": "accountId",
+                "type": "string",
+                "required": true
+              }
+            ]
+          },
+          "responses": [
+            {
+              "status": 200,
+              "description": "Compte trouvé",
+              "body": {
+                "accountId": "DEMO-001",
+                "currency": "CDF"
+              }
+            },
+            {
+              "status": 400,
+              "description": "Requête invalide",
+              "body": {
+                "code": "INVALID_REQUEST",
+                "message": "Identifiant invalide"
+              }
+            },
+            {
+              "status": 404,
+              "description": "Compte introuvable",
+              "body": {
+                "code": "ACCOUNT_NOT_FOUND"
+              }
+            }
+          ],
+          "changes": []
+        }
+      ]
+    },
+    {
+      "name": "getAccountEmailAddressList",
+      "description": "Service de récupération des adresses emails.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountFreeAttributesDetail",
+      "description": "Liste des attributs libres d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountHistoryMovementList",
+      "description": "Liste des mouvements de l'historique d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountList",
+      "description": "Liste des comptes.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAccountPhoneNumberList",
+      "description": "Liste des numéros de téléphone.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAlertList",
+      "description": "Liste des alertes.",
+      "consumers": [],
+      "category": "Notifications",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAmortizableLoanDetail",
+      "description": "Détail d'un crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAmortizableLoanFinancialConditionsDetail",
+      "description": "Détail des conditions financières applicables à un dossier de crédit.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAmortizableLoanInstallmentList",
+      "description": "Liste des échéances d'un crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAmortizableLoanInstallmentPlanSimulationDetail",
+      "description": "Simulation d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAmortizableLoanInsuranceConditionsDetail",
+      "description": "Détail des conditions d'assurances applicables à un dossier de crédit.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAmortizableLoanList",
+      "description": "Liste des crédits amortissables.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAuthenticateAPI",
+      "description": "Authentification d'une application externe.",
+      "consumers": [],
+      "category": "Accès et sécurité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAutomaticDirectDebitList",
+      "description": "Liste des prélèvements automatiques émis.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAutomaticDirectDebitListV2",
+      "description": "Liste des prélèvements automatiques émis.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getAvailableAPIList",
+      "description": "Liste des API disponibles.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBankAddressDetail",
+      "description": "Détail de l'adresse d'une banque.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBankDetail",
+      "description": "Detail d'une banque.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBaseRateList",
+      "description": "Liste des taux de base.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Devises et taux",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBeneficialOwnersDetail",
+      "description": "Restitution des informations des bénéficiaires effectifs.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBillOfExchangeDetail",
+      "description": "Détail d'un effet de change.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBillOfExchangeList",
+      "description": "Liste des effets.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBillOfExchangeOtherBankDetail",
+      "description": "Détail d'un effet de change reçu d'autres banques.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBillOfExchangeOtherBankList",
+      "description": "Liste des effets autres banques.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getBrandList",
+      "description": "Liste des marques.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCardCustomerAccountNotificationList",
+      "description": "Liste des informations d'une carte, de son compte principal et du client porteur dont une modification est à notifier.",
+      "consumers": [],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCardDetail",
+      "description": "Détail d'une carte.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        },
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCardList",
+      "description": "Liste des cartes.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        },
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCardTypeDetail",
+      "description": "Détail d'un type de carte.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        },
+        {
+          "name": "SELECT SYSTEM"
+        }
+      ],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getChequeBookRequestList",
+      "description": "Liste des demandes de chéquiers.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCoDDetail",
+      "description": "Détail d'un bon de caisse.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCoDList",
+      "description": "Liste des bons de caisse.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCoDSimulationDetail",
+      "description": "Détail d'une simulation de bon de caisse.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCollateralCommitmentLinkSimulationDetail",
+      "description": "Simulation de création d'un lien garantie-engagement",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCollateralDetail",
+      "description": "Consultation d'une garantie.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCollateralList",
+      "description": "Liste des garanties.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getConditionEvaluation",
+      "description": "Recherche d'une condition applicable.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCurrencyList",
+      "description": "Liste des devises.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        },
+        {
+          "name": "LOGIREF"
+        },
+        {
+          "name": "OTOJUSTE"
+        },
+        {
+          "name": "MNO PORTAL"
+        },
+        {
+          "name": "BANK TO WALLET M-PESA"
+        },
+        {
+          "name": "BANK TO WALLET AIRTEL MONEY"
+        },
+        {
+          "name": "BANK TO WALLET ORANGE MONEY"
+        },
+        {
+          "name": "WALLET TO BANK M-PESA"
+        },
+        {
+          "name": "WALLET TO BANK AIRTEL MONEY"
+        },
+        {
+          "name": "WALLET TO BANK ORANGE MONEY"
+        }
+      ],
+      "category": "Devises et taux",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerActiveProfile",
+      "description": "Profil actif d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerAddressDetail",
+      "description": "Détail de l'adresse d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerAddressList",
+      "description": "Liste des adresses d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerAssetsDetail",
+      "description": "Détail des patrimoines d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerBudgetDetail",
+      "description": "Détail des informations budgétaires d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerChildList",
+      "description": "Liste du (ou des) enfant(s) d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerContactList",
+      "description": "Liste des contacts d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerDetail",
+      "description": "Détail d'un client.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerDocumentList",
+      "description": "Liste des documents d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerEligibleLoanProductList",
+      "description": "Liste des produits crédits éligibles pour un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerEmailAddressList",
+      "description": "Liste des adresses email d'un client.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerFileList",
+      "description": "Liste des dossiers d'image globale.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerFinancialDataList",
+      "description": "Liste des données financières d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerFreeAttributesDetail",
+      "description": "Détail des attributs libres d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerGroupList",
+      "description": "Liste de groupes clients.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerInternationalOperationList",
+      "description": "Liste des opérations internationales d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerJointAccountsList",
+      "description": "Liste des comptes joints d'un client.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerLeadersDetail",
+      "description": "Détail des dirigeants d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerList",
+      "description": "Liste des clients.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerPhoneNumberList",
+      "description": "Liste des numéros de téléphone d'un client.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerProfessionAndIncomeList",
+      "description": "Liste des emplois et revenus d'un client particulier.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerProxyAccountsList",
+      "description": "Liste des comptes pour lesquels le client dispose d'une procuration.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerRelationList",
+      "description": "Liste des relations d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getCustomerShareholdersDetail",
+      "description": "Détail des actionnaires d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDirectDebitAuthNFeeDetail",
+      "description": "Détail des frais de mise en place d'une autorisation de prélèvement.",
+      "consumers": [],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDirectDebitAuthNList",
+      "description": "Liste des autorisations de prélèvement.",
+      "consumers": [],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentDetail",
+      "description": "Service d'échange avec logiciel tiers",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentDetailV2",
+      "description": "Service d'échange avec logiciel tiers",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentList",
+      "description": "Liste des documents.",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentModuleNatureList",
+      "description": "Liste des modules et natures de documents GED",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentNotificationList",
+      "description": "Récupération d'une liste de notifications de documents.",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentReleaseList",
+      "description": "Liste des demandes de documents GED.",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentaryCreditList",
+      "description": "Liste des crédits documentaires (CREDOC).",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDocumentaryRemittanceList",
+      "description": "Liste des remises documentaires (REMDOC).",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDomesticTransferDetail",
+      "description": "Recherche du détail des virements.",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDomesticTransferFeeDetail",
+      "description": "Détail des frais applicables à un virement.",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDomesticTransferList",
+      "description": "Liste des virements domestiques.",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getDomesticTransferListV2",
+      "description": "Liste des virements domestiques.",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECContractList",
+      "description": "Liste des contrats.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECContractListV2",
+      "description": "Liste des contrats.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECInvoiceDetail",
+      "description": "Détail d'une facture.",
+      "consumers": [
+        {
+          "name": "LOGIREF"
+        },
+        {
+          "name": "OTOJUSTE"
+        }
+      ],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECInvoiceDetailV2",
+      "description": "Détail d'une facture.",
+      "consumers": [
+        {
+          "name": "LOGIREF"
+        },
+        {
+          "name": "OTOJUSTE"
+        }
+      ],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECInvoiceList",
+      "description": "Liste des factures.",
+      "consumers": [
+        {
+          "name": "LOGIREF"
+        },
+        {
+          "name": "OTOJUSTE"
+        }
+      ],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECInvoiceListV2",
+      "description": "Liste des factures.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECPaymentDetail",
+      "description": "Détail d'un paiement.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECPaymentDetailV2",
+      "description": "Détail d'un paiement.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECPaymentList",
+      "description": "Liste des paiements.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECPaymentListV2",
+      "description": "Liste des paiements.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECPaymentListV3",
+      "description": "Liste des paiements.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        },
+        {
+          "name": "ILLICOCASH"
+        }
+      ],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECProviderDetail",
+      "description": "Détail d'un fournisseur de services.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECProviderDetailV2",
+      "description": "Détail d'un fournisseur de services.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECProviderList",
+      "description": "Liste des fournisseurs de services.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECProviderListV2",
+      "description": "Liste des fournisseurs de services.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECProviderListV3",
+      "description": "Liste des fournisseurs de services.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getECProviderListV4",
+      "description": "Liste des fournisseurs de services.",
+      "consumers": [],
+      "category": "Paiements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getEmployerDetail",
+      "description": "Détail d'un employeur.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getEmployerList",
+      "description": "Liste des employeurs.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getExchangeRateList",
+      "description": "Liste des taux de change.",
+      "consumers": [],
+      "category": "Devises et taux",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getFundReservationList",
+      "description": "Liste des réservations de fonds.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getFundReservationListV2",
+      "description": "Liste des réservations de fonds.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getGlobalLimitList",
+      "description": "Liste des limites et plafonds.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getGlobalLineDetail",
+      "description": "Détail des autorisations plafonnées et limites d'un client.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getGuarantorList",
+      "description": "Liste des garants.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getGuarantorListV2",
+      "description": "Liste des garants.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getIBANDetail",
+      "description": "Validation et détail des information d'un IBAN.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getInternationalTransferDetail",
+      "description": "recherche du détail des virements.",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getInternationalTransferList",
+      "description": "Recherche d'une liste de virements internationaux.",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getIntraDayMovementList",
+      "description": "Liste des mouvements du jour d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getKYCFileSituationDetail",
+      "description": "Détail de la situation d'un dossier KYC.",
+      "consumers": [
+        {
+          "name": "CUSTOMER ONBOARDING"
+        }
+      ],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getLGList",
+      "description": "Liste des cautions.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getLeasingList",
+      "description": "Liste des crédits bail.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getLetterOfCreditDetail",
+      "description": "Ce service permet de retourner un dossier de CREDOC Export ou Import.",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getLevellingList",
+      "description": "Liste des nivellements.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getLimitList",
+      "description": "Liste des limites d'un client ou d'un groupe de clients.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getLoanBaseRateList",
+      "description": "Liste des taux de base crédit.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getMarketLimitList",
+      "description": "Liste des limites de marché d'un client.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getOverdraftAuthNDetail",
+      "description": "Détail d'une autorisation de découvert.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getOverdraftAuthNList",
+      "description": "Liste des autorisations de découvert.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getPEPDetail",
+      "description": "Restitution des informations des Personnes Politiquement Exposée",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getPackageSubscriptionContract",
+      "description": "Restitution de la convention de vente d'un package.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getPricingDetail",
+      "description": "Détail d'une tarification.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getProductSubscriptionContract",
+      "description": "Restitution de la convention de vente d'un produit.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getProductSubscriptionList",
+      "description": "Liste des produits et packages souscrits.",
+      "consumers": [],
+      "category": "Services et abonnements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getRecoveryChequesList",
+      "description": "Liste des chèques en recouvrement.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getRevolvingLoanList",
+      "description": "Liste des crédits revolving.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getScoringModelExternalDataDetail",
+      "description": "Détail des données externes d'un modèle de score.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getScoringModelExternalDataDetailV2",
+      "description": "Détail des données externes d'un modèle de score.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getStandardBillOfExchangeRequestList",
+      "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getStandardBillOfExchangeRequestListV2",
+      "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
+      "consumers": [],
+      "category": "Commerce international",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getStoppageList",
+      "description": "Liste des oppositions.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getStoppedChequesList",
+      "description": "Liste des chèques en opposition.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getStoredChequesList",
+      "description": "Liste des chèques en stock.",
+      "consumers": [],
+      "category": "Chèques",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDAmendmentsDetail",
+      "description": "Détail des avenants de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDConditionsDetail",
+      "description": "Détail des conditions de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDContract",
+      "description": "Restitution d'un contrat de dépôt à terme.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDDetail",
+      "description": "Détail d'un DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDFreeAttributesDetail",
+      "description": "Détail des attributs libres de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDGenAmendmentsDetail",
+      "description": "Détail des générations d'avenants de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDIncreasInterestRatesList",
+      "description": "Liste des taux d'intérêts progressifs de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDList",
+      "description": "Liste des dépôts à terme.",
+      "consumers": [
+        {
+          "name": "RAWBANK ONLINE CORPORATE"
+        },
+        {
+          "name": "RAWBANK ONLINE RETAIL"
+        }
+      ],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDSimulationDetail",
+      "description": "Simulation d'un DAT",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTDSimulationDetailV2",
+      "description": "Simulation d'un DAT",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTableOfCodeDetail",
+      "description": "Détail d'une nomenclature.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTableOfCodeList",
+      "description": "Liste des clés de nomenclatures.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTableOfCodeListV2",
+      "description": "Liste des cles de nomenclatures.",
+      "consumers": [],
+      "category": "Référentiels",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getThirdPartyAddressDetail",
+      "description": "Détail d'une adresse d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getThirdPartyDetail",
+      "description": "Détail d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getThirdPartyEmailAddressList",
+      "description": "Liste des adresses email d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getThirdPartyFreeAttributesDetail",
+      "description": "Détail des attributs libre d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getThirdPartyList",
+      "description": "Liste des tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getThirdPartyPhoneNumberList",
+      "description": "Liste des numéros de téléphone d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getTypeOfTDList",
+      "description": "Liste des types de DAT.",
+      "consumers": [],
+      "category": "Épargne et dépôts",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "getUserPermissionCheck",
+      "description": "Vérification des habilitations utilisateur.",
+      "consumers": [],
+      "category": "Accès et sécurité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAPIPassword",
+      "description": "Modification du mot de passe d'une application externe.",
+      "consumers": [],
+      "category": "Accès et sécurité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAccount",
+      "description": "Modification d'un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAccountAddress",
+      "description": "Modification d'une adresse liée à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAccountContacts",
+      "description": "Modification des contacts liés à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAccountEmailAddress",
+      "description": "Modification d'une adresse email liée à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAccountFreeAttribute",
+      "description": "Modification d'une donnée complémentaire liée à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAccountPhoneNumber",
+      "description": "Modification d'un numéro de téléphone lié à un compte.",
+      "consumers": [],
+      "category": "Comptes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyAmortizableLoan",
+      "description": "Modification d'un dossier de crédit amortissable.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCard",
+      "description": "Modification d'une carte.",
+      "consumers": [],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCardV2",
+      "description": "Modification d'une carte.",
+      "consumers": [],
+      "category": "Cartes",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomer",
+      "description": "Modification d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerAddress",
+      "description": "Modification d'une adresse d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerAsset",
+      "description": "Modification du patrimoine d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerBudget",
+      "description": "Modification du budget d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerChildren",
+      "description": "Modification des enfants d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerContacts",
+      "description": "Modification des contacts d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerDocuments",
+      "description": "Modification des documents d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerEmailAddress",
+      "description": "Modification d'une adresse email d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerFinancialData",
+      "description": "Modification des données financières d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerFreeAttribute",
+      "description": "Modification d'une donnée complémentaire d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerGroupLimit",
+      "description": "Modification de la limite d'un groupe de clients.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerIdPaper",
+      "description": "Modification d'une pièce d'identité d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerInternationalOperations",
+      "description": "Modification des opérations à l'étranger d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerJointAccounts",
+      "description": "Modification des comptes joints d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerLeaders",
+      "description": "Modification des dirigeants d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerLimit",
+      "description": "Modification des limites clients.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerPhoneNumber",
+      "description": "Modification d'un numéro de téléphone d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerProfessionsAndIncomes",
+      "description": "Modification des Professions et revenus d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerProfile",
+      "description": "Modification du profil d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyCustomerShareholder",
+      "description": "Modification d'un actionnaire d'un client.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyDocumentNotificationAcknowledgement",
+      "description": "Levée d'une notification de document.",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyIndexDocument",
+      "description": "Mise à jour de l'index d'un document.",
+      "consumers": [],
+      "category": "Documents",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyKYCFileSituation",
+      "description": "Ce service permet de modifier la situation du dossier KYC.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyPEPData",
+      "description": "Programme de modification des informations PPE d'un client ou d'un tiers.",
+      "consumers": [],
+      "category": "Clients et conformité",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyRevolvingLoan",
+      "description": "Modification d'un crédit revolving.",
+      "consumers": [],
+      "category": "Crédits et garanties",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifySingleDomesticTransfer",
+      "description": "Modification d'un transfert unitaire differe non encore eecute",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "modifyStandingOrderDomesticTransfer",
+      "description": "Modification d'un transfert permanent",
+      "consumers": [],
+      "category": "Virements",
+      "type": "SOAP",
+      "versions": []
+    },
+    {
+      "name": "suspendDirectDebitAuthN",
+      "description": "Suspension d'une autorisation de prélèvement.",
+      "consumers": [],
+      "category": "Prélèvements",
+      "type": "SOAP",
+      "versions": []
+    }
+  ]
 }
