@@ -1,7 +1,9 @@
+<section [hidden]="page() !== 0">
+<h3>Informations générales</h3>
 @let item = api();
 <div class="ref-grid">
-  <label>Nom de l’API<input required [(ngModel)]="item.name"></label>
-  <label>Domaine<select required [(ngModel)]="item.category">
+  <label>Nom de l’API *<input required [(ngModel)]="item.name"></label>
+  <label>Domaine *<select required [(ngModel)]="item.category">
     <option value="">Sélectionner</option>
     @for (domain of lists().domains; track domain) { <option>{{ domain }}</option> }
   </select></label>
@@ -9,26 +11,49 @@
     <option>REST</option><option>SOAP</option>
   </select>
   @if (item.versions.length) { <small>Retirez les versions pour changer de protocole.</small> }</label>
-  <label>Description<textarea [(ngModel)]="item.description"></textarea></label>
+  <label class="wide">Description<textarea rows="3" [(ngModel)]="item.description"></textarea></label>
 </div>
-<div class="ref-line"><h3>Versions · {{ item.versions.length }}</h3>
-  <button type="button" (click)="add()">+ Ajouter une version</button>
+<p class="edit-hint">Les adresses et la documentation se renseignent dans Versions.</p>
+</section>
+<section [hidden]="page() !== 1">
+<div class="version-picker">
+  @if (item.versions.length) {
+    <select aria-label="Version à modifier" #picker [value]="active()" (change)="select(+picker.value)">
+      @for (v of item.versions; track v; let i = $index) {
+        <option [value]="i" [selected]="active() === i">{{ v.version || 'Nouvelle version' }} · {{ v.method || item.type }} {{ v.status || '' }}</option>
+      }
+    </select>
+  }
+  <button class="primary" type="button" (click)="add()">+ Ajouter une version</button>
 </div>
 @for (v of item.versions; track v; let index = $index) {
-  <details class="ref-box" [open]="!v.version || index === 0">
-    <summary>{{ v.version || 'Nouvelle version' }} · {{ v.method || item.type }}</summary>
-    <div class="ref-line">
+  <section [attr.data-version]="index" [hidden]="active() !== index">
+    <div class="edit-docs filter-group" role="group" aria-label="Documentation de la version">
+      <button type="button" [attr.aria-pressed]="doc() === 'general'" (click)="select(index)">Version et URL</button>
+      @if (item.type === 'REST') {
+        @for (label of ['Requête', 'Exemples', 'Réponses']; track label) {
+          <button type="button" [attr.aria-pressed]="doc() === label" (click)="select(index,label)">{{ label }}</button>
+        }
+      } @else {
+        @for (d of directions; track d.key) {
+          <button type="button" [attr.aria-pressed]="doc() === d.key" (click)="select(index,d.key)">{{ d.label }} SOAP</button>
+        }
+      }
+    </div>
+    <section data-doc="general" [hidden]="doc() !== 'general'">
+    <div class="ref-line version-actions">
       <button type="button" (click)="add(v)">Dupliquer la version</button>
       <button type="button" class="danger" (click)="removeVersion(index)">Retirer la version</button>
     </div>
     <div class="ref-grid">
-      <label>Version<input required [(ngModel)]="v.version" placeholder="v1"></label>
+      <label>Version *<input required [(ngModel)]="v.version" placeholder="v1" [attr.aria-invalid]="duplicateVersion(v)">
+        @if (duplicateVersion(v)) { <small class="danger">Cette version existe déjà.</small> }</label>
       @if (item.type === 'REST') {
         <label>Méthode<select required [(ngModel)]="v.method">
           @for (method of methods; track method) { <option>{{ method }}</option> }
         </select></label>
       }
-      <label>Statut<select [(ngModel)]="v.status"><option [ngValue]="null">Non renseigné</option>
+      <label>Statut<select [ngModel]="v.status ?? null" (ngModelChange)="v.status = $event"><option [ngValue]="null">Non renseigné</option>
         @for (value of lists().statuses; track value) { <option>{{ value }}</option> }
       </select></label>
       <label>Date de publication<input type="date" [ngModel]="isoDate(v.releaseDate)" (ngModelChange)="v.releaseDate = $event"></label>
@@ -36,76 +61,103 @@
     <h4>Adresses</h4>
     @for (endpoint of v.endpoints; track endpoint; let n = $index) {
       <div class="ref-line">
-        <select aria-label="Environnement" [(ngModel)]="endpoint.environment">
+        <select aria-label="Environnement" [ngModel]="endpoint.environment ?? null" (ngModelChange)="endpoint.environment = $event">
           <option [ngValue]="null">Environnement</option>
           @for (value of lists().environments; track value) { <option>{{ value }}</option> }
         </select>
-        <input aria-label="URL" placeholder="URL" [(ngModel)]="endpoint.url">
+        <input aria-label="URL" placeholder="https://… ou /chemin" [(ngModel)]="endpoint.url">
         <button type="button" (click)="v.endpoints.splice(n,1)">Retirer</button>
       </div>
     }
-    <button type="button" (click)="v.endpoints.push({environment:null, url:''})">+ Adresse</button>
+    <button type="button" (click)="addAddress(v)">+ Adresse</button>
+    <label>Modifications · une par ligne<textarea #notes [value]="v.changes?.join('\n') || ''"
+      (change)="v.changes = notes.value.split('\n').filter(Boolean)"></textarea></label>
+    </section>
     @if (item.type === 'REST') {
+      <section data-doc="Requête" [hidden]="doc() !== 'Requête' && doc() !== 'Exemples'">
       @if (v.request; as req) {
-        <label>Corps de requête<select #body [value]="bodyMode(req)" (change)="setBody(req,body.value)">
+        <div [hidden]="doc() !== 'Requête'">
+        <label>Corps de requête<select #body [value]="bodyMode(req)" (change)="setBody(req,body)">
           <option value="unknown">Non précisé</option><option value="none">Absent</option>
           <option value="optional">Facultatif</option><option value="required">Obligatoire</option>
         </select></label>
         <h4>Paramètres et champs</h4>
+        @if (!req.fields?.length) {
+          <p class="edit-hint">Ajoutez les paramètres de chemin, de requête et les en-têtes. Pour décrire les champs du corps, activez-le ci-dessus.</p>
+        }
         @for (field of req.fields; track field; let n = $index) {
           <div class="ref-box">
             <div class="ref-line">
-              <select aria-label="Emplacement" [(ngModel)]="field.location">
-                @for (loc of locations; track loc.key) { <option [value]="loc.key">{{ loc.label }}</option> }
+              <select aria-label="Emplacement" [(ngModel)]="field.location" (change)="field.location === 'path' && (field.required = true)">
+                @for (loc of locations; track loc.key) { <option [disabled]="loc.key === 'body' && req.body === null" [value]="loc.key">{{ loc.label }}</option> }
               </select>
               <input required aria-label="Nom du champ" [(ngModel)]="field.name" placeholder="Nom">
               <input required aria-label="Type du champ" [(ngModel)]="field.type" placeholder="Type" list="field-types">
-              <label><input type="checkbox" [(ngModel)]="field.required"> Obligatoire</label>
+              <label><input type="checkbox" [disabled]="field.location === 'path'" [(ngModel)]="field.required"> Obligatoire</label>
               <button type="button" (click)="req.fields!.splice(n,1)">Retirer</button>
             </div>
             <input aria-label="Description du champ" [(ngModel)]="field.description" placeholder="Description du champ">
           </div>
         }
         <button type="button" (click)="addField(req)">+ Champ</button>
+        </div>
+        <div data-doc="Exemples" [hidden]="doc() !== 'Exemples'">
         <h4>Exemples de requête · JSON</h4>
+        <p class="edit-hint">Saisissez un objet JSON par emplacement. Laissez les exemples inutilisés vides.</p>
         <div class="ref-grid">
           @for (loc of locations; track loc.key) {
             @if (loc.key !== 'body' || req.body !== null) {
-              <label>{{ loc.label }}<textarea #sample [value]="json(req[loc.key]) ?? ''"
-                (change)="setExample(req, loc.key, sample)"></textarea></label>
+              <label>{{ loc.label }}<textarea class="edit-code" rows="5" #sample [value]="json(req[loc.key]) ?? ''"
+                (change)="setExample(req, loc.key, sample, true)"></textarea>@if (sample.validationMessage) { <small class="danger">{{ sample.validationMessage }}</small> }</label>
             }
           }
+        </div>
         </div>
       } @else {
         <button type="button" (click)="v.request = {fields: []}">Documenter la requête</button>
       }
+      </section>
+      <section data-doc="Réponses" [hidden]="doc() !== 'Réponses'">
       <h4>Réponses HTTP</h4>
       @for (response of v.responses; track response; let n = $index) {
-        <div class="ref-line">
-          <input aria-label="Code HTTP" type="number" min="100" max="599" [required]="!response.type" [(ngModel)]="response.status">
-          <input aria-label="Type de réponse" placeholder="Type de réponse" [(ngModel)]="response.type">
-          <input aria-label="Description de la réponse" placeholder="Description" [(ngModel)]="response.description">
+        <div class="ref-box">
+        <div class="response-fields">
+          <label>Code HTTP<input list="http-codes" placeholder="Code HTTP" aria-label="Code HTTP" type="number" min="100" max="599" [required]="!response.type" [(ngModel)]="response.status"></label>
+          <label>Type<input aria-label="Type de réponse" placeholder="Ex. pain.002" [(ngModel)]="response.type"></label>
+          <label>Description<input aria-label="Description de la réponse" placeholder="Description" [(ngModel)]="response.description"></label>
           <button type="button" (click)="v.responses!.splice(n,1)">Retirer</button>
         </div>
-        <label>Exemple de réponse · JSON<textarea #responseText [value]="json(response.body) ?? ''"
-          (change)="setExample(response, 'body', responseText)"></textarea></label>
+        <label>Exemple de réponse · JSON<textarea class="edit-code" rows="4" #responseText [value]="json(response.body) ?? ''"
+          (change)="setExample(response, 'body', responseText)"></textarea>@if (responseText.validationMessage) { <small class="danger">{{ responseText.validationMessage }}</small> }</label>
+        </div>
+      } @empty {
+        <p class="edit-hint">Ajoutez une réponse par code HTTP attendu, par exemple 200 pour un succès ou 400 pour une requête invalide.</p>
       }
       <button type="button" (click)="addResponse(v)">+ Réponse HTTP</button>
+      </section>
     } @else {
       @for (direction of directions; track direction.key) {
+        <section [attr.data-doc]="direction.key" [hidden]="doc() !== direction.key">
         <h4>{{ direction.label }} SOAP</h4>
+        <p class="edit-hint">Indiquez le standard ISO, le message XML complet ou les deux.</p>
         @if (v.soap?.[direction.key]; as message) {
-          <label>Standard ISO<input [(ngModel)]="message.standard" placeholder="ISO 20022 · pain.001"></label>
-          <label>Message XML<textarea rows="5" [(ngModel)]="message.xml"></textarea></label>
+          <label>Standard ISO<input list="iso-messages" [(ngModel)]="message.standard" placeholder="ISO 20022 · pain.001"></label>
+          <label>Message XML<textarea class="edit-code" rows="9" #xml (input)="checkXml(xml)" [(ngModel)]="message.xml"></textarea>
+            @if (xml.validationMessage) { <small class="danger">{{ xml.validationMessage }}</small> }
+          </label>
         } @else {
           <button type="button" (click)="addMessage(v,direction.key)">Ajouter le message</button>
         }
+        </section>
       }
     }
-    <label>Modifications · une par ligne<textarea #notes [value]="v.changes?.join('\n') || ''"
-      (change)="v.changes = notes.value.split('\n').filter(Boolean)"></textarea></label>
-  </details>
+  </section>
+} @empty {
+  <p class="detail-empty">Aucune version. Ajoutez-en une pour renseigner les adresses et la documentation {{ item.type }}.</p>
 }
+</section>
+<datalist id="http-codes">@for (code of codes; track code) { <option [value]="code"></option> }</datalist>
+<datalist id="iso-messages"><option value="pain.001"></option><option value="pain.002"></option><option value="pacs.008"></option></datalist>
 <datalist id="field-types">@for (kind of ['string','integer','number','boolean','object','array','date']; track kind) {
   <option [value]="kind"></option>
 }</datalist>

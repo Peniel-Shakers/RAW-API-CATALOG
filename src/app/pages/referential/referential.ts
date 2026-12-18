@@ -35,7 +35,16 @@ export class Referential implements OnDestroy {
       : this.clients().map(([id,c]) => ({ id, name: c.name, info: c.ecosystem || id }));
     return items.filter(row => searchable(row.name + ' ' + row.info).includes(searchable(this.search())));
   });
-  readonly page = linkedSignal({ source: this.rows, computation: () => 1 });
+  readonly page = linkedSignal<number, number>({
+    source: () => this.rows().length,
+    computation: (total, previous) => Math.min(previous?.value ?? 1, Math.max(1, Math.ceil(total / pageSize))),
+  });
+  readonly issues = computed(() => [
+    ...this.store.report().errors.map(text => ({ text, error: true })),
+    ...this.store.report().warnings.map(text => ({ text, error: false })),
+  ]);
+  readonly issuePage = linkedSignal({ source: this.issues, computation: () => 1 });
+  readonly visibleIssues = computed(() => this.issues().slice((this.issuePage()-1)*pageSize, this.issuePage()*pageSize));
   readonly entries = computed(() => this.rows().slice((this.page()-1)*pageSize, this.page()*pageSize));
   readonly totals = computed(() => this.store.data().apis.reduce((n,a) => n + a.consumers.length, 0));
 
@@ -44,6 +53,29 @@ export class Referential implements OnDestroy {
   client?: ApiConsumer;
   original = '';
   preview = '';
+  readonly editorPage = signal(0);
+  readonly apiEditor = viewChild(ApiEditor);
+  selectedOnly = false;
+
+  openPage(page: number) {
+    this.editorPage.set(page);
+    this.dialog().nativeElement.querySelector('.ref-form')?.scrollTo(0, 0);
+  }
+
+  checkForm(form: HTMLFormElement) {
+    const invalid = form.querySelector<HTMLInputElement>('input:invalid, textarea:invalid, select:invalid, [aria-invalid=true]');
+    if (!invalid) { void this.save(); return; }
+    const version = invalid.closest<HTMLElement>('[data-version]');
+    this.openPage(version ? 1 : 0);
+    if (version) this.apiEditor()?.select(+version.dataset['version']!, invalid.closest<HTMLElement>('[data-doc]')?.dataset['doc'] ?? 'general');
+    this.error.set(invalid.validationMessage || 'Cette version existe déjà.');
+    requestAnimationFrame(() => {
+      invalid.focus();
+      invalid.scrollIntoView({ block: 'center' });
+      invalid.reportValidity();
+    });
+  }
+
   relationSearch = '';
   relations: { id: string; name: string; checked: boolean }[] = [];
   private editingRevision = '';
@@ -58,7 +90,9 @@ export class Referential implements OnDestroy {
   }
 
   switchTab(index: number) {
+    if (this.tab() === index) return;
     this.tab.set(index);
+    this.page.set(1);
     this.search.set('');
     this.error.set('');
   }
@@ -71,6 +105,8 @@ export class Referential implements OnDestroy {
     const { apis, consumers } = this.working.data;
     this.api = undefined;
     this.client = undefined;
+    this.editorPage.set(0);
+    this.selectedOnly = false;
     this.relationSearch = '';
     if (this.tab() === 1) {
       const existing = apis.find(a => a.name === id);
@@ -90,7 +126,9 @@ export class Referential implements OnDestroy {
       }));
       this.previewLogo();
     }
-    this.dialog().nativeElement.showModal();
+    const dialog = this.dialog().nativeElement;
+    dialog.showModal();
+    requestAnimationFrame(() => dialog.querySelector<HTMLInputElement>('.ref-form input[required]')?.focus({ preventScroll: true }));
   }
 
   array(files: FileList | null) { return Array.from(files ?? []); }
