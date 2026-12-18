@@ -2,8 +2,9 @@
   @if (section() === 'referential') {
     @defer (when true) { <app-referential/> }
   } @else {
-  @if (section() === 'catalog') {
-  <section class="hero catalog-hero" aria-labelledby="hero-title">
+  @if (section() === 'catalog' || section() === 'consumers' || section() === 'favorites') {
+  <section class="hero catalog-hero" [class.catalog-intro-hero]="section() !== 'catalog'"
+    aria-labelledby="hero-title">
     <div class="hero-art" aria-hidden="true">
       <div class="orbit orbit-outer"></div>
       <div class="orbit orbit-inner"></div>
@@ -12,17 +13,34 @@
       <img src="img/rawbank-icon.png" alt="" width="748" height="780" fetchpriority="high">
     </div>
     <div class="hero-copy">
-      <div class="hero-eyebrow"><span></span>Exploration du catalogue</div>
-      <h1 id="hero-title">Catalogue des API <em>Rawbank</em></h1>
-      <p>Explorez nos API et retrouvez les applications qui les utilisent.</p>
+      <div class="hero-eyebrow"><span></span>
+        @if (section() === 'catalog') { Exploration du catalogue }
+        @else if (section() === 'consumers') { Applications connectées }
+        @else { Votre sélection }
+      </div>
+      <h1 id="hero-title" [class.hero-title-compact]="section() !== 'catalog'">
+        @if (section() === 'catalog') { Catalogue des API <em>Rawbank</em> }
+        @else if (section() === 'consumers') { Consommateurs <em>Rawbank</em> }
+        @else { Favoris <em>Rawbank</em> }
+      </h1>
+      <p>
+        @if (section() === 'catalog') { Explorez nos API et retrouvez les applications qui les utilisent. }
+        @else if (section() === 'consumers') { Retrouvez les applications et les API qu’elles utilisent. }
+        @else {
+          {{ favoriteCount() }} élément{{ favoriteCount() === 1 ? '' : 's' }} enregistré{{ favoriteCount() === 1 ? '' : 's' }} ·
+          Retrouvez vos API et applications favorites.
+        }
+      </p>
       <button type="button" class="button-accent" (click)="browse()">
-        Explorer les API <svg class="icon" aria-hidden="true">
+        {{ section() === 'catalog' ? 'Explorer les API' : section() === 'consumers' ? 'Explorer les applications' : 'Parcourir mes favoris' }}
+        <svg class="icon" aria-hidden="true">
           <use href="#i-arrow" />
         </svg>
       </button>
     </div>
   </section>
 
+  @if (section() === 'catalog') {
   <section class="metrics" aria-label="Le catalogue en chiffres">
     <button type="button" class="metric" (click)="browse()">
       <span class="metric-icon metric-gold"><svg class="icon" aria-hidden="true">
@@ -55,6 +73,7 @@
     </button>
   </section>
   }
+  }
 
   <section class="directory" aria-labelledby="directory-title">
     <div class="section-heading">
@@ -62,13 +81,12 @@
         @if (section() === 'catalog') {
         <h2 id="directory-title">Répertoire des API</h2>
         <p>Consultez les fiches et leurs applications associées.</p>
-        } @else {
-        <h1 id="directory-title">{{ title() }}</h1>
-        @if (section() === 'consumers') {
+        } @else if (section() === 'consumers') {
+        <h2 id="directory-title">Répertoire des applications</h2>
         <p>Retrouvez les applications et les API qu’elles utilisent.</p>
         } @else {
+        <h2 id="directory-title">Éléments enregistrés</h2>
         <p>Retrouvez les API et applications enregistrées sur cet appareil.</p>
-        }
         }
       </div>
     </div>
