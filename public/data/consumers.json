@@ -6,14 +6,14 @@
     "category": "Opérateurs télécoms",
     "ecosystem": "Airtel Money",
     "partner": "Airtel Money",
-    "ownership": null,
-    "status": null,
+    "ownership": "AIRTEL",
+    "status": "ACTIF",
     "integrationType": "Compte vers portefeuille",
     "department": null,
     "contacts": {
       "business": null,
       "technical": null,
-      "support": null
+      "support": "support@airtel.cd"
     },
     "lastUpdate": null
   },
@@ -24,14 +24,14 @@
     "category": "Opérateurs télécoms",
     "ecosystem": "M-PESA",
     "partner": "M-PESA",
-    "ownership": null,
-    "status": null,
+    "ownership": "VODACOM SA",
+    "status": "ACTIF",
     "integrationType": "Compte vers portefeuille",
     "department": null,
     "contacts": {
       "business": null,
       "technical": null,
-      "support": null
+      "support": "support@vodacom.cd"
     },
     "lastUpdate": null
   },
@@ -42,14 +42,14 @@
     "category": "Opérateurs télécoms",
     "ecosystem": "Orange Money",
     "partner": "Orange Money",
-    "ownership": null,
-    "status": null,
+    "ownership": "ORANGE",
+    "status": "ACTIF",
     "integrationType": "Compte vers portefeuille",
     "department": null,
     "contacts": {
       "business": null,
       "technical": null,
-      "support": null
+      "support": "support@orange.cd"
     },
     "lastUpdate": null
   },
@@ -59,35 +59,35 @@
     "description": "Service de création de compte bancaire en ligne.",
     "category": "Entrée en relation",
     "ecosystem": "Customer Onboarding",
-    "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
-    "department": null,
+    "partner": "ID WISE",
+    "ownership": "RAWBANK",
+    "status": "INACTIF",
+    "integrationType": "VPN",
+    "department": "FINTECH",
     "contacts": {
-      "business": null,
+      "business": "contact@rawbank.cd",
       "technical": null,
       "support": null
     },
-    "lastUpdate": null
+    "lastUpdate": "17/12/2026"
   },
   "ILLICOCASH": {
     "name": "illicocash",
     "image": "img/Illicocash-logo.png",
     "description": "Portefeuille mobile de Rawbank.",
-    "category": "Mobile Money",
+    "category": "E-Wallet",
     "ecosystem": "illicocash",
-    "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
-    "department": null,
+    "partner": "VAULSYS",
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
+    "integrationType": "VPN",
+    "department": "FINTECH",
     "contacts": {
-      "business": null,
+      "business": "contact@illicocash.com",
       "technical": null,
-      "support": null
+      "support": "support@illicocash.com"
     },
-    "lastUpdate": null
+    "lastUpdate": "17/12/2026"
   },
   "IRMS": {
     "name": "Integrated Revenue Management System (IRMS)",
@@ -95,15 +95,15 @@
     "description": "Système intégré de gestion, la déclaration et le paiement des impôts et taxes.",
     "category": "Systèmes métiers",
     "ecosystem": "Integrated Revenue Management System (IRMS)",
-    "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
+    "partner": "DGRK",
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
+    "integrationType": "VHOST",
     "department": null,
     "contacts": {
       "business": null,
       "technical": null,
-      "support": null
+      "support": "support@irms-dgrk.com"
     },
     "lastUpdate": null
   },
@@ -112,14 +112,14 @@
     "image": "img/ikwook.png",
     "description": "Système intégré de gestion des paiements des régies financières.",
     "category": "Systèmes métiers",
-    "ecosystem": "iKwook® LOGIREF",
-    "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
+    "ecosystem": "iKwook",
+    "partner": "iKwook",
+    "ownership": "iKwook",
+    "status": "ACTIF",
+    "integrationType": "VHOST",
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@ikwook.com",
       "technical": null,
       "support": null
     },
@@ -129,11 +129,11 @@
     "name": "MNO Portal",
     "image": "img/rawbank-logo.png",
     "description": "Système intégré d'intégration des Wallets en ligne.",
-    "category": "Mobile Money",
+    "category": "E-Wallet",
     "ecosystem": "MNO Portal",
     "partner": null,
-    "ownership": null,
-    "status": null,
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
     "integrationType": null,
     "department": null,
     "contacts": {
@@ -150,12 +150,12 @@
     "category": "Systèmes métiers",
     "ecosystem": "OTOJUSTE",
     "partner": null,
-    "ownership": null,
-    "status": null,
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
     "integrationType": null,
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@otojuste.com",
       "technical": null,
       "support": null
     },
@@ -168,9 +168,9 @@
     "category": "Banque digitale",
     "ecosystem": "Rawbank Online",
     "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
+    "integrationType": "VPN",
     "department": null,
     "contacts": {
       "business": null,
@@ -186,12 +186,12 @@
     "category": "Banque digitale",
     "ecosystem": "Rawbank Online",
     "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
+    "integrationType": "VPN",
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@rawbank.cd",
       "technical": null,
       "support": null
     },
@@ -203,13 +203,13 @@
     "description": "Système intégré de gestion des cartes et des opérations monétiques.",
     "category": "Systèmes métiers",
     "ecosystem": "S2M® Select System",
-    "partner": null,
-    "ownership": null,
-    "status": null,
-    "integrationType": null,
+    "partner": "S2M",
+    "ownership": "RAWBANK",
+    "status": "ACTIF",
+    "integrationType": "VPN",
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@s2m.com",
       "technical": null,
       "support": null
     },
@@ -222,14 +222,14 @@
     "category": "Opérateurs télécoms",
     "ecosystem": "Airtel Money",
     "partner": "Airtel Money",
-    "ownership": null,
-    "status": null,
+    "ownership": "AIRTEL",
+    "status": "ACTIF",
     "integrationType": "Portefeuille vers compte",
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@airtel.cd",
       "technical": null,
-      "support": null
+      "support": "support@airtel.cd"
     },
     "lastUpdate": null
   },
@@ -240,14 +240,14 @@
     "category": "Opérateurs télécoms",
     "ecosystem": "M-PESA",
     "partner": "M-PESA",
-    "ownership": null,
-    "status": null,
+    "ownership": "VODACOM SA",
+    "status": "ACTIF",
     "integrationType": "Portefeuille vers compte",
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@vodacom.cd",
       "technical": null,
-      "support": null
+      "support": "support@vodacom.cd"
     },
     "lastUpdate": null
   },
@@ -258,14 +258,14 @@
     "category": "Opérateurs télécoms",
     "ecosystem": "Orange Money",
     "partner": "Orange Money",
-    "ownership": null,
-    "status": null,
+    "ownership": "ORANGE",
+    "status": "ACTIF",
     "integrationType": "Portefeuille vers compte",
     "department": null,
     "contacts": {
-      "business": null,
+      "business": "contact@orange.cd",
       "technical": null,
-      "support": null
+      "support": "support@orange.cd"
     },
     "lastUpdate": null
   }

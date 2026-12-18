@@ -880,103 +880,27 @@
             "versions": [
                 {
                     "version": "v3",
-                    "status": null,
-                    "releaseDate": null,
+                    "status": "ACTIF",
+                    "releaseDate": "02/05/2025",
                     "method": "POST",
                     "endpoints": [
                         {
-                            "environment": null,
-                            "url": "https://api.rawbank.example/v3/transfers"
+                            "environment": "PRODUCTION",
+                            "url": "https://api.rawbank.cd/v3/transfers"
                         }
                     ],
                     "request": {
                         "headers": {
-                            "Accept": "application/json",
-                            "Content-Type": "application/json",
-                            "Idempotency-Key": "demo-transfer-42"
+                            "Accept": "application/xml",
+                            "Content-Type": "application/xml"
                         },
                         "body": {
-                            "source": "DEMO-001",
-                            "destination": "DEMO-002",
-                            "amount": 25000,
-                            "currency": "CDF",
-                            "reference": "VIR-DEMO-42"
-                        },
-                        "bodyRequired": true,
-                        "fields": [
-                            {
-                                "location": "headers",
-                                "name": "Accept",
-                                "type": "string",
-                                "required": false
-                            },
-                            {
-                                "location": "headers",
-                                "name": "Content-Type",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "headers",
-                                "name": "Idempotency-Key",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "source",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "destination",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "amount",
-                                "type": "number",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "currency",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "body",
-                                "name": "reference",
-                                "type": "string",
-                                "required": false
-                            }
-                        ]
+                            "type": "pain001"
+                        }
                     },
                     "responses": [
                         {
-                            "status": 200,
-                            "description": "Virement enregistré",
-                            "body": {
-                                "transferId": "VIR-DEMO-42",
-                                "status": "ACCEPTED"
-                            }
-                        },
-                        {
-                            "status": 400,
-                            "description": "Requête invalide",
-                            "body": {
-                                "code": "INVALID_REQUEST",
-                                "message": "Montant invalide"
-                            }
-                        },
-                        {
-                            "status": 404,
-                            "description": "Compte introuvable",
-                            "body": {
-                                "code": "ACCOUNT_NOT_FOUND"
-                            }
+                            "type": "pain002"
                         }
                     ],
                     "changes": []
@@ -989,7 +913,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v2/transfers"
+                            "url": "https://api.rawbank.cd/v2/transfers"
                         }
                     ],
                     "request": {
@@ -1085,7 +1009,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v1/transfers"
+                            "url": "https://api.rawbank.cd/v1/transfers"
                         }
                     ],
                     "request": {
@@ -1273,73 +1197,25 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v3/accounts/{accountId}"
+                            "url": "https://api.rawbank.cd/v3/accounts/{accountId}"
                         }
                     ],
                     "request": {
                         "headers": {
-                            "Accept": "application/json"
+                            "Accept": "application/xml",
+                            "Content-Type": "application/xml"
                         },
                         "body": null,
                         "path": {
-                            "accountId": "DEMO-001"
+                            "accountId": "01286556001"
                         },
                         "query": {
-                            "includeBalance": true,
-                            "currency": "CDF"
-                        },
-                        "fields": [
-                            {
-                                "location": "headers",
-                                "name": "Accept",
-                                "type": "string",
-                                "required": false
-                            },
-                            {
-                                "location": "path",
-                                "name": "accountId",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "location": "query",
-                                "name": "includeBalance",
-                                "type": "boolean",
-                                "required": false
-                            },
-                            {
-                                "location": "query",
-                                "name": "currency",
-                                "type": "string",
-                                "required": false
-                            }
-                        ]
-                    },
-                    "responses": [
-                        {
-                            "status": 200,
-                            "description": "Compte trouvé",
-                            "body": {
-                                "accountId": "DEMO-001",
-                                "currency": "CDF"
-                            }
-                        },
-                        {
-                            "status": 400,
-                            "description": "Requête invalide",
-                            "body": {
-                                "code": "INVALID_REQUEST",
-                                "message": "Identifiant invalide"
-                            }
-                        },
-                        {
-                            "status": 404,
-                            "description": "Compte introuvable",
-                            "body": {
-                                "code": "ACCOUNT_NOT_FOUND"
-                            }
+                            "branch": "char5",
+                            "currency": "char3",
+                            "account" : "charMax11"
                         }
-                    ],
+                    },
+                    "responses": [],
                     "changes": []
                 },
                 {
@@ -1350,7 +1226,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v2/accounts/{accountId}"
+                            "url": "https://api.rawbank.cd/v2/accounts/{accountId}"
                         }
                     ],
                     "request": {
@@ -1420,7 +1296,7 @@
                     "endpoints": [
                         {
                             "environment": null,
-                            "url": "https://api.rawbank.example/v1/accounts/{accountId}"
+                            "url": "https://api.rawbank.cd/v1/accounts/{accountId}"
                         }
                     ],
                     "request": {
