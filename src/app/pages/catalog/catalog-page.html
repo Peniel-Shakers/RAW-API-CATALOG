@@ -1,6 +1,6 @@
 <main class="content" id="catalog-content">
   @if (section() === 'referential') {
-    @defer (when true) { <app-referential/> }
+    <app-referential/>
   } @else {
   @if (section() === 'catalog' || section() === 'consumers' || section() === 'favorites') {
   <section class="hero catalog-hero" [class.catalog-intro-hero]="section() !== 'catalog'"
