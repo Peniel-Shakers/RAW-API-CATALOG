@@ -38,10 +38,20 @@
   <symbol id="i-close" viewBox="0 0 24 24">
     <path d="m6 6 12 12M18 6 6 18" />
   </symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24">
+    <path d="M4 6h6m4 0h6M4 12h10m4 0h2M4 18h2m4 0h10"/>
+    <circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>
+  </symbol>
 </svg>
 
 <a class="skip-link" href="#catalog-content">Aller au contenu</a>
 
+@if (catalog.error()) {
+  <div role="alert" class="content">{{ catalog.error() }}
+    <button class="button-secondary" (click)="catalog.refresh()">Réessayer</button>
+  </div>
+}
+@if (catalog.published()) {
 <div class="layout">
   <aside class="sidebar">
     <button class="brand" type="button" (click)="directory.goTo('catalog')" aria-label="Rawbank, accueil du catalogue">
@@ -52,6 +62,7 @@
     <nav aria-label="Navigation principale">
       <p class="nav-caption">Espace catalogue</p>
       @for (item of directory.navItems; track item.key) {
+      @if (item.key === 'referential') { <p class="nav-caption management">Gestion</p> }
       <button class="nav-item" type="button" [class.current]="directory.section() === item.key"
         [attr.aria-current]="directory.section() === item.key ? 'page' : null" (click)="directory.goTo(item.key)">
         <svg class="icon" aria-hidden="true">
@@ -66,6 +77,7 @@
     </nav>
 
     <div class="sidebar-bottom">
+      @if (directory.hasIllicocash()) {
       <button class="partner-shortcut" type="button"
         (click)="directory.panel().openConsumer({ name: 'illicocash' }, $event.currentTarget)" aria-label="Voir la fiche illicocash">
         <img src="img/Illicocash-logo.png" width="98" height="26" alt="illicocash">
@@ -73,6 +85,7 @@
           <use href="#i-out" />
         </svg>
       </button>
+      }
       <span class="sidebar-footer">© Rawbank</span>
     </div>
   </aside>
@@ -86,14 +99,19 @@
         </svg>
         <strong>{{ directory.title() }}</strong>
       </div>
+      @if (directory.section() !== 'referential') {
       <button class="top-search" type="button" (click)="directory.focusSearch()">
         <svg class="icon" aria-hidden="true">
           <use href="#i-search" />
         </svg>
         <span>Rechercher</span><kbd>/</kbd>
       </button>
+      }
     </header>
 
     <app-catalog-page #directory />
   </div>
 </div>
+ } @else if (!catalog.error()) {
+  <main class="content" role="status">Chargement du catalogue…</main>
+}

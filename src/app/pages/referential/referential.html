@@ -1,0 +1,135 @@
+<section class="ref">
+  <div class="section-heading">
+    <div><h1>Référentiel</h1><p>Version publiée {{ store.published().manifest.version }} · {{ store.status() }}</p></div>
+    <div class="ref-actions">
+      <button [disabled]="!store.undoStack().length" (click)="undo()">Annuler</button>
+      <button [disabled]="!store.redoStack().length" (click)="redo()">Rétablir</button>
+      @if (store.draft()) { <button class="danger" (click)="discard()">Abandonner</button> }
+    </div>
+  </div>
+  <div class="ref-banner">
+    <div><strong>{{ store.changes().length }} modification(s) locale(s)</strong>
+      <p>La publication prend effet après transfert des fichiers sur le serveur.</p>
+    </div>
+    <button class="primary" (click)="switchTab(4)">Préparer l’export</button>
+  </div>
+  @if (store.stale()) {
+    <p class="ref-error">Votre brouillon est basé sur la version {{ store.draft()?.base?.version }}.
+      Comparez-le à la publication actuelle et sauvegardez-le avant de repartir de la nouvelle version.</p>
+  }
+  @if (error()) { <p role="alert" class="ref-error">{{ error() }}</p> }
+  <div class="client-tabs filter-group" role="group" aria-label="Gestion du référentiel">
+    @for (title of tabs; track title; let i = $index) {
+      <button [attr.aria-pressed]="i === tab()" (click)="switchTab(i)">{{ title }}</button>
+    }
+  </div>
+  <fieldset [disabled]="busy() || store.pending()">
+  @if (tab() === 0) {
+    <div class="metrics">
+      @for (metric of [store.data().apis.length, clients().length, totals()]; track $index) {
+        <div class="metric"><div class="metric-text"><strong>{{ metric }}</strong>
+          <span>{{ ['API', 'Consommateurs', 'Associations'][$index] }}</span></div></div>
+      }
+    </div>
+    <h2>Changements par rapport au catalogue publié</h2>
+    @for (change of store.changes(); track change.name) {
+      <details class="ref-box"><summary>{{ change.action }} · {{ change.name }}</summary>
+        <div class="ref-grid">
+          <div>Publié<pre>{{ change.oldValue || 'Absent' }}</pre></div>
+          <div>Brouillon<pre>{{ change.newValue || 'Absent' }}</pre></div>
+        </div>
+      </details>
+    } @empty { <p class="detail-empty">Aucune différence avec les données publiées.</p> }
+    <details class="ref-box">
+      <summary>{{ store.report().errors.length }} erreur(s) · {{ store.report().warnings.length }} avertissement(s)</summary>
+      @for (issue of store.report().errors; track $index) { <p class="danger">{{ issue }}</p> }
+      @for (issue of store.report().warnings; track $index) { <p>{{ issue }}</p> }
+    </details>
+  } @else if (tab() === 1 || tab() === 2) {
+    <div class="ref-line">
+      <input type="search" aria-label="Rechercher dans le référentiel" placeholder="Rechercher…" [ngModel]="search()" (ngModelChange)="search.set($event)">
+      <button class="primary" (click)="edit()">{{ tab() === 1 ? '+ Nouvelle API' : '+ Nouveau consommateur' }}</button>
+    </div>
+    <div class="api-panel">
+      @for (row of entries(); track row.id) {
+        <div class="ref-line record">
+          <div><strong>{{ row.name }}</strong><p>{{ row.info }}</p></div>
+          <button (click)="edit(row.id)">Modifier</button>
+          <button (click)="edit(row.id,true)">Dupliquer</button>
+          <button class="danger" (click)="remove(row.id)">Supprimer</button>
+        </div>
+      } @empty { <p class="detail-empty">Aucun résultat.</p> }
+      <app-pagination [page]="page()" [total]="rows().length" [label]="tabs[tab()]" (step)="page.set(page()+$event)"/>
+    </div>
+  } @else if (tab() === 3) {
+    <label>Liste à administrer<select [ngModel]="listKey()" (ngModelChange)="listKey.set($event)">
+      @for (key of listKeys; track key) { <option [value]="key">{{ lists[key] }}</option> }
+    </select></label>
+    <div class="ref-line">
+      <input #newValue placeholder="Nouveau libellé" aria-label="Nouveau libellé">
+      <button class="primary" (click)="changeList('',newValue.value); newValue.value=''">Ajouter</button>
+    </div>
+    @for (value of store.data().nomenclatures[listKey()]; track value) {
+      <div class="ref-line">
+        <input #renamed [value]="value" [attr.aria-label]="value">
+        <button (click)="changeList(value,renamed.value)">Renommer</button>
+        <button class="danger" (click)="changeList(value,null)">Supprimer</button>
+      </div>
+    }
+  } @else {
+    <div class="ref-box">
+      <h2>Importer dans le brouillon</h2>
+      <label>Archive ZIP ou fichiers JSON du référentiel
+        <input #files type="file" multiple accept=".json,.zip" (change)="importFiles(array(files.files)); files.value=''">
+      </label>
+      <button (click)="store.restore()">Recharger le brouillon enregistré</button>
+    </div>
+    <div class="ref-box">
+      <h2>Exporter la publication</h2>
+      <p>Transférez les logos, puis les trois fichiers de données et enfin manifest.json. Utilisez le même export pour toute la publication.</p>
+      <div class="ref-actions">
+        <button class="primary" [disabled]="!!store.stale()" (click)="export('release')">Télécharger le ZIP complet</button>
+        <button (click)="export('backup')">Sauvegarder la version publiée</button>
+        <button (click)="export('draft')">Sauvegarder le brouillon</button>
+      </div>
+      <h3>Fichiers individuels</h3>
+      <div class="ref-actions">
+        @for (key of fileKeys; track key) {
+          <button [disabled]="!!store.stale()" (click)="export(key)">{{ key }}.json</button>
+        }
+        <button [disabled]="!!store.stale()" (click)="export('manifest')">manifest.json</button>
+      </div>
+    </div>
+  }
+  </fieldset>
+  <dialog #editor class="detail-dialog ref-dialog" aria-labelledby="edit-name" (cancel)="$event.preventDefault(); cancel()" (close)="working=undefined">
+    @if (working) {
+      <form ngNoForm (submit)="$event.preventDefault(); save()" class="detail-body">
+        <header class="detail-top">
+          <h2 id="edit-name">{{ original ? 'Modifier' : 'Ajouter' }} {{ api ? 'une API' : 'un consommateur' }}</h2>
+          <button type="button" (click)="cancel()">Fermer</button>
+        </header>
+        <div class="ref-form">
+          @if (api) { <app-api-editor [api]="api" [lists]="working.data.nomenclatures"/> }
+          @if (client) {
+            <app-consumer-editor [profile]="client" [options]="working.data.nomenclatures" [preview]="preview"
+              (upload)="logo($event)" (remove)="logo()"/>
+          }
+          <details class="ref-box">
+            <summary>{{ api ? 'Consommateurs associés' : 'API associées' }} · {{ selectedCount() }}</summary>
+            <input type="search" aria-label="Filtrer les associations" [(ngModel)]="relationSearch" placeholder="Rechercher une association…">
+            <div class="ref-links">
+              @for (row of relations; track row.id) {
+                @if (matches(row.name)) { <label><input type="checkbox" [(ngModel)]="row.checked">{{ row.name }}</label> }
+              }
+            </div>
+          </details>
+        </div>
+        <footer class="detail-footer">
+          @if (error()) { <p class="ref-error" role="alert">{{ error() }}</p> }
+          <button type="submit" class="primary" [disabled]="busy()">Enregistrer dans le brouillon</button>
+        </footer>
+      </form>
+    }
+  </dialog>
+</section>

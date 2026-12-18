@@ -1,4 +1,7 @@
 <main class="content" id="catalog-content">
+  @if (section() === 'referential') {
+    @defer (when true) { <app-referential/> }
+  } @else {
   @if (section() === 'catalog') {
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-art" aria-hidden="true">
@@ -124,7 +127,7 @@
       <details class="facets">
         <summary>Filtres avancés @if (filterCount()) { ({{ filterCount() }}) }</summary>
         <div class="criteria">
-          @for (facet of facets; track facet.key) {
+          @for (facet of facets(); track facet.key) {
           @if (facet.options.length) {
           <label>{{ facet.label }}
             <select #choice [value]="criteria()[facet.key] || ''" (change)="setCriterion(facet.key, choice.value)">
@@ -159,7 +162,7 @@
     </div>
     @if (filterCount()) {
     <div class="chips">
-      @for (facet of facets; track facet.key) {
+      @for (facet of facets(); track facet.key) {
       @if (criteria()[facet.key]; as value) {
       <button type="button" (click)="setCriterion(facet.key, '')">{{ facet.label }} · {{ value }} ×</button>
       }
@@ -324,6 +327,7 @@
     </div>
     }
   </section>
+  }
 </main>
 
 <p class="sr-only" role="status">{{ announcement() }}</p>

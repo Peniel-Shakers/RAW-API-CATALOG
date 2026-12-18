@@ -21,20 +21,24 @@
     "Active",
     "Dépréciée",
     "Suspendue",
-    "En développement"
+    "En développement",
+    "ACTIF",
+    "INACTIF"
   ],
   "environments": [
     "DEV",
     "UAT",
     "PRÉPROD",
-    "PROD"
+    "PROD",
+    "PRODUCTION"
   ],
   "category": [
     "Banque digitale",
     "Entrée en relation",
     "Mobile Money",
     "Opérateurs télécoms",
-    "Systèmes métiers"
+    "Systèmes métiers",
+    "E-Wallet"
   ],
   "ecosystem": [
     "Airtel Money",
@@ -47,20 +51,35 @@
     "Rawbank Online",
     "S2M® Select System",
     "iKwook® LOGIREF",
-    "illicocash"
+    "illicocash",
+    "iKwook"
   ],
   "integrationType": [
     "Compte vers portefeuille",
-    "Portefeuille vers compte"
+    "Portefeuille vers compte",
+    "VPN",
+    "VHOST"
   ],
   "partner": [
     "Airtel Money",
     "M-PESA",
-    "Orange Money"
+    "Orange Money",
+    "ID WISE",
+    "VAULSYS",
+    "DGRK",
+    "iKwook",
+    "S2M"
   ],
   "ownership": [
     "Interne",
-    "Externe"
+    "Externe",
+    "AIRTEL",
+    "VODACOM SA",
+    "ORANGE",
+    "RAWBANK",
+    "iKwook"
   ],
-  "department": []
+  "department": [
+    "FINTECH"
+  ]
 }

@@ -1,11 +1,9 @@
-import { Injectable } from '@angular/core';
-import data from '../data/apis.json';
-import profiles from '../data/consumers.json';
-import { ApiConsumer, ApiVersion, BankingApi, ConsumerProfile } from '../models/api.model';
-
-const consumerDetails: Record<string, Partial<ApiConsumer>> = profiles;
-
-const collator = new Intl.Collator('fr', { sensitivity: 'base' });
+import { computed, Injectable, signal } from '@angular/core';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
+import { BankingApi, ConsumerProfile } from '../models/api.model';
+import { fileKeys, Manifest, Publication, Repository, revision } from '../models/referential.model';
+import { validate } from './validation';
 
 const versions = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
 
@@ -15,48 +13,77 @@ export function newestFirst<T extends { version: string }>(entries: readonly T[]
   );
 }
 
-function protocol(type: string): BankingApi['type'] {
-  if (type === 'REST' || type === 'SOAP') return type;
-  throw new Error('Type d’API inconnu : ' + type);
+export function digest(bytes: Uint8Array) {
+  return bytesToHex(sha256(bytes));
+}
+
+export async function fetchBytes(path: string) {
+  const response = await fetch('data/' + path, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(path);
+  return new Uint8Array(await response.arrayBuffer());
 }
 
 @Injectable({ providedIn: 'root' })
 export class ApiCatalogService {
-  private readonly apis: BankingApi[] = data.apis.map((entry, index) => ({
-    ...entry,
-    type: protocol(entry.type),
-    id: index + 1,
-    versions: newestFirst<ApiVersion>(entry.versions),
-    consumers: (entry.consumers as ApiConsumer[]).map((consumer) => ({
-      ...consumer,
-      ...consumerDetails[consumer.name],
-    })),
-  }));
+  readonly published = signal<Publication | null>(null);
+  readonly error = signal('');
+  private loading?: Promise<boolean>;
 
-  readonly allApis = this.apis;
-  readonly totalApis = this.apis.length;
-  readonly usedApis = this.apis.filter((api) => api.consumers.length);
-  readonly consumers = this.groupConsumers();
-
-  getApiById(id: number): BankingApi | undefined {
-    return this.apis.find((api) => api.id === id);
+  refresh(): Promise<boolean> {
+    return this.loading ??= this.load().finally(() => this.loading = undefined);
   }
 
-  private groupConsumers(): ConsumerProfile[] {
-    const profiles = new Map<string, ConsumerProfile>();
-    for (const api of this.apis) {
-      for (const consumer of api.consumers) {
-        const profile = profiles.get(consumer.name);
-        if (profile) {
-          profile.apis.push(api);
-        } else {
-          profiles.set(consumer.name, { ...consumer, apis: [api], domains: [] });
-        }
+  private async load(): Promise<boolean> {
+    try {
+      const decoder = new TextDecoder('utf-8', { fatal: true });
+      const manifest: Manifest = JSON.parse(decoder.decode(await fetchBytes('manifest.json')));
+      if (manifest.schemaVersion !== 1 || !Number.isSafeInteger(manifest.version) || manifest.version < 1) {
+        throw new Error('Version incompatible');
       }
+      const current = this.published();
+      if (!current || revision(current.manifest) !== revision(manifest)) {
+        const entries = await Promise.all(fileKeys.map(async key => {
+          const bytes = await fetchBytes(key + '.json?v=' + manifest.version);
+          if (digest(bytes) !== manifest.files[key]) throw new Error('Publication incomplète');
+          const value = JSON.parse(decoder.decode(bytes));
+          return [key, key === 'apis' ? value.apis : value];
+        }));
+        const data: Repository = Object.fromEntries(entries);
+        const report = validate(data);
+        if (report.errors.length) throw new Error(report.errors[0]);
+        this.published.set({ data, manifest });
+      }
+      this.error.set('');
+      return true;
+    } catch (error) {
+      console.error(error);
+      this.error.set('Impossible de vérifier la publication. Vérifiez la connexion ou les fichiers du référentiel.');
+      return false;
     }
-    for (const profile of profiles.values()) {
-      profile.domains = [...new Set(profile.apis.map(api => api.category))].sort(collator.compare);
-    }
-    return [...profiles.values()].sort((a, b) => collator.compare(a.name, b.name));
   }
+
+  private readonly index = computed(() => {
+    const raw = this.published()!.data;
+    const profiles = new Map<string, ConsumerProfile>();
+    for (const [key, profile] of Object.entries(raw.consumers)) {
+      profiles.set(key, { ...profile, apis: [], domains: [] });
+    }
+    const apis: BankingApi[] = raw.apis.map((entry, index) => ({
+      ...entry, id: index + 1, versions: newestFirst(entry.versions),
+      consumers: entry.consumers.map(ref => ({ ...ref, ...raw.consumers[ref.name] })),
+    }));
+    raw.apis.forEach((entry, index) => {
+      for (const ref of entry.consumers) profiles.get(ref.name)!.apis.push(apis[index]);
+    });
+    const consumers = [...profiles.values()].sort((a,b) => versions.compare(a.name,b.name));
+    for (const profile of consumers) {
+      profile.domains = [...new Set(profile.apis.map(api => api.category))].sort(versions.compare);
+    }
+    return { apis, consumers, used: apis.filter(api => api.consumers.length) };
+  });
+  get allApis() { return this.index().apis; }
+  get consumers() { return this.index().consumers; }
+  get usedApis() { return this.index().used; }
+  get totalApis() { return this.allApis.length; }
+  getApiById(id: number) { return this.allApis.find(api => api.id === id); }
 }

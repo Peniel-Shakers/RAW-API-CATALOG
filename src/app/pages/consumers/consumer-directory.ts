@@ -1,3 +1,4 @@
+import { isoDate } from '../../models/referential.model';
 import { Pagination } from '../../shared/pagination';
 import { Component, ElementRef, inject, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { BankingApi, ConsumerProfile } from '../../models/api.model';
@@ -43,7 +44,7 @@ export class ConsumerDirectory {
       const value = filters[key];
       return !value || this.values(profile, key).includes(value);
     })).sort((a, b) => {
-      if (order === 'date') return (b.lastUpdate ?? '').localeCompare(a.lastUpdate ?? '');
+      if (order === 'date') return isoDate(b.lastUpdate).localeCompare(isoDate(a.lastUpdate));
       if (order === 'apis' || order === 'domains') return b[order].length - a[order].length;
       return a.name.localeCompare(b.name, 'fr');
     });

@@ -1,0 +1,111 @@
+@let item = api();
+<div class="ref-grid">
+  <label>Nom de l’API<input required [(ngModel)]="item.name"></label>
+  <label>Domaine<select required [(ngModel)]="item.category">
+    <option value="">Sélectionner</option>
+    @for (domain of lists().domains; track domain) { <option>{{ domain }}</option> }
+  </select></label>
+  <label>Type<select [(ngModel)]="item.type" [disabled]="item.versions.length > 0">
+    <option>REST</option><option>SOAP</option>
+  </select>
+  @if (item.versions.length) { <small>Retirez les versions pour changer de protocole.</small> }</label>
+  <label>Description<textarea [(ngModel)]="item.description"></textarea></label>
+</div>
+<div class="ref-line"><h3>Versions · {{ item.versions.length }}</h3>
+  <button type="button" (click)="add()">+ Ajouter une version</button>
+</div>
+@for (v of item.versions; track v; let index = $index) {
+  <details class="ref-box" [open]="!v.version || index === 0">
+    <summary>{{ v.version || 'Nouvelle version' }} · {{ v.method || item.type }}</summary>
+    <div class="ref-line">
+      <button type="button" (click)="add(v)">Dupliquer la version</button>
+      <button type="button" class="danger" (click)="removeVersion(index)">Retirer la version</button>
+    </div>
+    <div class="ref-grid">
+      <label>Version<input required [(ngModel)]="v.version" placeholder="v1"></label>
+      @if (item.type === 'REST') {
+        <label>Méthode<select required [(ngModel)]="v.method">
+          @for (method of methods; track method) { <option>{{ method }}</option> }
+        </select></label>
+      }
+      <label>Statut<select [(ngModel)]="v.status"><option [ngValue]="null">Non renseigné</option>
+        @for (value of lists().statuses; track value) { <option>{{ value }}</option> }
+      </select></label>
+      <label>Date de publication<input type="date" [ngModel]="isoDate(v.releaseDate)" (ngModelChange)="v.releaseDate = $event"></label>
+    </div>
+    <h4>Adresses</h4>
+    @for (endpoint of v.endpoints; track endpoint; let n = $index) {
+      <div class="ref-line">
+        <select aria-label="Environnement" [(ngModel)]="endpoint.environment">
+          <option [ngValue]="null">Environnement</option>
+          @for (value of lists().environments; track value) { <option>{{ value }}</option> }
+        </select>
+        <input aria-label="URL" placeholder="URL" [(ngModel)]="endpoint.url">
+        <button type="button" (click)="v.endpoints.splice(n,1)">Retirer</button>
+      </div>
+    }
+    <button type="button" (click)="v.endpoints.push({environment:null, url:''})">+ Adresse</button>
+    @if (item.type === 'REST') {
+      @if (v.request; as req) {
+        <label>Corps de requête<select #body [value]="bodyMode(req)" (change)="setBody(req,body.value)">
+          <option value="unknown">Non précisé</option><option value="none">Absent</option>
+          <option value="optional">Facultatif</option><option value="required">Obligatoire</option>
+        </select></label>
+        <h4>Paramètres et champs</h4>
+        @for (field of req.fields; track field; let n = $index) {
+          <div class="ref-box">
+            <div class="ref-line">
+              <select aria-label="Emplacement" [(ngModel)]="field.location">
+                @for (loc of locations; track loc.key) { <option [value]="loc.key">{{ loc.label }}</option> }
+              </select>
+              <input required aria-label="Nom du champ" [(ngModel)]="field.name" placeholder="Nom">
+              <input required aria-label="Type du champ" [(ngModel)]="field.type" placeholder="Type" list="field-types">
+              <label><input type="checkbox" [(ngModel)]="field.required"> Obligatoire</label>
+              <button type="button" (click)="req.fields!.splice(n,1)">Retirer</button>
+            </div>
+            <input aria-label="Description du champ" [(ngModel)]="field.description" placeholder="Description du champ">
+          </div>
+        }
+        <button type="button" (click)="addField(req)">+ Champ</button>
+        <h4>Exemples de requête · JSON</h4>
+        <div class="ref-grid">
+          @for (loc of locations; track loc.key) {
+            @if (loc.key !== 'body' || req.body !== null) {
+              <label>{{ loc.label }}<textarea #sample [value]="json(req[loc.key]) ?? ''"
+                (change)="setExample(req, loc.key, sample)"></textarea></label>
+            }
+          }
+        </div>
+      } @else {
+        <button type="button" (click)="v.request = {fields: []}">Documenter la requête</button>
+      }
+      <h4>Réponses HTTP</h4>
+      @for (response of v.responses; track response; let n = $index) {
+        <div class="ref-line">
+          <input aria-label="Code HTTP" type="number" min="100" max="599" [required]="!response.type" [(ngModel)]="response.status">
+          <input aria-label="Type de réponse" placeholder="Type de réponse" [(ngModel)]="response.type">
+          <input aria-label="Description de la réponse" placeholder="Description" [(ngModel)]="response.description">
+          <button type="button" (click)="v.responses!.splice(n,1)">Retirer</button>
+        </div>
+        <label>Exemple de réponse · JSON<textarea #responseText [value]="json(response.body) ?? ''"
+          (change)="setExample(response, 'body', responseText)"></textarea></label>
+      }
+      <button type="button" (click)="addResponse(v)">+ Réponse HTTP</button>
+    } @else {
+      @for (direction of directions; track direction.key) {
+        <h4>{{ direction.label }} SOAP</h4>
+        @if (v.soap?.[direction.key]; as message) {
+          <label>Standard ISO<input [(ngModel)]="message.standard" placeholder="ISO 20022 · pain.001"></label>
+          <label>Message XML<textarea rows="5" [(ngModel)]="message.xml"></textarea></label>
+        } @else {
+          <button type="button" (click)="addMessage(v,direction.key)">Ajouter le message</button>
+        }
+      }
+    }
+    <label>Modifications · une par ligne<textarea #notes [value]="v.changes?.join('\n') || ''"
+      (change)="v.changes = notes.value.split('\n').filter(Boolean)"></textarea></label>
+  </details>
+}
+<datalist id="field-types">@for (kind of ['string','integer','number','boolean','object','array','date']; track kind) {
+  <option [value]="kind"></option>
+}</datalist>

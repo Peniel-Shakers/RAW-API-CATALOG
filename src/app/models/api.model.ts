@@ -38,8 +38,9 @@ export interface SoapMessage {
 }
 
 export interface HttpResponse {
-  status: number;
-  description: string;
+  status?: number | null;
+  type?: string;
+  description?: string;
   body?: unknown;
 }
 

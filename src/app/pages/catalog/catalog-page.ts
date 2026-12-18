@@ -1,4 +1,5 @@
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Referential } from '../referential/referential';
+import { Component, computed, effect, untracked, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { CatalogDetails } from '../../details/catalog-details';
 import { BankingApi, ConsumerProfile } from '../../models/api.model';
 import { ApiCatalogService } from '../../services/api-catalog.service';
@@ -7,7 +8,7 @@ import { Pagination, pageSize } from '../../shared/pagination';
 import { collator, searchable } from '../../shared/search';
 import { ConsumerDirectory } from '../consumers/consumer-directory';
 
-type Section = 'catalog' | 'consumers' | 'favorites';
+type Section = 'catalog' | 'consumers' | 'favorites' | 'referential';
 type ApiFilter = 'all' | 'used' | 'unused';
 
 const consumerStorageKey = 'rawbank.catalog.consumerFavorites';
@@ -15,7 +16,7 @@ const storageKey = 'rawbank.catalog.favorites';
 
 @Component({
   selector: 'app-catalog-page',
-  imports: [Pagination, ConsumerDirectory, ConsumerLogo, CatalogDetails],
+  imports: [Referential, Pagination, ConsumerDirectory, ConsumerLogo, CatalogDetails],
   templateUrl: './catalog-page.html',
   host: { '(document:keydown)': 'handleShortcut($event)' },
 })
@@ -42,6 +43,7 @@ export class CatalogPage {
     { key: 'catalog', label: 'Catalogue des API', icon: 'grid' },
     { key: 'consumers', label: 'Consommateurs', icon: 'apps' },
     { key: 'favorites', label: 'Favoris', icon: 'bookmark' },
+    { key: 'referential', label: 'Référentiel', icon: 'settings' },
   ] as const;
 
   readonly filters = [
@@ -71,7 +73,8 @@ export class CatalogPage {
   });
   readonly criteria = signal<Record<string, string>>({});
   readonly filterCount = computed(() => Object.values(this.criteria()).filter(Boolean).length);
-  readonly facets = [
+  readonly hasIllicocash = computed(() => this.catalog.consumers.some(c => c.name === 'illicocash'));
+  readonly facets = computed(() => [
     { key: 'category', label: 'Domaine', values: (api: BankingApi) => [api.category] },
     { key: 'consumer', label: 'Consommateur', values: (api: BankingApi) => api.consumers.map(c => c.name) },
     { key: 'type', label: 'Type', values: (api: BankingApi) => [api.type] },
@@ -90,7 +93,7 @@ export class CatalogPage {
   ].map(facet => ({
     ...facet,
     options: [...new Set(this.catalog.allApis.flatMap(facet.values).filter((value): value is string => Boolean(value)))].sort(collator.compare),
-  }));
+  })));
 
   setCriterion(key: string, value: string): void {
     this.criteria.update(filters => ({ ...filters, [key]: value }));
@@ -107,17 +110,17 @@ export class CatalogPage {
         (!environment || version.endpoints.some(endpoint => endpoint.environment === environment))
       )) return false;
     }
-    return this.facets.every(facet =>
+    return this.facets().every(facet =>
       !filters[facet.key] || facet.values(api).includes(filters[facet.key])
     );
   }
 
-  private readonly apiSearch = this.catalog.allApis.map((api) => ({
+  private readonly apiSearch = computed(() => this.catalog.allApis.map((api) => ({
     api,
     text: searchable([api.name, api.description, api.category, api.type,
     ...api.versions.flatMap(v => [v.version, v.method, v.soap?.input?.standard, v.soap?.output?.standard, ...v.endpoints.map(e => e.url)]),
     ...api.consumers.map(({ name }) => name)].join(' ')),
-  }));
+  })));
 
   private readonly searchTerms = computed(() => searchable(this.query()).trim().split(/\s+/).filter(Boolean));
 
@@ -126,7 +129,7 @@ export class CatalogPage {
     const filter = this.filter();
     const favorites = this.favorites();
     const favoritesOnly = this.section() === 'favorites';
-    const matching = this.apiSearch
+    const matching = this.apiSearch()
       .filter(({ api, text }) =>
         this.matchesFilters(api) &&
         (!favoritesOnly || favorites.has(api.name)) &&
@@ -155,6 +158,19 @@ export class CatalogPage {
   readonly pageCount = computed(() => Math.max(1, Math.ceil(this.filteredApis().length / pageSize)));
   readonly pageStart = computed(() => (this.page() - 1) * pageSize);
   readonly entries = computed(() => this.filteredApis().slice(this.pageStart(), this.pageStart() + pageSize));
+
+  constructor() {
+    let previous = this.catalog.published();
+    effect(() => {
+      const next = this.catalog.published();
+      if (next === previous) return;
+      previous = next;
+      untracked(() => {
+        this.page.set(Math.min(this.page(), this.pageCount()));
+        if (this.panel().detail()) this.panel().restoreRoute();
+      });
+    });
+  }
 
   goTo(section: Section): void {
     this.section.set(section);
@@ -218,7 +234,7 @@ export class CatalogPage {
   }
 
   handleShortcut(event: KeyboardEvent): void {
-    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
+    if (this.section() === 'referential' || event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
       this.panel().detail() ||
       (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]'))) {
       return;

@@ -2,11 +2,16 @@
 
 Le portail permet de rechercher les API bancaires, de parcourir les applications consommatrices et d’ouvrir leurs fiches. Les favoris sont enregistrés dans le navigateur.
 
-## Mettre à jour le catalogue
+## Préparer une modification
 
-- Les fiches et leurs associations se trouvent dans [apis.json](src/app/data/apis.json).
-- Les noms d’affichage, descriptions et logos des applications se configurent dans [consumers.json](src/app/data/consumers.json). Utilisez comme clé le nom de l’application tel qu’il apparaît dans le catalogue.
-- Placez les images dans [public/img](public/img) et indiquez leur chemin relatif, par exemple `img/Illicocash-logo.png`. Une application sans logo s’affiche avec ses initiales.
+Le dossier [public/data](public/data) contient les API, les consommateurs, les nomenclatures et le manifeste initial. Le portail les charge à l’ouverture.
+
+1. Dans **Référentiel**, sauvegardez la version publiée depuis **Import / Export**.
+2. Créez, dupliquez ou modifiez les fiches. Enregistrez chaque formulaire pour conserver les changements dans le brouillon de ce navigateur. Si le stockage est indisponible, exportez le brouillon avant de quitter.
+3. Vérifiez les associations et les écarts dans la vue d’ensemble. Corrigez les erreurs bloquantes et examinez les avertissements. Les 20 dernières opérations sont annulables pendant la session.
+4. Téléchargez le ZIP complet. Un export de brouillon sert uniquement à reprendre le travail. Importer un JSON remplace sa collection entière dans le brouillon.
+
+Les noms des API servent aux liens directs. Renommer une API peut invalider des favoris ou des liens partagés. Les logos sont servis depuis [public/img](public/img).
 
 ## Documenter une version
 
@@ -58,6 +63,12 @@ Ajoutez le message complet dans la chaîne `xml` de chaque sens concerné. Les g
 
 ## Publier le catalogue
 
-Exécutez `npm run build`, puis servez le contenu de `dist/rawbank-api-platform/browser` depuis la racine du site. Une modification du catalogue nécessite une nouvelle compilation. Le portail sert à consulter le répertoire. Il n’exécute aucun appel aux API bancaires.
+Pour installer le portail, exécutez `npm ci` puis `npm run build` et servez le contenu de `dist/rawbank-api-platform/browser` à la racine du site. Conservez les données publiées et les images ajoutées lors des futures mises à jour du logiciel.
 
-Exécutez `npm test -- --watch=false` pour vérifier le catalogue, la recherche et les favoris.
+Pour publier sans recompilation, décompressez le ZIP hors du site. Copiez les nouveaux logos dans `img/`, puis `data/apis.json`, `data/consumers.json` et `data/nomenclatures.json`. Remplacez **data/manifest.json en dernier**. Préférez une bascule atomique du dossier complet si possible. Conservez les octets des fichiers, y compris les fins de ligne. Désactivez la mise en cache HTTP de `data/`.
+
+Le portail contrôle le manifeste toutes les 60 secondes et vérifie les empreintes avant de remplacer le catalogue en mémoire. En cas de transfert incomplet, une session ouverte conserve ses données. Une nouvelle session peut devoir réessayer. Pour revenir en arrière, restaurez le ZIP de sauvegarde dans le même ordre.
+
+Le portail ne modifie aucun fichier distant. Limitez les droits de publication sur le serveur et coordonnez les transferts. Vérifiez la version juste avant le transfert, car deux exports concurrents restent possibles. Si la publication a changé, exportez votre brouillon et reportez les changements sur la nouvelle version. N’importez une ancienne sauvegarde complète que pour remplacer les collections actuelles. Tout lecteur autorisé à consulter le site peut lire les JSON. N’y placez aucun secret.
+
+Exécutez `npm test -- --watch=false` pour les contrôles automatisés.

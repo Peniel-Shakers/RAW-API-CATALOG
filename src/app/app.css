@@ -282,3 +282,8 @@
     height: 15px;
   }
 }
+
+.management { margin-top: 30px; }
+@media (max-width: 670px) {
+  .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -2,12 +2,19 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { CatalogPage } from './pages/catalog/catalog-page';
 import { By } from '@angular/platform-browser';
-import data from './data/apis.json';
-import { newestFirst } from './services/api-catalog.service';
+import data from '../../public/data/apis.json';
+import consumers from '../../public/data/consumers.json';
+import nomenclatures from '../../public/data/nomenclatures.json';
+import manifest from '../../public/data/manifest.json';
+import { Repository } from './models/referential.model';
+import { ApiCatalogService, newestFirst } from './services/api-catalog.service';
 
 describe('Catalogue Rawbank', () => {
   beforeEach(() => {
     localStorage.clear();
+    TestBed.inject(ApiCatalogService).published.set({
+      manifest, data: { ...data, consumers, nomenclatures } as Repository,
+    });
   });
 
   it('displays the local catalog immediately', () => {
