@@ -27,9 +27,8 @@
   "environments": [
     "DEV",
     "UAT",
-    "PRÉPROD",
-    "PROD",
-    "PRODUCTION"
+    "PREPROD",
+    "PROD"
   ],
   "category": [
     "Banque digitale",
