@@ -576,3 +576,42 @@
   .api-table .protocol-column { grid-column: 1; grid-row: 2; padding: 0; }
   .api-table .method-column { grid-column: 2; grid-row: 2; text-align: right; }
 }
+
+.catalog-hero {
+  container-type: inline-size;
+  min-height: 0;
+}
+
+.catalog-hero .hero-copy {
+  padding-block: 24px;
+}
+
+.catalog-hero .hero-eyebrow {
+  margin-bottom: 10px;
+}
+
+.catalog-hero h1 {
+  font-size: clamp(2rem, 4.3cqi, 3.2rem);
+}
+
+.catalog-hero p {
+  margin-top: 8px;
+}
+
+.catalog-hero .button-accent {
+  margin-top: 16px;
+}
+
+.catalog-hero .hero-art img {
+  width: min(41%, 170px);
+}
+
+@media (max-width: 670px) {
+  .catalog-hero .hero-art {
+    opacity: .32;
+  }
+
+  .catalog-hero .hero-art img {
+    width: 80%;
+  }
+}
