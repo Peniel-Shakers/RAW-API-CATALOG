@@ -149,6 +149,10 @@ app-referential { display: block; }
   align-items: center;
   gap: 12px;
 }
+.version-picker{
+  margin-bottom: 2%;
+}
+
 .ref .edit-tabs {
   padding: 0 24px;
   gap: 24px;
