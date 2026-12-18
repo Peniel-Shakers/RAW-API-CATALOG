@@ -1,0 +1,66 @@
+{
+  "domains": [
+    "Accès et sécurité",
+    "Cartes",
+    "Chèques",
+    "Clients et conformité",
+    "Commerce international",
+    "Comptes",
+    "Crédits et garanties",
+    "Devises et taux",
+    "Documents",
+    "Notifications",
+    "Paiements",
+    "Prélèvements",
+    "Référentiels",
+    "Services et abonnements",
+    "Virements",
+    "Épargne et dépôts"
+  ],
+  "statuses": [
+    "Active",
+    "Dépréciée",
+    "Suspendue",
+    "En développement"
+  ],
+  "environments": [
+    "DEV",
+    "UAT",
+    "PRÉPROD",
+    "PROD"
+  ],
+  "category": [
+    "Banque digitale",
+    "Entrée en relation",
+    "Mobile Money",
+    "Opérateurs télécoms",
+    "Systèmes métiers"
+  ],
+  "ecosystem": [
+    "Airtel Money",
+    "Customer Onboarding",
+    "Integrated Revenue Management System (IRMS)",
+    "M-PESA",
+    "MNO Portal",
+    "OTOJUSTE",
+    "Orange Money",
+    "Rawbank Online",
+    "S2M® Select System",
+    "iKwook® LOGIREF",
+    "illicocash"
+  ],
+  "integrationType": [
+    "Compte vers portefeuille",
+    "Portefeuille vers compte"
+  ],
+  "partner": [
+    "Airtel Money",
+    "M-PESA",
+    "Orange Money"
+  ],
+  "ownership": [
+    "Interne",
+    "Externe"
+  ],
+  "department": []
+}

@@ -15,10 +15,16 @@ export function newestFirst<T extends { version: string }>(entries: readonly T[]
   );
 }
 
+function protocol(type: string): BankingApi['type'] {
+  if (type === 'REST' || type === 'SOAP') return type;
+  throw new Error('Type d’API inconnu : ' + type);
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApiCatalogService {
   private readonly apis: BankingApi[] = data.apis.map((entry, index) => ({
     ...entry,
+    type: protocol(entry.type),
     id: index + 1,
     versions: newestFirst<ApiVersion>(entry.versions),
     consumers: (entry.consumers as ApiConsumer[]).map((consumer) => ({

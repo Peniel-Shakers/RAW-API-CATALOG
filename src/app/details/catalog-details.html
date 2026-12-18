@@ -27,7 +27,7 @@
           <use href="#i-brackets" />
         </svg></span>
       <h2 id="detail-title" #dialogTitle tabindex="-1">{{ api.name }}</h2>
-      <span class="detail-label">{{ api.category }}</span>
+      <span class="detail-label">{{ api.category }} · <span class="protocol" [class.rest]="api.type === 'REST'">{{ api.type }}</span></span>
       <p>{{ api.description }}</p>
     </div>
     <div class="detail-section">
@@ -36,7 +36,7 @@
         <span class="api-icon"><svg class="icon" aria-hidden="true">
             <use href="#i-link" />
           </svg></span>
-        Historique des URL et paramètres
+        {{ api.type === 'SOAP' ? 'Documentation SOAP et historique des URL' : 'Historique des URL et paramètres' }}
         <svg class="icon" aria-hidden="true">
           <use href="#i-chevron" />
         </svg>
@@ -60,7 +60,7 @@
           </button>
         </header>
         <div class="detail-intro">
-          <span class="detail-label">URL et paramètres</span>
+          <span class="detail-label">Documentation {{ api.type }}</span>
           <h2 id="history-title">{{ api.name }}</h2>
         </div>
         <section class="detail-section" aria-labelledby="url-history">
@@ -68,7 +68,7 @@
           @for (version of api.versions; track version.version) {
           @for (endpoint of version.endpoints; track $index) {
           <div class="url-entry">
-            <strong>{{ version.version }} {{ version.method }} {{ endpoint.environment }}</strong>
+            <strong>{{ version.version }} {{ api.type === 'REST' ? version.method : '' }} {{ endpoint.environment }}</strong>
             <code>{{ endpoint.url || 'URL non renseignée' }}</code>
             @if (endpoint.url) { <app-copy [value]="endpoint.url" /> }
           </div>
@@ -80,34 +80,77 @@
           }
         </section>
         <section class="detail-section" aria-labelledby="request-params">
-          <h3 id="request-params">Paramètres par version</h3>
+          <h3 id="request-params">{{ api.type === 'REST' ? 'Paramètres par version' : 'Messages SOAP par version' }}</h3>
           @for (version of api.versions; track version.version; let latest = $first) {
           <details class="request-version" name="request-versions" [open]="latest">
             <summary>Version {{ version.version }} {{ version.status }} {{ version.releaseDate }}</summary>
             <dl>
-              @if (version.request; as params) {
-              <dt>En-têtes</dt>
-              <dd>@if (params.headers) { <app-json [data]="params.headers" /> } @else { Non renseignés }</dd>
-              @if (params.path) {
-              <dt>Paramètres de chemin</dt>
-              <dd><app-json [data]="params.path" /></dd>
-              }
-              @if (params.query) {
-              <dt>Paramètres de requête</dt>
-              <dd><app-json [data]="params.query" /></dd>
-              }
-              <dt>Corps de la requête</dt>
-              <dd>
-                @if (params.body) { <app-json [data]="params.body" /> }
-                @else { {{ params.body === null ? 'Aucun corps de requête' : 'Non renseigné' }} }
-              </dd>
+              @if (api.type === 'SOAP') {
+                @for (direction of directions; track direction.key) {
+                  @let message = version.soap?.[direction.key];
+                  <dt>{{ direction.title }}</dt>
+                  <dd>
+                    @if (message?.standard) { <p class="standard">{{ message?.standard }}</p> }
+                    @if (message?.xml; as xml) {
+                      <div class="xml-sample">
+                        <app-copy [value]="xml" />
+                        <pre><code>{{ xml }}</code></pre>
+                      </div>
+                    } @else if (!message?.standard) { Non renseigné }
+                  </dd>
+                }
               } @else {
-              <dt>Paramètres</dt>
-              <dd>Non renseignés</dd>
-              }
-              @if (version.responses?.length) {
-              <dt>Réponses</dt>
-              <dd><app-json [data]="version.responses" /></dd>
+                @if (version.request; as params) {
+                  @if (params.fields?.length) {
+                    <dt>Champs de la requête</dt>
+                    <dd class="field-list">
+                      @for (field of params.fields; track $index) {
+                        <div class="field">
+                          <code>{{ field.name }}</code>
+                          <span [class.mandatory]="field.required">{{ field.required ? 'Obligatoire' : 'Facultatif' }}</span>
+                          <small>{{ locations[field.location] || field.location }} · {{ field.type }}</small>
+                          @if (field.description) { <p>{{ field.description }}</p> }
+                        </div>
+                      }
+                    </dd>
+                  }
+                  <dt>En-têtes</dt>
+                  <dd>@if (params.headers) { <app-json [data]="params.headers" /> } @else { Non renseignés }</dd>
+                  @if (params.path) {
+                    <dt>Paramètres de chemin</dt>
+                    <dd><app-json [data]="params.path" /></dd>
+                  }
+                  @if (params.query) {
+                    <dt>Paramètres de requête</dt>
+                    <dd><app-json [data]="params.query" /></dd>
+                  }
+                  <dt>Corps de la requête</dt>
+                  <dd>
+                    @if (params.body === null) { Aucun corps de requête }
+                    @else {
+                      @if (params.bodyRequired !== undefined) {
+                        <p>{{ params.bodyRequired ? 'Obligatoire' : 'Facultatif' }}</p>
+                      }
+                      @if (params.body !== undefined) { <app-json [data]="params.body" /> }
+                      @else if (params.bodyRequired === undefined) { Non renseigné }
+                    }
+                  </dd>
+                } @else {
+                  <dt>Paramètres</dt><dd>Non renseignés</dd>
+                }
+                <dt>Réponses HTTP</dt>
+                <dd>
+                  @for (response of version.responses; track $index) {
+                    <details class="http-response">
+                      <summary><strong [class.success]="response.status < 300">{{ response.status }}</strong> {{ response.description }}</summary>
+                      @if (response.body !== undefined && response.body !== null) {
+                        <app-json [data]="response.body"/>
+                      } @else {
+                        <p>{{ response.body === null ? 'Sans contenu' : 'Corps non renseigné' }}</p>
+                      }
+                    </details>
+                  } @empty { Aucune réponse renseignée. }
+                </dd>
               }
               @if (version.changes?.length) {
               <dt>Modifications</dt>
@@ -116,7 +159,7 @@
             </dl>
           </details>
           } @empty {
-          <p class="detail-empty">Aucun paramètre renseigné.</p>
+          <p class="detail-empty">{{ api.type === 'SOAP' ? 'Aucun message SOAP renseigné.' : 'Aucun paramètre renseigné.' }}</p>
           }
         </section>
       </div>

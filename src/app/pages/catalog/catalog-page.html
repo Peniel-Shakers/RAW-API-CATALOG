@@ -252,6 +252,8 @@
         <thead>
           <tr>
             <th scope="col">API</th>
+            <th scope="col" class="protocol-column">Type</th>
+            <th scope="col" class="method-column">Méthode</th>
             <th scope="col">Description</th>
             <th scope="col">Consommateurs</th>
             <th scope="col"><span class="sr-only">Actions</span></th>
@@ -268,6 +270,12 @@
                 <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
               </button>
             </th>
+            <td class="protocol-column"><span class="protocol" [class.rest]="api.type === 'REST'">{{ api.type }}</span></td>
+            <td class="method-column">
+              @if (api.type === 'REST') {
+                <strong>{{ api.versions[0]?.method || 'À préciser' }}</strong>
+              } @else { <span aria-label="Sans objet">—</span> }
+            </td>
             <td class="api-description">{{ api.description }}</td>
             <td class="api-consumers">
               @if (api.consumers.length) {

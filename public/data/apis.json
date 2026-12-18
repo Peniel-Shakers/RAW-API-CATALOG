@@ -5,6 +5,7 @@
             "description": "Annulation d'une alerte.",
             "consumers": [],
             "category": "Notifications",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -12,6 +13,7 @@
             "description": "Annulation d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -19,6 +21,7 @@
             "description": "Annulation d'un avenant automatique de dépôt à terme.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -26,6 +29,7 @@
             "description": "Levée d'opposition sur une carte.",
             "consumers": [],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -33,6 +37,7 @@
             "description": "Levée d'opposition sur une carte.",
             "consumers": [],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -40,6 +45,7 @@
             "description": "Annulation d'une certification de cheque",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -47,6 +53,7 @@
             "description": "Levée d'une opposition sur chèque.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -54,6 +61,7 @@
             "description": "Annulation d'un lien garantie-engagement.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -61,6 +69,7 @@
             "description": "Annulation d'une adresse d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -68,6 +77,7 @@
             "description": "Annulation d'une adresse email d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -75,6 +85,7 @@
             "description": "Annulation d'une limite d'un groupe de clients.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -82,6 +93,7 @@
             "description": "Annulation d'une limite client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -89,6 +101,7 @@
             "description": "Annulation d'un numéro de téléphone d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -96,6 +109,7 @@
             "description": "Annulation d'une autorisation de prélèvement.",
             "consumers": [],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -103,6 +117,7 @@
             "description": "Levée d'une réservation de fonds.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -110,6 +125,7 @@
             "description": "Annulation de caution.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -117,6 +133,7 @@
             "description": "Annulation de souscription MT940.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -124,6 +141,7 @@
             "description": "Annulation de souscription MT942.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -131,6 +149,7 @@
             "description": "Annulation d'une souscription de produit.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -138,6 +157,7 @@
             "description": "Suppression d'un transfert unitaire differe non encore execute",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -145,6 +165,7 @@
             "description": "Suppression d'un transfert permanent",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -152,6 +173,7 @@
             "description": "Levée d'une opposition client ou compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -159,6 +181,7 @@
             "description": "Tombée anticipée de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -166,6 +189,7 @@
             "description": "Annulation de DAT jour.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -173,6 +197,7 @@
             "description": "Création d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -180,6 +205,7 @@
             "description": "Création de l'adresse liée à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -187,6 +213,7 @@
             "description": "Création de l'adresse email liée à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -194,6 +221,7 @@
             "description": "Création d'une donnée complémentaire liée à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -201,6 +229,7 @@
             "description": "Création d'un numéro de téléphone lié à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -208,6 +237,7 @@
             "description": "Création d'une convention.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -215,6 +245,7 @@
             "description": "Service de création d'alerte.",
             "consumers": [],
             "category": "Notifications",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -222,6 +253,7 @@
             "description": "Création d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -229,6 +261,7 @@
             "description": "Service de tombée anticipée d'un dossier de crédit amortissable",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -236,6 +269,7 @@
             "description": "Validation finale d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -243,6 +277,7 @@
             "description": "Déblocage de fonds d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -250,6 +285,7 @@
             "description": "Validation banque ou client d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -257,6 +293,7 @@
             "description": "Génération automatique d'avenant de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -268,6 +305,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -279,6 +317,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -290,6 +329,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -301,6 +341,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -312,6 +353,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -323,6 +365,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -330,6 +373,7 @@
             "description": "creation d'une certification de cheque",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -337,6 +381,7 @@
             "description": "Création d'une commande de chéquier.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -344,6 +389,7 @@
             "description": "Création d'une opposition sur chèque.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -351,6 +397,7 @@
             "description": "Service de création d'une garantie.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -358,6 +405,7 @@
             "description": "création d'un lien entre garantie et engagement.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -369,6 +417,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -380,6 +429,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -391,6 +441,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -402,6 +453,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -409,6 +461,7 @@
             "description": "Création d'une limite pour un groupe de client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -420,6 +473,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -427,6 +481,7 @@
             "description": "Création d'une limite client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -438,6 +493,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -445,6 +501,7 @@
             "description": "Création d'un actionnaire d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -452,6 +509,7 @@
             "description": "Création d'une autorisation de prélèvement.",
             "consumers": [],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -459,6 +517,7 @@
             "description": "Création d'un document dans le workflow documentaire",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -466,6 +525,7 @@
             "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -473,6 +533,7 @@
             "description": "Création des contrats d'un client dans le cadre des encaissements pour compte de tiers.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -480,6 +541,7 @@
             "description": "Insertion ou mise à jour d'une facture et/ou d'un contrat dans le référentiel.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -487,6 +549,7 @@
             "description": "Création d'un règlement.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -494,6 +557,7 @@
             "description": "Création d'un règlement.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -501,6 +565,7 @@
             "description": "Création d'un règlement.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -508,6 +573,7 @@
             "description": "Création d'un remdoc export en pré-saisie.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -515,6 +581,7 @@
             "description": "Création d'une population de facturation libre.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -522,6 +589,7 @@
             "description": "Création d'une réservation de fonds.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -529,6 +597,7 @@
             "description": "Service de création d'un garant.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -536,6 +605,7 @@
             "description": "Ce service permet la création d'un dossier de Remdoc Import en pré-saisie",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -543,6 +613,7 @@
             "description": "Création d'un credoc import en pré-saisie.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -560,6 +631,7 @@
                 }
             ],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -571,6 +643,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -578,6 +651,7 @@
             "description": "Création de caution.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -585,6 +659,7 @@
             "description": "Création d'une demande de financement IDC.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -592,6 +667,7 @@
             "description": "Création d'un financement crédit amortissable dans une demande d'instruction de crédit.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -599,6 +675,7 @@
             "description": "Création de l'objet (description du projet) d'un financement",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -606,6 +683,7 @@
             "description": "Création de souscription MT940.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -613,6 +691,7 @@
             "description": "Création de souscription MT942.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -620,6 +699,7 @@
             "description": "Création d'une autorisation de découvert.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -627,6 +707,7 @@
             "description": "Programme de création des informations PPE d'un client ou d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -634,6 +715,7 @@
             "description": "Création d'une souscription de produit.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -641,6 +723,7 @@
             "description": "Création d'un dossier de scoring.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -648,6 +731,7 @@
             "description": "Création d'un dossier de scoring.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -665,6 +749,7 @@
                 }
             ],
             "category": "Notifications",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -672,6 +757,7 @@
             "description": "Creation d'un transfert unitaire immediat ou differe",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -679,6 +765,7 @@
             "description": "Validation de la creation d'un transfert unitaire immediat ou differe",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -696,6 +783,7 @@
                 }
             ],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -703,6 +791,7 @@
             "description": "Création d'une demande de carnets de LCN.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -710,6 +799,7 @@
             "description": "Creation d'un transfert permanent",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -717,6 +807,7 @@
             "description": "Création d'une opposition client ou compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -724,6 +815,7 @@
             "description": "Création des avenants pour les dépôts à terme.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -731,6 +823,7 @@
             "description": "Création d'une nomenclature.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -738,6 +831,7 @@
             "description": "Création d'un DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -782,6 +876,7 @@
                 }
             ],
             "category": "Virements",
+            "type": "REST",
             "versions": [
                 {
                     "version": "v3",
@@ -806,9 +901,84 @@
                             "amount": 25000,
                             "currency": "CDF",
                             "reference": "VIR-DEMO-42"
-                        }
+                        },
+                        "bodyRequired": true,
+                        "fields": [
+                            {
+                                "location": "headers",
+                                "name": "Accept",
+                                "type": "string",
+                                "required": false
+                            },
+                            {
+                                "location": "headers",
+                                "name": "Content-Type",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "headers",
+                                "name": "Idempotency-Key",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "source",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "destination",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "amount",
+                                "type": "number",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "currency",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "reference",
+                                "type": "string",
+                                "required": false
+                            }
+                        ]
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "status": 200,
+                            "description": "Virement enregistré",
+                            "body": {
+                                "transferId": "VIR-DEMO-42",
+                                "status": "ACCEPTED"
+                            }
+                        },
+                        {
+                            "status": 400,
+                            "description": "Requête invalide",
+                            "body": {
+                                "code": "INVALID_REQUEST",
+                                "message": "Montant invalide"
+                            }
+                        },
+                        {
+                            "status": 404,
+                            "description": "Compte introuvable",
+                            "body": {
+                                "code": "ACCOUNT_NOT_FOUND"
+                            }
+                        }
+                    ],
                     "changes": []
                 },
                 {
@@ -833,9 +1003,78 @@
                             "amount": 25000,
                             "currency": "CDF",
                             "reference": "VIR-DEMO-42"
-                        }
+                        },
+                        "bodyRequired": true,
+                        "fields": [
+                            {
+                                "location": "headers",
+                                "name": "Accept",
+                                "type": "string",
+                                "required": false
+                            },
+                            {
+                                "location": "headers",
+                                "name": "Content-Type",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "source",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "destination",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "amount",
+                                "type": "number",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "currency",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "reference",
+                                "type": "string",
+                                "required": false
+                            }
+                        ]
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "status": 200,
+                            "description": "Virement enregistré",
+                            "body": {
+                                "transferId": "VIR-DEMO-42",
+                                "status": "ACCEPTED"
+                            }
+                        },
+                        {
+                            "status": 400,
+                            "description": "Requête invalide",
+                            "body": {
+                                "code": "INVALID_REQUEST",
+                                "message": "Montant invalide"
+                            }
+                        },
+                        {
+                            "status": 404,
+                            "description": "Compte introuvable",
+                            "body": {
+                                "code": "ACCOUNT_NOT_FOUND"
+                            }
+                        }
+                    ],
                     "changes": []
                 },
                 {
@@ -859,9 +1098,72 @@
                             "destination": "DEMO-002",
                             "amount": 25000,
                             "currency": "CDF"
-                        }
+                        },
+                        "bodyRequired": true,
+                        "fields": [
+                            {
+                                "location": "headers",
+                                "name": "Accept",
+                                "type": "string",
+                                "required": false
+                            },
+                            {
+                                "location": "headers",
+                                "name": "Content-Type",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "source",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "destination",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "amount",
+                                "type": "number",
+                                "required": true
+                            },
+                            {
+                                "location": "body",
+                                "name": "currency",
+                                "type": "string",
+                                "required": true
+                            }
+                        ]
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "status": 200,
+                            "description": "Virement enregistré",
+                            "body": {
+                                "transferId": "VIR-DEMO-42",
+                                "status": "ACCEPTED"
+                            }
+                        },
+                        {
+                            "status": 400,
+                            "description": "Requête invalide",
+                            "body": {
+                                "code": "INVALID_REQUEST",
+                                "message": "Montant invalide"
+                            }
+                        },
+                        {
+                            "status": 404,
+                            "description": "Compte introuvable",
+                            "body": {
+                                "code": "ACCOUNT_NOT_FOUND"
+                            }
+                        }
+                    ],
                     "changes": []
                 }
             ]
@@ -881,6 +1183,7 @@
                 }
             ],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -888,6 +1191,7 @@
             "description": "Service de récupération du détail des adresses.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -895,6 +1199,7 @@
             "description": "Détail des soldes et cumuls d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -902,6 +1207,7 @@
             "description": "Liste des contactes du compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -909,6 +1215,7 @@
             "description": "Restitution de la convention d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -956,6 +1263,7 @@
                 }
             ],
             "category": "Comptes",
+            "type": "REST",
             "versions": [
                 {
                     "version": "v3",
@@ -979,9 +1287,59 @@
                         "query": {
                             "includeBalance": true,
                             "currency": "CDF"
-                        }
+                        },
+                        "fields": [
+                            {
+                                "location": "headers",
+                                "name": "Accept",
+                                "type": "string",
+                                "required": false
+                            },
+                            {
+                                "location": "path",
+                                "name": "accountId",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "query",
+                                "name": "includeBalance",
+                                "type": "boolean",
+                                "required": false
+                            },
+                            {
+                                "location": "query",
+                                "name": "currency",
+                                "type": "string",
+                                "required": false
+                            }
+                        ]
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "status": 200,
+                            "description": "Compte trouvé",
+                            "body": {
+                                "accountId": "DEMO-001",
+                                "currency": "CDF"
+                            }
+                        },
+                        {
+                            "status": 400,
+                            "description": "Requête invalide",
+                            "body": {
+                                "code": "INVALID_REQUEST",
+                                "message": "Identifiant invalide"
+                            }
+                        },
+                        {
+                            "status": 404,
+                            "description": "Compte introuvable",
+                            "body": {
+                                "code": "ACCOUNT_NOT_FOUND"
+                            }
+                        }
+                    ],
                     "changes": []
                 },
                 {
@@ -1005,9 +1363,53 @@
                         },
                         "query": {
                             "includeBalance": true
-                        }
+                        },
+                        "fields": [
+                            {
+                                "location": "headers",
+                                "name": "Accept",
+                                "type": "string",
+                                "required": false
+                            },
+                            {
+                                "location": "path",
+                                "name": "accountId",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "location": "query",
+                                "name": "includeBalance",
+                                "type": "boolean",
+                                "required": false
+                            }
+                        ]
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "status": 200,
+                            "description": "Compte trouvé",
+                            "body": {
+                                "accountId": "DEMO-001",
+                                "currency": "CDF"
+                            }
+                        },
+                        {
+                            "status": 400,
+                            "description": "Requête invalide",
+                            "body": {
+                                "code": "INVALID_REQUEST",
+                                "message": "Identifiant invalide"
+                            }
+                        },
+                        {
+                            "status": 404,
+                            "description": "Compte introuvable",
+                            "body": {
+                                "code": "ACCOUNT_NOT_FOUND"
+                            }
+                        }
+                    ],
                     "changes": []
                 },
                 {
@@ -1028,9 +1430,47 @@
                         "body": null,
                         "path": {
                             "accountId": "DEMO-001"
-                        }
+                        },
+                        "fields": [
+                            {
+                                "location": "headers",
+                                "name": "Accept",
+                                "type": "string",
+                                "required": false
+                            },
+                            {
+                                "location": "path",
+                                "name": "accountId",
+                                "type": "string",
+                                "required": true
+                            }
+                        ]
                     },
-                    "responses": [],
+                    "responses": [
+                        {
+                            "status": 200,
+                            "description": "Compte trouvé",
+                            "body": {
+                                "accountId": "DEMO-001",
+                                "currency": "CDF"
+                            }
+                        },
+                        {
+                            "status": 400,
+                            "description": "Requête invalide",
+                            "body": {
+                                "code": "INVALID_REQUEST",
+                                "message": "Identifiant invalide"
+                            }
+                        },
+                        {
+                            "status": 404,
+                            "description": "Compte introuvable",
+                            "body": {
+                                "code": "ACCOUNT_NOT_FOUND"
+                            }
+                        }
+                    ],
                     "changes": []
                 }
             ]
@@ -1040,6 +1480,7 @@
             "description": "Service de récupération des adresses emails.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1047,6 +1488,7 @@
             "description": "Liste des attributs libres d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1054,6 +1496,7 @@
             "description": "Liste des mouvements de l'historique d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1071,6 +1514,7 @@
                 }
             ],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1085,6 +1529,7 @@
                 }
             ],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1092,6 +1537,7 @@
             "description": "Liste des alertes.",
             "consumers": [],
             "category": "Notifications",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1099,6 +1545,7 @@
             "description": "Détail d'un crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1106,6 +1553,7 @@
             "description": "Détail des conditions financières applicables à un dossier de crédit.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1113,6 +1561,7 @@
             "description": "Liste des échéances d'un crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1120,6 +1569,7 @@
             "description": "Simulation d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1127,6 +1577,7 @@
             "description": "Détail des conditions d'assurances applicables à un dossier de crédit.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1134,6 +1585,7 @@
             "description": "Liste des crédits amortissables.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1141,6 +1593,7 @@
             "description": "Authentification d'une application externe.",
             "consumers": [],
             "category": "Accès et sécurité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1158,6 +1611,7 @@
                 }
             ],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1175,6 +1629,7 @@
                 }
             ],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1182,6 +1637,7 @@
             "description": "Liste des API disponibles.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1189,6 +1645,7 @@
             "description": "Détail de l'adresse d'une banque.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1196,6 +1653,7 @@
             "description": "Detail d'une banque.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1210,6 +1668,7 @@
                 }
             ],
             "category": "Devises et taux",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1224,6 +1683,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1231,6 +1691,7 @@
             "description": "Détail d'un effet de change.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1238,6 +1699,7 @@
             "description": "Liste des effets.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1245,6 +1707,7 @@
             "description": "Détail d'un effet de change reçu d'autres banques.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1252,6 +1715,7 @@
             "description": "Liste des effets autres banques.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1259,6 +1723,7 @@
             "description": "Liste des marques.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1266,6 +1731,7 @@
             "description": "Liste des informations d'une carte, de son compte principal et du client porteur dont une modification est à notifier.",
             "consumers": [],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1286,6 +1752,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1306,6 +1773,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1326,6 +1794,7 @@
                 }
             ],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1333,6 +1802,7 @@
             "description": "Liste des demandes de chéquiers.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1340,6 +1810,7 @@
             "description": "Détail d'un bon de caisse.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1347,6 +1818,7 @@
             "description": "Liste des bons de caisse.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1354,6 +1826,7 @@
             "description": "Détail d'une simulation de bon de caisse.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1361,6 +1834,7 @@
             "description": "Simulation de création d'un lien garantie-engagement",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1368,6 +1842,7 @@
             "description": "Consultation d'une garantie.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1375,6 +1850,7 @@
             "description": "Liste des garanties.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1382,6 +1858,7 @@
             "description": "Recherche d'une condition applicable.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1426,6 +1903,7 @@
                 }
             ],
             "category": "Devises et taux",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1433,6 +1911,7 @@
             "description": "Profil actif d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1440,6 +1919,7 @@
             "description": "Détail de l'adresse d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1447,6 +1927,7 @@
             "description": "Liste des adresses d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1454,6 +1935,7 @@
             "description": "Détail des patrimoines d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1461,6 +1943,7 @@
             "description": "Détail des informations budgétaires d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1468,6 +1951,7 @@
             "description": "Liste du (ou des) enfant(s) d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1475,6 +1959,7 @@
             "description": "Liste des contacts d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1489,6 +1974,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1496,6 +1982,7 @@
             "description": "Liste des documents d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1503,6 +1990,7 @@
             "description": "Liste des produits crédits éligibles pour un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1517,6 +2005,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1524,6 +2013,7 @@
             "description": "Liste des dossiers d'image globale.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1531,6 +2021,7 @@
             "description": "Liste des données financières d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1538,6 +2029,7 @@
             "description": "Détail des attributs libres d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1545,6 +2037,7 @@
             "description": "Liste de groupes clients.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1552,6 +2045,7 @@
             "description": "Liste des opérations internationales d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1569,6 +2063,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1576,6 +2071,7 @@
             "description": "Détail des dirigeants d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1583,6 +2079,7 @@
             "description": "Liste des clients.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1597,6 +2094,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1604,6 +2102,7 @@
             "description": "Liste des emplois et revenus d'un client particulier.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1611,6 +2110,7 @@
             "description": "Liste des comptes pour lesquels le client dispose d'une procuration.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1618,6 +2118,7 @@
             "description": "Liste des relations d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1625,6 +2126,7 @@
             "description": "Détail des actionnaires d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1632,6 +2134,7 @@
             "description": "Détail des frais de mise en place d'une autorisation de prélèvement.",
             "consumers": [],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1639,6 +2142,7 @@
             "description": "Liste des autorisations de prélèvement.",
             "consumers": [],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1646,6 +2150,7 @@
             "description": "Service d'échange avec logiciel tiers",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1653,6 +2158,7 @@
             "description": "Service d'échange avec logiciel tiers",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1660,6 +2166,7 @@
             "description": "Liste des documents.",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1667,6 +2174,7 @@
             "description": "Liste des modules et natures de documents GED",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1674,6 +2182,7 @@
             "description": "Récupération d'une liste de notifications de documents.",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1681,6 +2190,7 @@
             "description": "Liste des demandes de documents GED.",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1688,6 +2198,7 @@
             "description": "Liste des crédits documentaires (CREDOC).",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1695,6 +2206,7 @@
             "description": "Liste des remises documentaires (REMDOC).",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1702,6 +2214,7 @@
             "description": "Recherche du détail des virements.",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1709,6 +2222,7 @@
             "description": "Détail des frais applicables à un virement.",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1716,6 +2230,7 @@
             "description": "Liste des virements domestiques.",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1723,6 +2238,7 @@
             "description": "Liste des virements domestiques.",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1730,6 +2246,7 @@
             "description": "Liste des contrats.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1737,6 +2254,7 @@
             "description": "Liste des contrats.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1751,6 +2269,7 @@
                 }
             ],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1765,6 +2284,7 @@
                 }
             ],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1779,6 +2299,7 @@
                 }
             ],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1786,6 +2307,7 @@
             "description": "Liste des factures.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1793,6 +2315,7 @@
             "description": "Détail d'un paiement.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1800,6 +2323,7 @@
             "description": "Détail d'un paiement.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1817,6 +2341,7 @@
                 }
             ],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1834,6 +2359,7 @@
                 }
             ],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1851,6 +2377,7 @@
                 }
             ],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1858,6 +2385,7 @@
             "description": "Détail d'un fournisseur de services.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1865,6 +2393,7 @@
             "description": "Détail d'un fournisseur de services.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1872,6 +2401,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1879,6 +2409,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1886,6 +2417,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1893,6 +2425,7 @@
             "description": "Liste des fournisseurs de services.",
             "consumers": [],
             "category": "Paiements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1900,6 +2433,7 @@
             "description": "Détail d'un employeur.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1907,6 +2441,7 @@
             "description": "Liste des employeurs.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1914,6 +2449,7 @@
             "description": "Liste des taux de change.",
             "consumers": [],
             "category": "Devises et taux",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1921,6 +2457,7 @@
             "description": "Liste des réservations de fonds.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1928,6 +2465,7 @@
             "description": "Liste des réservations de fonds.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1935,6 +2473,7 @@
             "description": "Liste des limites et plafonds.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1942,6 +2481,7 @@
             "description": "Détail des autorisations plafonnées et limites d'un client.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1949,6 +2489,7 @@
             "description": "Liste des garants.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1956,6 +2497,7 @@
             "description": "Liste des garants.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1963,6 +2505,7 @@
             "description": "Validation et détail des information d'un IBAN.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1970,6 +2513,7 @@
             "description": "recherche du détail des virements.",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1977,6 +2521,7 @@
             "description": "Recherche d'une liste de virements internationaux.",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1984,6 +2529,7 @@
             "description": "Liste des mouvements du jour d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -1995,6 +2541,7 @@
                 }
             ],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2002,6 +2549,7 @@
             "description": "Liste des cautions.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2016,6 +2564,7 @@
                 }
             ],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2023,6 +2572,7 @@
             "description": "Ce service permet de retourner un dossier de CREDOC Export ou Import.",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2030,6 +2580,7 @@
             "description": "Liste des nivellements.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2037,6 +2588,7 @@
             "description": "Liste des limites d'un client ou d'un groupe de clients.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2051,6 +2603,7 @@
                 }
             ],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2058,6 +2611,7 @@
             "description": "Liste des limites de marché d'un client.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2065,6 +2619,7 @@
             "description": "Détail d'une autorisation de découvert.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2072,6 +2627,7 @@
             "description": "Liste des autorisations de découvert.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2079,6 +2635,7 @@
             "description": "Restitution des informations des Personnes Politiquement Exposée",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2086,6 +2643,7 @@
             "description": "Restitution de la convention de vente d'un package.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2093,6 +2651,7 @@
             "description": "Détail d'une tarification.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2100,6 +2659,7 @@
             "description": "Restitution de la convention de vente d'un produit.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2107,6 +2667,7 @@
             "description": "Liste des produits et packages souscrits.",
             "consumers": [],
             "category": "Services et abonnements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2114,6 +2675,7 @@
             "description": "Liste des chèques en recouvrement.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2121,6 +2683,7 @@
             "description": "Liste des crédits revolving.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2128,6 +2691,7 @@
             "description": "Détail des données externes d'un modèle de score.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2135,6 +2699,7 @@
             "description": "Détail des données externes d'un modèle de score.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2142,6 +2707,7 @@
             "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2149,6 +2715,7 @@
             "description": "Liste des demandes de carnets de lettres de change normalisées (LCN).",
             "consumers": [],
             "category": "Commerce international",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2156,6 +2723,7 @@
             "description": "Liste des oppositions.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2163,6 +2731,7 @@
             "description": "Liste des chèques en opposition.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2170,6 +2739,7 @@
             "description": "Liste des chèques en stock.",
             "consumers": [],
             "category": "Chèques",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2177,6 +2747,7 @@
             "description": "Détail des avenants de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2184,6 +2755,7 @@
             "description": "Détail des conditions de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2191,6 +2763,7 @@
             "description": "Restitution d'un contrat de dépôt à terme.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2198,6 +2771,7 @@
             "description": "Détail d'un DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2205,6 +2779,7 @@
             "description": "Détail des attributs libres de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2212,6 +2787,7 @@
             "description": "Détail des générations d'avenants de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2219,6 +2795,7 @@
             "description": "Liste des taux d'intérêts progressifs de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2233,6 +2810,7 @@
                 }
             ],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2240,6 +2818,7 @@
             "description": "Simulation d'un DAT",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2247,6 +2826,7 @@
             "description": "Simulation d'un DAT",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2254,6 +2834,7 @@
             "description": "Détail d'une nomenclature.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2261,6 +2842,7 @@
             "description": "Liste des clés de nomenclatures.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2268,6 +2850,7 @@
             "description": "Liste des cles de nomenclatures.",
             "consumers": [],
             "category": "Référentiels",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2275,6 +2858,7 @@
             "description": "Détail d'une adresse d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2282,6 +2866,7 @@
             "description": "Détail d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2289,6 +2874,7 @@
             "description": "Liste des adresses email d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2296,6 +2882,7 @@
             "description": "Détail des attributs libre d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2303,6 +2890,7 @@
             "description": "Liste des tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2310,6 +2898,7 @@
             "description": "Liste des numéros de téléphone d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2317,6 +2906,7 @@
             "description": "Liste des types de DAT.",
             "consumers": [],
             "category": "Épargne et dépôts",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2324,6 +2914,7 @@
             "description": "Vérification des habilitations utilisateur.",
             "consumers": [],
             "category": "Accès et sécurité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2331,6 +2922,7 @@
             "description": "Modification du mot de passe d'une application externe.",
             "consumers": [],
             "category": "Accès et sécurité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2338,6 +2930,7 @@
             "description": "Modification d'un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2345,6 +2938,7 @@
             "description": "Modification d'une adresse liée à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2352,6 +2946,7 @@
             "description": "Modification des contacts liés à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2359,6 +2954,7 @@
             "description": "Modification d'une adresse email liée à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2366,6 +2962,7 @@
             "description": "Modification d'une donnée complémentaire liée à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2373,6 +2970,7 @@
             "description": "Modification d'un numéro de téléphone lié à un compte.",
             "consumers": [],
             "category": "Comptes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2380,6 +2978,7 @@
             "description": "Modification d'un dossier de crédit amortissable.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2387,6 +2986,7 @@
             "description": "Modification d'une carte.",
             "consumers": [],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2394,6 +2994,7 @@
             "description": "Modification d'une carte.",
             "consumers": [],
             "category": "Cartes",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2401,6 +3002,7 @@
             "description": "Modification d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2408,6 +3010,7 @@
             "description": "Modification d'une adresse d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2415,6 +3018,7 @@
             "description": "Modification du patrimoine d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2422,6 +3026,7 @@
             "description": "Modification du budget d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2429,6 +3034,7 @@
             "description": "Modification des enfants d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2436,6 +3042,7 @@
             "description": "Modification des contacts d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2443,6 +3050,7 @@
             "description": "Modification des documents d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2450,6 +3058,7 @@
             "description": "Modification d'une adresse email d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2457,6 +3066,7 @@
             "description": "Modification des données financières d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2464,6 +3074,7 @@
             "description": "Modification d'une donnée complémentaire d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2471,6 +3082,7 @@
             "description": "Modification de la limite d'un groupe de clients.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2478,6 +3090,7 @@
             "description": "Modification d'une pièce d'identité d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2485,6 +3098,7 @@
             "description": "Modification des opérations à l'étranger d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2492,6 +3106,7 @@
             "description": "Modification des comptes joints d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2499,6 +3114,7 @@
             "description": "Modification des dirigeants d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2506,6 +3122,7 @@
             "description": "Modification des limites clients.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2513,6 +3130,7 @@
             "description": "Modification d'un numéro de téléphone d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2520,6 +3138,7 @@
             "description": "Modification des Professions et revenus d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2527,6 +3146,7 @@
             "description": "Modification du profil d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2534,6 +3154,7 @@
             "description": "Modification d'un actionnaire d'un client.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2541,6 +3162,7 @@
             "description": "Levée d'une notification de document.",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2548,6 +3170,7 @@
             "description": "Mise à jour de l'index d'un document.",
             "consumers": [],
             "category": "Documents",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2555,6 +3178,7 @@
             "description": "Ce service permet de modifier la situation du dossier KYC.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2562,6 +3186,7 @@
             "description": "Programme de modification des informations PPE d'un client ou d'un tiers.",
             "consumers": [],
             "category": "Clients et conformité",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2569,6 +3194,7 @@
             "description": "Modification d'un crédit revolving.",
             "consumers": [],
             "category": "Crédits et garanties",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2576,6 +3202,7 @@
             "description": "Modification d'un transfert unitaire differe non encore eecute",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2583,6 +3210,7 @@
             "description": "Modification d'un transfert permanent",
             "consumers": [],
             "category": "Virements",
+            "type": "SOAP",
             "versions": []
         },
         {
@@ -2590,6 +3218,7 @@
             "description": "Suspension d'une autorisation de prélèvement.",
             "consumers": [],
             "category": "Prélèvements",
+            "type": "SOAP",
             "versions": []
         }
     ]

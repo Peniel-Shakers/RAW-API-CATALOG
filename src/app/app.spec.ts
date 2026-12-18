@@ -33,6 +33,7 @@ describe('Catalogue Rawbank', () => {
     const page = fixture.nativeElement as HTMLElement;
     const api = {
       ...app.catalog.allApis[0],
+      type: 'REST' as const,
       versions: [{
         version: 'v1', method: 'GET', endpoints: [{ url: '/v1/items' }],
         request: { headers: { Accept: 'application/json' } },
@@ -50,6 +51,29 @@ describe('Catalogue Rawbank', () => {
     fixture.detectChanges();
     expect(page.querySelectorAll('.history-dialog .detail-empty')).toHaveLength(2);
     expect(page.querySelector('.url-entry, .request-version')).toBeNull();
+  });
+
+  it('renders ISO references and XML independently as inert text', () => {
+    const fixture = TestBed.createComponent(CatalogPage);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const xml = '<Envelope><Body><Result>Accepté</Result></Body></Envelope>';
+    fixture.componentInstance.panel().details.set([{ api: {
+      ...fixture.componentInstance.catalog.allApis[0],
+      type: 'SOAP',
+      versions: [{
+        version: 'v1', endpoints: [],
+        soap: {
+          input: { standard: 'ISO 20022 · pain.001' },
+          output: { standard: 'ISO 20022 · pain.002', xml },
+        },
+      }],
+    } }]);
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.standard')).toHaveLength(2);
+    expect(page.querySelector('.xml-sample code')?.textContent).toBe(xml);
+    expect(page.querySelector('.xml-sample envelope')).toBeNull();
+    expect(page.querySelector('.request-version')?.textContent).not.toContain('Réponses HTTP');
   });
 
   it('matches French descriptions without accents and combines search and usage filters', () => {

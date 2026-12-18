@@ -686,3 +686,14 @@ app-json app-copy {
 app-pagination {
   display: block;
 }
+
+.protocol {
+  display: inline-block;
+  background: #eeedf7;
+  color: #524387;
+  padding: 4px 8px;
+  font-size: .73rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.protocol.rest { background: #eaf4ef; color: #226348; }

@@ -17,6 +17,14 @@ type Detail = { api: BankingApi } | { consumer: ConsumerProfile };
   host: { '(window:popstate)': 'restoreRoute()' },
 })
 export class CatalogDetails implements OnDestroy {
+  readonly directions = [
+    { key: 'input', title: 'Message d’entrée' },
+    { key: 'output', title: 'Message de sortie' },
+  ] as const;
+  readonly locations: Record<string, string> = {
+    headers: 'En-tête', path: 'Chemin', query: 'Requête', body: 'Corps',
+  };
+
   readonly favorites = input.required<Set<string>>();
   readonly consumerFavorites = input.required<Set<string>>();
   readonly bookmark = output<BankingApi | ConsumerProfile>();

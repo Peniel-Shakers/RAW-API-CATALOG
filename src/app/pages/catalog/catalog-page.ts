@@ -74,7 +74,9 @@ export class CatalogPage {
   readonly facets = [
     { key: 'category', label: 'Domaine', values: (api: BankingApi) => [api.category] },
     { key: 'consumer', label: 'Consommateur', values: (api: BankingApi) => api.consumers.map(c => c.name) },
-    { key: 'method', label: 'Méthode', values: (api: BankingApi) => api.versions.map(v => v.method) },
+    { key: 'type', label: 'Type', values: (api: BankingApi) => [api.type] },
+    { key: 'method', label: 'Méthode REST', values: (api: BankingApi) =>
+      api.type === 'REST' ? api.versions.map(v => v.method) : [] },
     {
       key: 'environment', label: 'Environnement', values: (api: BankingApi) =>
         api.versions.flatMap(v => v.endpoints.map(e => e.environment))
@@ -82,7 +84,8 @@ export class CatalogPage {
     { key: 'status', label: 'Statut de version', values: (api: BankingApi) => api.versions.map(v => v.status) },
     {
       key: 'documentation', label: 'Documentation', values: (api: BankingApi) =>
-        [api.versions.some(v => v.request || v.endpoints.some(e => e.url)) ? 'Disponible' : 'À renseigner']
+        [api.versions.some(v => v.request || v.responses?.length || v.soap?.input?.standard || v.soap?.input?.xml ||
+          v.soap?.output?.standard || v.soap?.output?.xml || v.endpoints.some(e => e.url)) ? 'Disponible' : 'À renseigner']
     },
   ].map(facet => ({
     ...facet,
@@ -111,8 +114,8 @@ export class CatalogPage {
 
   private readonly apiSearch = this.catalog.allApis.map((api) => ({
     api,
-    text: searchable([api.name, api.description, api.category,
-    ...api.versions.flatMap(v => [v.version, v.method, ...v.endpoints.map(e => e.url)]),
+    text: searchable([api.name, api.description, api.category, api.type,
+    ...api.versions.flatMap(v => [v.version, v.method, v.soap?.input?.standard, v.soap?.output?.standard, ...v.endpoints.map(e => e.url)]),
     ...api.consumers.map(({ name }) => name)].join(' ')),
   }));
 

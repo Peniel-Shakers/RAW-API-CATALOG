@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "files": {
+    "apis": "2ab6b0e075e8bf95e816117a56b4da3a43584448d3c93e3c1ee0c4a94f424515",
+    "consumers": "f0542d4b039c9ee5b0e7e3f3d6ee42fc1e3c4a73adec09e43fb27671ff52c561",
+    "nomenclatures": "4a7fa60d69ccf6c0e417608fa2b941070862b20bd3e98bdfb47b050781c52da7"
+  },
+  "statistics": {
+    "apis": 290,
+    "consumers": 15,
+    "associations": 120
+  }
+}

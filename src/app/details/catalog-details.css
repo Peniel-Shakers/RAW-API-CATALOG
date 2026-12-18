@@ -369,3 +369,32 @@
 .client-profile .targets .detail-row {
   font-size: .83rem;
 }
+
+.field-list, .http-response {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  padding: 10px 12px;
+}
+.field + .field { border-top: 1px solid var(--line); }
+.field code { color: var(--ink); font-weight: 600; }
+.field span { font-size: .76rem; }
+.field small, .field p { grid-column: 1 / -1; }
+.mandatory, .standard { color: var(--gold-deep); font-weight: 600; }
+.http-response { margin-top: 8px; }
+.request-version[open] .http-response summary { background: #faf9f6; color: var(--ink); }
+.http-response strong { color: #963626; margin-right: 6px; }
+.http-response .success { color: #226348; }
+.http-response p { padding: 10px; }
+.http-response app-json, .xml-sample { display: block; padding: 8px; }
+.http-response app-json app-copy, .xml-sample app-copy {
+  display: block;
+  position: static;
+  text-align: right;
+  margin-bottom: 6px;
+}
