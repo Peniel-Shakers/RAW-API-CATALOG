@@ -1,3 +1,4 @@
+import { FrenchPipe } from '../../shared/french';
 import { isoDate } from '../../models/referential.model';
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { lists, Repository } from '../../models/referential.model';
 
 @Component({
   selector: 'app-consumer-editor',
-  imports: [FormsModule],
+  imports: [FrenchPipe, FormsModule],
   template: `
     @let client = profile();
     <section [hidden]="page() !== 0">
@@ -26,7 +27,7 @@ import { lists, Repository } from '../../models/referential.model';
       <label class="wide">Nom de l’application *<input required [(ngModel)]="client.name"></label>
       <label class="wide">Description<textarea rows="3" [(ngModel)]="client.description"></textarea></label>
       <label>Statut<select [ngModel]="client.status ?? null" (ngModelChange)="client.status = $event"><option [ngValue]="null">Non renseigné</option>
-        @for (value of options().statuses; track value) { <option>{{ value }}</option> }
+        @for (value of options().statuses; track value) { <option [ngValue]="value">{{ value | fr:'status' }}</option> }
       </select></label>
       <label>Dernière mise à jour<input type="date" [ngModel]="isoDate(client.lastUpdate)" (ngModelChange)="client.lastUpdate = $event"></label>
     </div>
@@ -37,7 +38,7 @@ import { lists, Repository } from '../../models/referential.model';
       @for (field of fields; track field) {
         <label>{{ lists[field] }}
           <select [ngModel]="client[field] ?? null" (ngModelChange)="client[field] = $event"><option [ngValue]="null">Non renseigné</option>
-            @for (value of options()[field]; track value) { <option>{{ value }}</option> }
+            @for (value of options()[field]; track value) { <option [ngValue]="value">{{ value | fr:field }}</option> }
           </select>
         </label>
       }
@@ -47,7 +48,7 @@ import { lists, Repository } from '../../models/referential.model';
       @if (client.contacts; as contacts) {
         <label>Contact métier<input [(ngModel)]="contacts.business"></label>
         <label>Contact technique<input [(ngModel)]="contacts.technical"></label>
-        <label>Support<input [(ngModel)]="contacts.support"></label>
+        <label>Assistance<input [(ngModel)]="contacts.support"></label>
       }
     </div>
     </section>

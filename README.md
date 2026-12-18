@@ -63,6 +63,8 @@ Ajoutez le message complet dans la chaîne `xml` de chaque sens concerné. Les g
 
 ## Publier le catalogue
 
+En cas de modification manuelle dans `public/data`, exécutez `npm run data:sync` pour recalculer les empreintes et les compteurs, puis `npm test -- --watch=false` pour valider les données. La version augmente uniquement si le manifeste doit changer. La commande `npm run data:check` vérifie les empreintes sans modifier les fichiers. Elle s’exécute aussi avant les tests et la compilation. Les exports du portail incluent déjà leur manifeste.
+
 Pour installer le portail, exécutez `npm ci` puis `npm run build` et servez le contenu de `dist/rawbank-api-platform/browser` à la racine du site. Conservez les données publiées et les images ajoutées lors des futures mises à jour du logiciel.
 
 Pour publier sans recompilation, décompressez le ZIP hors du site. Copiez les nouveaux logos dans `img/`, puis `data/apis.json`, `data/consumers.json` et `data/nomenclatures.json`. Remplacez **data/manifest.json en dernier**. Préférez une bascule atomique du dossier complet si possible. Conservez les octets des fichiers, y compris les fins de ligne. Désactivez la mise en cache HTTP de `data/`.

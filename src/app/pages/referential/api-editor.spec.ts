@@ -17,7 +17,7 @@ describe('Éditeur de versions', () => {
 
   it('duplique la documentation sans reprendre la publication ni modifier la source', () => {
     const original = {
-      version: 'v1', endpoints: [], status: 'ACTIF', releaseDate: '2026-01-01',
+      version: 'v1', endpoints: [], status: 'ACTIVE', releaseDate: '2026-01-01',
       changes: ['Création'], soap: { input: { standard: 'pain.001' } },
     };
     const editor = editorWith(original);

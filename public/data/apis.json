@@ -413,7 +413,7 @@
             "description": "Création d'un client.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -425,7 +425,7 @@
             "description": "Création d'une adresse d'un client.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -437,7 +437,7 @@
             "description": "Création d'une adresse email d'un client.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -449,7 +449,7 @@
             "description": "Création d'une donnée complémentaire d'un client.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -469,7 +469,7 @@
             "description": "Création d'une pièce d'identité d'un client.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -489,7 +489,7 @@
             "description": "Création d'un numéro de téléphone d'un client.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -639,7 +639,7 @@
             "description": "Création d'un dossier KYC.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",
@@ -880,12 +880,12 @@
             "versions": [
                 {
                     "version": "v3",
-                    "status": "ACTIF",
+                    "status": "ACTIVE",
                     "releaseDate": "02/05/2025",
                     "method": "POST",
                     "endpoints": [
                         {
-                            "environment": "PRODUCTION",
+                            "environment": "PROD",
                             "url": "https://api.rawbank.cd/v3/transfers"
                         }
                     ],
@@ -2413,7 +2413,7 @@
             "description": "Détail de la situation d'un dossier KYC.",
             "consumers": [
                 {
-                    "name": "CUSTOMER ONBORDING"
+                    "name": "CUSTOMER ONBOARDING"
                 }
             ],
             "category": "Clients et conformité",

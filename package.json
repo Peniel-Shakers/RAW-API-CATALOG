@@ -4,6 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "data:sync": "node scripts/catalog-manifest.mjs --write",
+    "data:check": "node scripts/catalog-manifest.mjs",
+    "prebuild": "npm run data:check",
+    "pretest": "npm run data:check",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

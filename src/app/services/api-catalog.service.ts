@@ -7,6 +7,8 @@ import { validate } from './validation';
 
 const versions = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
 
+class PublicationMismatch extends Error {}
+
 export function newestFirst<T extends { version: string }>(entries: readonly T[] | null): T[] {
   return [...(entries ?? [])].sort((a, b) =>
     versions.compare(b.version.replace(/^v/i, ''), a.version.replace(/^v/i, '')),
@@ -43,8 +45,10 @@ export class ApiCatalogService {
       const current = this.published();
       if (!current || revision(current.manifest) !== revision(manifest)) {
         const entries = await Promise.all(fileKeys.map(async key => {
-          const bytes = await fetchBytes(key + '.json?v=' + manifest.version);
-          if (digest(bytes) !== manifest.files[key]) throw new Error('Publication incomplète');
+          const bytes = await fetchBytes(key + '.json?v=' + manifest.files[key]);
+          if (digest(bytes) !== manifest.files[key]) {
+            throw new PublicationMismatch('Le fichier ' + key + '.json ne correspond pas au manifeste de publication.');
+          }
           const value = JSON.parse(decoder.decode(bytes));
           return [key, key === 'apis' ? value.apis : value];
         }));
@@ -57,7 +61,9 @@ export class ApiCatalogService {
       return true;
     } catch (error) {
       console.error(error);
-      this.error.set('Impossible de vérifier la publication. Vérifiez la connexion ou les fichiers du référentiel.');
+      const reason = error instanceof PublicationMismatch
+        ? error.message : 'Vérifiez la connexion ou les fichiers du référentiel.';
+      this.error.set('Impossible de vérifier la publication. ' + reason);
       return false;
     }
   }

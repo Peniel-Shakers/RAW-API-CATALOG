@@ -1,3 +1,4 @@
+import { FrenchPipe, french } from '../../shared/french';
 import { Referential } from '../referential/referential';
 import { Component, computed, effect, untracked, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { CatalogDetails } from '../../details/catalog-details';
@@ -16,7 +17,7 @@ const storageKey = 'rawbank.catalog.favorites';
 
 @Component({
   selector: 'app-catalog-page',
-  imports: [Referential, Pagination, ConsumerDirectory, ConsumerLogo, CatalogDetails],
+  imports: [FrenchPipe, Referential, Pagination, ConsumerDirectory, ConsumerLogo, CatalogDetails],
   templateUrl: './catalog-page.html',
   host: { '(document:keydown)': 'handleShortcut($event)' },
 })
@@ -92,7 +93,7 @@ export class CatalogPage {
     },
   ].map(facet => ({
     ...facet,
-    options: [...new Set(this.catalog.allApis.flatMap(facet.values).filter((value): value is string => Boolean(value)))].sort(collator.compare),
+    options: [...new Set(this.catalog.allApis.flatMap(facet.values).filter((value): value is string => Boolean(value)))].sort((a, b) => collator.compare(french(a, facet.key), french(b, facet.key))),
   })));
 
   setCriterion(key: string, value: string): void {
@@ -118,8 +119,8 @@ export class CatalogPage {
   private readonly apiSearch = computed(() => this.catalog.allApis.map((api) => ({
     api,
     text: searchable([api.name, api.description, api.category, api.type,
-    ...api.versions.flatMap(v => [v.version, v.method, v.soap?.input?.standard, v.soap?.output?.standard, ...v.endpoints.map(e => e.url)]),
-    ...api.consumers.map(({ name }) => name)].join(' ')),
+    ...api.versions.flatMap(v => [v.version, v.method, v.status, french(v.status, 'status'), v.soap?.input?.standard, v.soap?.output?.standard, ...v.endpoints.flatMap(e => [e.url, e.environment, french(e.environment, 'environment')])]),
+    ...api.consumers.flatMap(({ name }) => [name, french(name, 'consumer')])].join(' ')),
   })));
 
   private readonly searchTerms = computed(() => searchable(this.query()).trim().split(/\s+/).filter(Boolean));
@@ -150,8 +151,10 @@ export class CatalogPage {
 
   readonly visibleConsumers = computed(() => this.catalog.consumers.filter((consumer) => {
     if (this.section() === 'favorites' && !this.consumerFavorites().has(consumer.name)) return false;
-    const text = searchable([consumer.name, consumer.description, consumer.ecosystem, consumer.partner,
-    consumer.department, consumer.category, ...consumer.domains, ...consumer.apis.map(api => api.name)].join(' '));
+    const text = searchable([consumer.name, consumer.description, french(consumer.description, 'description'), consumer.ecosystem, consumer.partner,
+    consumer.department, consumer.category, consumer.status, consumer.integrationType, consumer.ownership,
+    french(consumer.name, 'consumer'), french(consumer.ecosystem, 'ecosystem'), french(consumer.status, 'status'),
+    french(consumer.integrationType, 'integrationType'), french(consumer.category, 'category'), ...consumer.domains, ...consumer.apis.map(api => api.name)].join(' '));
     return this.searchTerms().every((term) => text.includes(term));
   }));
 

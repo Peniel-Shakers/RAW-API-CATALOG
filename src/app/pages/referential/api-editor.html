@@ -5,7 +5,7 @@
   <label>Nom de l’API *<input required [(ngModel)]="item.name"></label>
   <label>Domaine *<select required [(ngModel)]="item.category">
     <option value="">Sélectionner</option>
-    @for (domain of lists().domains; track domain) { <option>{{ domain }}</option> }
+    @for (domain of lists().domains; track domain) { <option [value]="domain">{{ domain | fr }}</option> }
   </select></label>
   <label>Type<select [(ngModel)]="item.type" [disabled]="item.versions.length > 0">
     <option>REST</option><option>SOAP</option>
@@ -20,7 +20,7 @@
   @if (item.versions.length) {
     <select aria-label="Version à modifier" #picker [value]="active()" (change)="select(+picker.value)">
       @for (v of item.versions; track v; let i = $index) {
-        <option [value]="i" [selected]="active() === i">{{ v.version || 'Nouvelle version' }} · {{ v.method || item.type }} {{ v.status || '' }}</option>
+        <option [value]="i" [selected]="active() === i">{{ v.version || 'Nouvelle version' }} · {{ v.method || item.type }} {{ v.status | fr:'status' }}</option>
       }
     </select>
   }
@@ -54,7 +54,7 @@
         </select></label>
       }
       <label>Statut<select [ngModel]="v.status ?? null" (ngModelChange)="v.status = $event"><option [ngValue]="null">Non renseigné</option>
-        @for (value of lists().statuses; track value) { <option>{{ value }}</option> }
+        @for (value of lists().statuses; track value) { <option [ngValue]="value">{{ value | fr:'status' }}</option> }
       </select></label>
       <label>Date de publication<input type="date" [ngModel]="isoDate(v.releaseDate)" (ngModelChange)="v.releaseDate = $event"></label>
     </div>
@@ -63,7 +63,7 @@
       <div class="ref-line">
         <select aria-label="Environnement" [ngModel]="endpoint.environment ?? null" (ngModelChange)="endpoint.environment = $event">
           <option [ngValue]="null">Environnement</option>
-          @for (value of lists().environments; track value) { <option>{{ value }}</option> }
+          @for (value of lists().environments; track value) { <option [ngValue]="value">{{ value | fr:'environment' }}</option> }
         </select>
         <input aria-label="URL" placeholder="https://… ou /chemin" [(ngModel)]="endpoint.url">
         <button type="button" (click)="v.endpoints.splice(n,1)">Retirer</button>
@@ -159,5 +159,5 @@
 <datalist id="http-codes">@for (code of codes; track code) { <option [value]="code"></option> }</datalist>
 <datalist id="iso-messages"><option value="pain.001"></option><option value="pain.002"></option><option value="pacs.008"></option></datalist>
 <datalist id="field-types">@for (kind of ['string','integer','number','boolean','object','array','date']; track kind) {
-  <option [value]="kind"></option>
+  <option [value]="kind" [label]="kind | fr:'typeField'"></option>
 }</datalist>

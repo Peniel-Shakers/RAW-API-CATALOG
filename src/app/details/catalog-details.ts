@@ -1,3 +1,4 @@
+import { FrenchPipe, french } from '../shared/french';
 import {
   afterNextRender, ChangeDetectorRef, Component, computed, ElementRef, inject,
   input, OnDestroy, output, signal, viewChild,
@@ -12,7 +13,7 @@ type Detail = { api: BankingApi } | { consumer: ConsumerProfile };
 
 @Component({
   selector: 'app-catalog-details',
-  imports: [ConsumerLogo, CopyButton, JsonBlock],
+  imports: [FrenchPipe, ConsumerLogo, CopyButton, JsonBlock],
   templateUrl: './catalog-details.html',
   host: { '(window:popstate)': 'restoreRoute()' },
 })
@@ -21,6 +22,12 @@ export class CatalogDetails implements OnDestroy {
     { key: 'input', title: 'Message d’entrée' },
     { key: 'output', title: 'Message de sortie' },
   ] as const;
+  responseLabel(body: unknown) {
+    if (!body || typeof body !== 'object' || !('code' in body) || typeof body.code !== 'string') return '';
+    const label = french(body.code, 'error');
+    return label !== body.code ? label : '';
+  }
+
   readonly locations: Record<string, string> = {
     headers: 'En-tête', path: 'Chemin', query: 'Requête', body: 'Corps',
   };
@@ -84,8 +91,8 @@ export class CatalogDetails implements OnDestroy {
     if (!client || !other || client === other) return undefined;
     return [
       { title: 'API communes', items: client.apis.filter(api => other.apis.includes(api)) },
-      { title: 'Uniquement chez ' + client.name, items: client.apis.filter(api => !other.apis.includes(api)) },
-      { title: 'Uniquement chez ' + other.name, items: other.apis.filter(api => !client.apis.includes(api)) },
+      { title: 'Uniquement chez ' + french(client.name, 'consumer'), items: client.apis.filter(api => !other.apis.includes(api)) },
+      { title: 'Uniquement chez ' + french(other.name, 'consumer'), items: other.apis.filter(api => !client.apis.includes(api)) },
     ];
   });
   readonly shared = computed(() => {

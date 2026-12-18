@@ -1,3 +1,4 @@
+import { FrenchPipe, french } from '../../shared/french';
 import { Component, computed, ElementRef, inject, linkedSignal, OnDestroy, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiConsumer } from '../../models/api.model';
@@ -12,7 +13,7 @@ import { download, exportBundle, importBundle, logoPath } from '../../services/t
 
 @Component({
   selector: 'app-referential',
-  imports: [FormsModule, Pagination, ApiEditor, ConsumerEditor],
+  imports: [FrenchPipe, FormsModule, Pagination, ApiEditor, ConsumerEditor],
   templateUrl: './referential.html',
 })
 export class Referential implements OnDestroy {
@@ -32,8 +33,8 @@ export class Referential implements OnDestroy {
     const data = this.store.data();
     const items = this.tab() === 1
       ? data.apis.map(a => ({ id: a.name, name: a.name, info: a.type + ' · ' + a.category }))
-      : this.clients().map(([id,c]) => ({ id, name: c.name, info: c.ecosystem || id }));
-    return items.filter(row => searchable(row.name + ' ' + row.info).includes(searchable(this.search())));
+      : this.clients().map(([id,c]) => ({ id, name: c.name, info: french(c.ecosystem || id, 'ecosystem') }));
+    return items.filter(row => searchable(row.name + ' ' + french(row.name, 'consumer') + ' ' + row.info).includes(searchable(this.search())));
   });
   readonly page = linkedSignal<number, number>({
     source: () => this.rows().length,
@@ -68,11 +69,17 @@ export class Referential implements OnDestroy {
     const version = invalid.closest<HTMLElement>('[data-version]');
     this.openPage(version ? 1 : 0);
     if (version) this.apiEditor()?.select(+version.dataset['version']!, invalid.closest<HTMLElement>('[data-doc]')?.dataset['doc'] ?? 'general');
-    this.error.set(invalid.validationMessage || 'Cette version existe déjà.');
+    const validity = invalid.validity;
+    const message = validity.customError ? invalid.validationMessage
+      : validity.valueMissing ? 'Renseignez le champ obligatoire.'
+      : validity.rangeOverflow || validity.rangeUnderflow || validity.stepMismatch ? 'Saisissez un code HTTP entier de 100 à 599.'
+      : validity.badInput ? 'Vérifiez le format de la valeur saisie.'
+      : 'Cette version existe déjà.';
+    this.error.set(message);
     requestAnimationFrame(() => {
       invalid.focus();
       invalid.scrollIntoView({ block: 'center' });
-      invalid.reportValidity();
+
     });
   }
 
@@ -140,7 +147,7 @@ export class Referential implements OnDestroy {
     }
   }
 
-  matches(value: string) { return searchable(value).includes(searchable(this.relationSearch)); }
+  matches(value: string) { return searchable(value + ' ' + french(value, 'consumer')).includes(searchable(this.relationSearch)); }
 
   private previewLogo() {
     if (this.preview) URL.revokeObjectURL(this.preview);
@@ -206,10 +213,10 @@ export class Referential implements OnDestroy {
     const draft = this.store.snapshot();
     const data = draft.data;
     const api = this.tab() === 1 ? data.apis.find(a => a.name === id) : undefined;
-    const impact = api ? api.consumers.map(c => data.consumers[c.name].name)
+    const impact = api ? api.consumers.map(c => french(data.consumers[c.name].name, 'consumer'))
       : data.apis.filter(a => a.consumers.some(c => c.name === id)).map(a => a.name);
-    if (!confirm('Supprimer « ' + (api?.name ?? data.consumers[id].name) + ' » du brouillon ?\n' +
-      impact.length + ' association(s) à retirer\n' + impact.join(', '))) return;
+    if (!confirm('Supprimer « ' + (api?.name ?? french(data.consumers[id].name, 'consumer')) + ' » du brouillon ?\n' +
+      impact.length + (impact.length > 1 ? ' associations' : ' association') + ' à retirer\n' + impact.join(', '))) return;
     if (api) data.apis = data.apis.filter(a => a !== api);
     else {
       delete data.consumers[id];
@@ -226,6 +233,10 @@ export class Referential implements OnDestroy {
     if (value !== null && !next) { this.error.set('Saisissez un libellé.'); return; }
     if (value === null && !confirm('Supprimer « ' + old + ' » ? Les valeurs utilisées sont protégées.')) return;
     const list = nomenclatures[key];
+    if (next && list.some(entry => entry !== old && searchable(french(entry, key)) === searchable(french(next, key)))) {
+      this.error.set('Ce libellé existe déjà dans la liste.');
+      return;
+    }
     if (!old) list.push(next!);
     else if (!next) list.splice(list.indexOf(old), 1);
     else {

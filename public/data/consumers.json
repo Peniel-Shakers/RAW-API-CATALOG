@@ -7,7 +7,7 @@
     "ecosystem": "Airtel Money",
     "partner": "Airtel Money",
     "ownership": "AIRTEL",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "Compte vers portefeuille",
     "department": null,
     "contacts": {
@@ -25,7 +25,7 @@
     "ecosystem": "M-PESA",
     "partner": "M-PESA",
     "ownership": "VODACOM SA",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "Compte vers portefeuille",
     "department": null,
     "contacts": {
@@ -43,7 +43,7 @@
     "ecosystem": "Orange Money",
     "partner": "Orange Money",
     "ownership": "ORANGE",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "Compte vers portefeuille",
     "department": null,
     "contacts": {
@@ -53,7 +53,7 @@
     },
     "lastUpdate": null
   },
-  "CUSTOMER ONBORDING": {
+  "CUSTOMER ONBOARDING": {
     "name": "Customer Onboarding",
     "image": "img/rawbank-logo.png",
     "description": "Service de création de compte bancaire en ligne.",
@@ -61,7 +61,7 @@
     "ecosystem": "Customer Onboarding",
     "partner": "ID WISE",
     "ownership": "RAWBANK",
-    "status": "INACTIF",
+    "status": "INACTIVE",
     "integrationType": "VPN",
     "department": "FINTECH",
     "contacts": {
@@ -79,7 +79,7 @@
     "ecosystem": "illicocash",
     "partner": "VAULSYS",
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "VPN",
     "department": "FINTECH",
     "contacts": {
@@ -97,7 +97,7 @@
     "ecosystem": "Integrated Revenue Management System (IRMS)",
     "partner": "DGRK",
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "VHOST",
     "department": null,
     "contacts": {
@@ -115,7 +115,7 @@
     "ecosystem": "iKwook",
     "partner": "iKwook",
     "ownership": "iKwook",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "VHOST",
     "department": null,
     "contacts": {
@@ -133,7 +133,7 @@
     "ecosystem": "MNO Portal",
     "partner": null,
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": null,
     "department": null,
     "contacts": {
@@ -151,7 +151,7 @@
     "ecosystem": "OTOJUSTE",
     "partner": null,
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": null,
     "department": null,
     "contacts": {
@@ -169,7 +169,7 @@
     "ecosystem": "Rawbank Online",
     "partner": null,
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "VPN",
     "department": null,
     "contacts": {
@@ -187,7 +187,7 @@
     "ecosystem": "Rawbank Online",
     "partner": null,
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "VPN",
     "department": null,
     "contacts": {
@@ -205,7 +205,7 @@
     "ecosystem": "S2M® Select System",
     "partner": "S2M",
     "ownership": "RAWBANK",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "VPN",
     "department": null,
     "contacts": {
@@ -223,7 +223,7 @@
     "ecosystem": "Airtel Money",
     "partner": "Airtel Money",
     "ownership": "AIRTEL",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "Portefeuille vers compte",
     "department": null,
     "contacts": {
@@ -241,7 +241,7 @@
     "ecosystem": "M-PESA",
     "partner": "M-PESA",
     "ownership": "VODACOM SA",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "Portefeuille vers compte",
     "department": null,
     "contacts": {
@@ -259,7 +259,7 @@
     "ecosystem": "Orange Money",
     "partner": "Orange Money",
     "ownership": "ORANGE",
-    "status": "ACTIF",
+    "status": "ACTIVE",
     "integrationType": "Portefeuille vers compte",
     "department": null,
     "contacts": {

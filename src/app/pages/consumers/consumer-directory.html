@@ -18,7 +18,7 @@
     <label>{{ facet.title }}
       <select #select [value]="filters()[facet.key] || ''" (change)="setFilter(facet.key, select.value)">
         <option value="">Tous</option>
-        @for (value of facet.options; track value) { <option [value]="value">{{ value }}</option> }
+        @for (value of facet.options; track value) { <option [value]="value">{{ value | fr:facet.key }}</option> }
       </select>
     </label>
     }
@@ -27,7 +27,7 @@
 <div class="chips">
   @for (facet of facets(); track facet.key) {
   @if (filters()[facet.key]; as value) {
-  <button (click)="setFilter(facet.key, '')">{{ facet.title }} · {{ value }} ×</button>
+  <button (click)="setFilter(facet.key, '')">{{ facet.title }} · {{ value | fr:facet.key }} ×</button>
   }
   }
 </div>
@@ -61,18 +61,18 @@
   <label>Application à explorer
     <select #origin (change)="selected.set(origin.value)">
       @for (item of visible(); track item.name) {
-      <option [value]="item.name" [selected]="item === client">{{ item.name }}</option>
+      <option [value]="item.name" [selected]="item === client">{{ item.name | fr:'consumer' }}</option>
       }
     </select>
   </label>
   <div class="branches">
     <button class="source-node" (click)="open.emit({profile:client, trigger:$event.currentTarget})">
-      {{ client.name }}<small>{{ client.apis.length }} API</small>
+      {{ client.name | fr:'consumer' }}<small>{{ client.apis.length }} API</small>
     </button>
     <div class="targets">
       @for (api of client.apis; track api.name) {
       <button class="detail-row" (click)="inspect.emit({api, trigger:$event.currentTarget})">
-        <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
+        <span class="api-title">{{ api.name }}<small>{{ api.category | fr:'category' }}</small></span>
         <svg class="icon" aria-hidden="true">
           <use href="#i-chevron" />
         </svg>
@@ -84,8 +84,8 @@
 } @else {
 @for (group of pageGroups(); track group.name) {
 @if (group.name) {
-<h3 class="group-title">{{ group.name }} <small>{{ group.items.length }} intégration{{ group.items.length > 1 ? 's' : ''
-    }} · {{ group.count }} API distinctes</small></h3>
+<h3 class="group-title">{{ group.name | fr:'consumer' }} <small>{{ group.items.length }} intégration{{ group.items.length > 1 ? 's' : ''
+    }} · {{ group.count }} API distincte{{ group.count > 1 ? 's' : '' }}</small></h3>
 }
 @if (mode() === 'Tableau') {
 <div class="client-columns" aria-hidden="true"><span>Application</span><span>Catégorie</span><span>Couverture</span>
@@ -96,11 +96,11 @@
   <article class="client-item">
     <button class="consumer-card" (click)="open.emit({profile:client, trigger:$event.currentTarget})">
       <app-consumer-logo [consumer]="client" [lazy]="true" />
-      <span class="consumer-name">{{ client.name }}</span>
-      <span class="client-category">{{ client.category }} @if (client.status) { · {{ client.status }} }</span>
-      @if (client.description) { <span class="consumer-description">{{ client.description }}</span> }
-      @if (client.department && mode() === 'Grille') { <span>{{ client.department }}</span> }
-      <span class="client-domains">{{ client.domains.slice(0,2).join(' · ') }}
+      <span class="consumer-name">{{ client.name | fr:'consumer' }}</span>
+      <span class="client-category">{{ client.category | fr:'category' }} @if (client.status) { · {{ client.status | fr:'status' }} }</span>
+      @if (client.description) { <span class="consumer-description">{{ client.description | fr:'description' }}</span> }
+      @if (client.department && mode() === 'Grille') { <span>{{ client.department | fr:'department' }}</span> }
+      <span class="client-domains">{{ client.domains.slice(0,2).join(' · ') | fr }}
         @if (client.domains.length > 2) { +{{ client.domains.length - 2 }} }
       </span>
       <span class="consumer-card-footer">
@@ -111,7 +111,7 @@
         </svg>
       </span>
     </button>
-    <button class="icon-button bookmark" [attr.aria-label]="'Favori · ' + client.name"
+    <button class="icon-button bookmark" [attr.aria-label]="'Favori · ' + (client.name | fr:'consumer')"
       [attr.aria-pressed]="favorites().has(client.name)" (click)="bookmark.emit(client)">
       <svg class="icon" aria-hidden="true">
         <use href="#i-bookmark" />

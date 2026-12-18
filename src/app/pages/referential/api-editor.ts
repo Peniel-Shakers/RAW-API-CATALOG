@@ -1,3 +1,4 @@
+import { FrenchPipe } from '../../shared/french';
 import { isoDate } from '../../models/referential.model';
 import { Component, input, signal, ElementRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { ApiParameters, ApiVersion } from '../../models/api.model';
 
 @Component({
   selector: 'app-api-editor',
-  imports: [FormsModule],
+  imports: [FrenchPipe, FormsModule],
   templateUrl: './api-editor.html',
 })
 export class ApiEditor {

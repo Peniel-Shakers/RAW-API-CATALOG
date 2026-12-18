@@ -27,7 +27,7 @@
           <use href="#i-brackets" />
         </svg></span>
       <h2 id="detail-title" #dialogTitle tabindex="-1">{{ api.name }}</h2>
-      <span class="detail-label">{{ api.category }} · <span class="protocol" [class.rest]="api.type === 'REST'">{{ api.type }}</span></span>
+      <span class="detail-label">{{ api.category | fr:'category' }} · <span class="protocol" [class.rest]="api.type === 'REST'">{{ api.type }}</span></span>
       <p>{{ api.description }}</p>
     </div>
     <div class="detail-section">
@@ -68,7 +68,7 @@
           @for (version of api.versions; track version.version) {
           @for (endpoint of version.endpoints; track $index) {
           <div class="url-entry">
-            <strong>{{ version.version }} {{ api.type === 'REST' ? version.method : '' }} {{ endpoint.environment }}</strong>
+            <strong>{{ version.version }} {{ api.type === 'REST' ? version.method : '' }} {{ endpoint.environment | fr:'environment' }}</strong>
             <code>{{ endpoint.url || 'URL non renseignée' }}</code>
             @if (endpoint.url) { <app-copy [value]="endpoint.url" /> }
           </div>
@@ -83,7 +83,7 @@
           <h3 id="request-params">{{ api.type === 'REST' ? 'Paramètres par version' : 'Messages SOAP par version' }}</h3>
           @for (version of api.versions; track version.version; let latest = $first) {
           <details class="request-version" name="request-versions" [open]="latest">
-            <summary>Version {{ version.version }} {{ version.status }} {{ version.releaseDate }}</summary>
+            <summary>Version {{ version.version }} {{ version.status | fr:'status' }} {{ version.releaseDate | fr:'date' }}</summary>
             <dl>
               @if (api.type === 'SOAP') {
                 @for (direction of directions; track direction.key) {
@@ -108,7 +108,7 @@
                         <div class="field">
                           <code>{{ field.name }}</code>
                           <span [class.mandatory]="field.required">{{ field.required ? 'Obligatoire' : 'Facultatif' }}</span>
-                          <small>{{ locations[field.location] || field.location }} · {{ field.type }}</small>
+                          <small>{{ locations[field.location] || field.location }} · {{ field.type | fr:'typeField' }}</small>
                           @if (field.description) { <p>{{ field.description }}</p> }
                         </div>
                       }
@@ -144,6 +144,7 @@
                     <details class="http-response">
                       <summary><strong [class.success]="response.status && response.status < 300">{{ response.status ?? "Code non renseigné" }} {{ response.type }}</strong> {{ response.description }}</summary>
                       @if (response.body !== undefined && response.body !== null) {
+                        @if (responseLabel(response.body); as label) { <p>{{ label }}</p> }
                         <app-json [data]="response.body"/>
                       } @else {
                         <p>{{ response.body === null ? 'Sans contenu' : 'Corps non renseigné' }}</p>
@@ -170,7 +171,7 @@
       <button type="button" class="detail-row" [id]="'detail-consumer-' + index"
         (click)="openConsumer(consumer, $event.currentTarget)">
         <app-consumer-logo [consumer]="consumer" />
-        <span>{{ consumer.name }}</span>
+        <span>{{ consumer.name | fr:'consumer' }}</span>
         <svg class="icon" aria-hidden="true">
           <use href="#i-chevron" />
         </svg>
@@ -192,8 +193,8 @@
     @let consumer = selected.consumer;
     <div class="detail-intro">
       <app-consumer-logo class="detail-logo" [consumer]="consumer" />
-      <h2 id="detail-title" #dialogTitle tabindex="-1">{{ consumer.name }}</h2>
-      @if (consumer.description) { <p>{{ consumer.description }}</p> }
+      <h2 id="detail-title" #dialogTitle tabindex="-1">{{ consumer.name | fr:'consumer' }}</h2>
+      @if (consumer.description) { <p>{{ consumer.description | fr:'description' }}</p> }
     </div>
     <section class="detail-section client-profile">
       <div class="filter-group client-tabs" role="group" aria-label="Rubriques de l’application">
@@ -212,7 +213,7 @@
           [value]="apiQuery()" (input)="apiQuery.set(term.value)">
         <select #domain aria-label="Domaine" [value]="apiDomain()" (change)="apiDomain.set(domain.value)">
           <option value="">Tous les domaines</option>
-          @for (name of consumer.domains; track name) { <option [value]="name">{{ name }}</option> }
+          @for (name of consumer.domains; track name) { <option [value]="name">{{ name | fr }}</option> }
         </select>
         <select #order aria-label="Trier" [value]="apiOrder()" (change)="apiOrder.set(order.value)">
           <option value="name">Nom de A à Z</option>
@@ -222,7 +223,7 @@
       <h3 id="detail-apis">API associées <span>{{ clientApis().length }}</span></h3>
       @for (api of clientApis(); track api.name) {
       <button class="detail-row" [id]="'detail-api-' + api.id" (click)="openApi(api, $event.currentTarget)">
-        <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
+        <span class="api-title">{{ api.name }}<small>{{ api.category | fr:'category' }}</small></span>
         <svg class="icon" aria-hidden="true">
           <use href="#i-chevron" />
         </svg>
@@ -233,12 +234,12 @@
       <h3>Applications partageant des API</h3>
       @if (shared().length) {
       <div class="branches">
-        <div class="source-node">{{ consumer.name }}<small>{{ consumer.apis.length }} API</small></div>
+        <div class="source-node">{{ consumer.name | fr:'consumer' }}<small>{{ consumer.apis.length }} API</small></div>
         <div class="targets">
           @for (row of shared(); track row.client.name) {
           <button class="detail-row" (click)="showComparison(consumer, row.client)"
-            [attr.aria-label]="'Comparer avec ' + row.client.name + ' · ' + row.count + ' API communes'">
-            {{ row.client.name }}
+            [attr.aria-label]="'Comparer avec ' + (row.client.name | fr:'consumer') + ' · ' + row.count + ' API communes'">
+            {{ row.client.name | fr:'consumer' }}
             <strong>{{ row.count }} API</strong>
           </button>
           }
@@ -258,14 +259,13 @@
       <div class="client-tools">
         <select #left aria-label="Première application" (change)="changeComparison(left.value)">
           @for (c of catalog.consumers; track c.name) {
-          <option [selected]="c.name === consumer.name" [value]="c.name">{{ c.name }} · {{ c.apis.length }} API · {{
-            c.domains.length }} domaines</option>
+          <option [selected]="c.name === consumer.name" [value]="c.name">{{ c.name | fr:'consumer' }} · {{ c.apis.length }} API · {{
+            c.domains.length }} domaine{{ c.domains.length > 1 ? 's' : '' }}</option>
           }
         </select>
         <select #right aria-label="Deuxième application" (change)="comparisonName.set(right.value)">
           @for (c of catalog.consumers; track c.name) {
-          <option [disabled]="c.name === consumer.name" [selected]="c.name === comparisonName()" [value]="c.name">{{
-            c.name }} · {{ c.apis.length }} API · {{ c.domains.length }} domaines</option>
+          <option [disabled]="c.name === consumer.name" [selected]="c.name === comparisonName()" [value]="c.name">{{ c.name | fr:'consumer' }} · {{ c.apis.length }} API · {{ c.domains.length }} domaine{{ c.domains.length > 1 ? 's' : '' }}</option>
           }
         </select>
       </div>
@@ -283,7 +283,7 @@
         <dd>{{ consumer.contacts?.business }}</dd> }
         @if (consumer.contacts?.technical) { <dt>Technique</dt>
         <dd>{{ consumer.contacts?.technical }}</dd> }
-        @if (consumer.contacts?.support) { <dt>Support</dt>
+        @if (consumer.contacts?.support) { <dt>Assistance</dt>
         <dd>{{ consumer.contacts?.support }}</dd> }
       </dl>
       }
@@ -296,23 +296,23 @@
       </div>
       <dl class="client-info">
         @if (consumer.category) { <dt>Catégorie</dt>
-        <dd>{{ consumer.category }}</dd> }
+        <dd>{{ consumer.category | fr:'category' }}</dd> }
         @if (consumer.ecosystem) { <dt>Écosystème</dt>
-        <dd>{{ consumer.ecosystem }}</dd> }
+        <dd>{{ consumer.ecosystem | fr:'ecosystem' }}</dd> }
         @if (consumer.integrationType) { <dt>Intégration</dt>
-        <dd>{{ consumer.integrationType }}</dd> }
+        <dd>{{ consumer.integrationType | fr:'integrationType' }}</dd> }
         @if (consumer.partner) { <dt>Partenaire</dt>
-        <dd>{{ consumer.partner }}</dd> }
+        <dd>{{ consumer.partner | fr:'partner' }}</dd> }
         @if (consumer.department) { <dt>Direction</dt>
-        <dd>{{ consumer.department }}</dd> }
-        @if (consumer.ownership) { <dt>Propriété</dt>
-        <dd>{{ consumer.ownership }}</dd> }
+        <dd>{{ consumer.department | fr:'department' }}</dd> }
+        @if (consumer.ownership) { <dt>Propriétaire</dt>
+        <dd>{{ consumer.ownership | fr:'ownership' }}</dd> }
         @if (consumer.status) { <dt>Statut</dt>
-        <dd>{{ consumer.status }}</dd> }
+        <dd>{{ consumer.status | fr:'status' }}</dd> }
         @if (consumer.lastUpdate) { <dt>Mise à jour</dt>
-        <dd>{{ consumer.lastUpdate }}</dd> }
+        <dd>{{ consumer.lastUpdate | fr:'date' }}</dd> }
         <dt>Domaines</dt>
-        <dd>{{ consumer.domains.join(' · ') }}</dd>
+        <dd>{{ consumer.domains.join(' · ') | fr }}</dd>
       </dl>
       }
       }

@@ -232,3 +232,10 @@ app-referential { display: block; }
 @media (max-width: 560px) {
   .ref-dialog .required-note { display: none; }
 }
+
+.ref-values .ref-value { flex: 1 1 230px; min-width: 0; margin: 0; }
+.ref-values .ref-line { align-items: end; }
+.ref-values .edit-hint { color: var(--muted); margin-bottom: 16px; }
+@media (max-width: 680px) {
+  .ref-values .ref-value { flex-basis: 100%; }
+}

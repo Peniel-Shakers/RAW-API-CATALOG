@@ -14,7 +14,7 @@
     <div class="hero-copy">
       <div class="hero-eyebrow"><span></span> Services bancaires</div>
       <h1 id="hero-title">Catalogue des API <em>Rawbank</em></h1>
-      <p>Explorez nos apis et retrouvez les applications qui les utilisent.</p>
+      <p>Explorez nos API et retrouvez les applications qui les utilisent.</p>
       <button type="button" class="button-accent" (click)="browse()">
         Explorer les API <svg class="icon" aria-hidden="true">
           <use href="#i-arrow" />
@@ -133,7 +133,7 @@
             <select #choice [value]="criteria()[facet.key] || ''" (change)="setCriterion(facet.key, choice.value)">
               <option value="">Tous</option>
               @for (option of facet.options; track option) {
-              <option [value]="option">{{ option }}</option>
+              <option [value]="option">{{ option | fr:facet.key }}</option>
               }
             </select>
           </label>
@@ -164,7 +164,7 @@
     <div class="chips">
       @for (facet of facets(); track facet.key) {
       @if (criteria()[facet.key]; as value) {
-      <button type="button" (click)="setCriterion(facet.key, '')">{{ facet.label }} · {{ value }} ×</button>
+      <button type="button" (click)="setCriterion(facet.key, '')">{{ facet.label }} · {{ value | fr:facet.key }} ×</button>
       }
       }
       <button type="button" (click)="resetFilters()">Tout effacer</button>
@@ -191,13 +191,13 @@
       <label>Application à explorer
         <select #clientChoice (change)="selectedConsumer.set(clientChoice.value)">
           @for (item of mapConsumers(); track item.name) {
-          <option [selected]="item.name === client.name" [value]="item.name">{{ item.name }}</option>
+          <option [selected]="item.name === client.name" [value]="item.name">{{ item.name | fr:'consumer' }}</option>
           }
         </select>
       </label>
       <div class="branches">
         <button type="button" class="source-node" (click)="panel().openConsumer(client, $event.currentTarget)">
-          {{ client.name }}
+          {{ client.name | fr:'consumer' }}
           <small>{{ associatedApis().length }} API sur {{ client.apis.length }}</small>
         </button>
         <div class="targets">
@@ -227,7 +227,7 @@
       </label>
       <div class="branches">
         <button type="button" class="source-node" (click)="panel().openApi(source, $event.currentTarget)">
-          <small>{{ source.category }}</small>
+          <small>{{ source.category | fr:'category' }}</small>
           {{ source.name }}
           <small>{{ source.consumers.length }} application{{ source.consumers.length === 1 ? '' : 's' }}</small>
         </button>
@@ -235,7 +235,7 @@
           @for (consumer of source.consumers; track consumer.name) {
           <button type="button" class="detail-row" (click)="panel().openConsumer(consumer, $event.currentTarget)">
             <app-consumer-logo [consumer]="consumer" />
-            {{ consumer.name }}
+            {{ consumer.name | fr:'consumer' }}
             <svg class="icon" aria-hidden="true">
               <use href="#i-chevron" />
             </svg>
@@ -270,7 +270,7 @@
                 <span class="api-icon"><svg class="icon" aria-hidden="true">
                     <use href="#i-brackets" />
                   </svg></span>
-                <span class="api-title">{{ api.name }}<small>{{ api.category }}</small></span>
+                <span class="api-title">{{ api.name }}<small>{{ api.category | fr:'category' }}</small></span>
               </button>
             </th>
             <td class="protocol-column"><span class="protocol" [class.rest]="api.type === 'REST'">{{ api.type }}</span></td>

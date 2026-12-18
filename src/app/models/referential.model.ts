@@ -4,7 +4,7 @@ export type ApiRecord = Omit<BankingApi, 'id'>;
 export const lists = {
   domains: 'Domaines des API', statuses: 'Statuts', environments: 'Environnements',
   category: 'Catégories des applications', ecosystem: 'Écosystèmes', partner: 'Partenaires',
-  integrationType: 'Types d’intégration', ownership: 'Propriétés', department: 'Directions',
+  integrationType: 'Types d’intégration', ownership: 'Propriétaires', department: 'Directions',
 };
 export type ListKey = keyof typeof lists;
 export const listKeys = Object.keys(lists) as ListKey[];

@@ -1,3 +1,4 @@
+import { FrenchPipe, french } from '../../shared/french';
 import { isoDate } from '../../models/referential.model';
 import { Pagination } from '../../shared/pagination';
 import { Component, ElementRef, inject, computed, input, linkedSignal, output, signal } from '@angular/core';
@@ -6,7 +7,7 @@ import { ConsumerLogo } from '../../shared/consumer-logo';
 
 const fields = {
   category: 'Catégorie', partner: 'Partenaire', status: 'Statut', domains: 'Domaine',
-  integrationType: 'Intégration', ownership: 'Interne ou externe',
+  integrationType: 'Intégration', ownership: 'Propriétaire',
 } as const;
 
 type Field = keyof typeof fields;
@@ -14,7 +15,7 @@ const keys = Object.keys(fields) as Field[];
 
 @Component({
   selector: 'app-consumer-directory',
-  imports: [ConsumerLogo, Pagination],
+  imports: [FrenchPipe, ConsumerLogo, Pagination],
   templateUrl: './consumer-directory.html',
 })
 export class ConsumerDirectory {
@@ -34,7 +35,7 @@ export class ConsumerDirectory {
   readonly hasDates = computed(() => this.profiles().some(client => client.lastUpdate));
   readonly facets = computed(() => keys.map(key => ({
     key, title: fields[key],
-    options: [...new Set(this.profiles().flatMap(profile => this.values(profile, key)))].sort(),
+    options: [...new Set(this.profiles().flatMap(profile => this.values(profile, key)))].sort((a,b) => french(a,key).localeCompare(french(b,key), 'fr-FR')),
   })).filter(facet => facet.options.length || this.filters()[facet.key]));
 
   readonly visible = computed(() => {
@@ -46,7 +47,7 @@ export class ConsumerDirectory {
     })).sort((a, b) => {
       if (order === 'date') return isoDate(b.lastUpdate).localeCompare(isoDate(a.lastUpdate));
       if (order === 'apis' || order === 'domains') return b[order].length - a[order].length;
-      return a.name.localeCompare(b.name, 'fr');
+      return french(a.name, 'consumer').localeCompare(french(b.name, 'consumer'), 'fr-FR');
     });
   });
   readonly source = computed(() => {

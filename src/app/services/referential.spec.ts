@@ -42,6 +42,7 @@ describe('Référentiel', () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
       expect(await service.refresh()).toBe(false);
+      expect(service.error()).toContain('apis.json');
       expect(service.published()).toBe(before);
     } finally { log.mockRestore(); }
     Object.assign(files, next);
