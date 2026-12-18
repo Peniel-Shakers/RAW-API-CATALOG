@@ -7,7 +7,7 @@
     </div>
     <div class="hero-copy">
       <div class="hero-eyebrow"><span></span>Gestion du catalogue</div>
-      <h1 id="ref-title">Référentiel</h1>
+      <h1 id="ref-title">Référentiel des API<em>Rawbank</em></h1>
       <p>Version publiée {{ store.published().manifest.version }} · {{ store.changes().length || 'Aucune' }}
         modification{{ store.changes().length > 1 ? 's' : '' }} locale{{ store.changes().length > 1 ? 's' : '' }}</p>
       <button class="button-accent" (click)="switchTab(4); tabsBar.scrollIntoView({block: 'start'})">Préparer l’export

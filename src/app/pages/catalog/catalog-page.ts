@@ -41,7 +41,7 @@ export class CatalogPage {
   private readonly searchField = viewChild<ElementRef<HTMLInputElement>>('searchField');
 
   readonly navItems = [
-    { key: 'catalog', label: 'Catalogue des API', icon: 'grid' },
+    { key: 'catalog', label: 'Catalogue', icon: 'grid' },
     { key: 'consumers', label: 'Consommateurs', icon: 'apps' },
     { key: 'favorites', label: 'Favoris', icon: 'bookmark' },
     { key: 'referential', label: 'Référentiel', icon: 'settings' },
